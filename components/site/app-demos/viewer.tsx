@@ -10,7 +10,7 @@ import {
   type ComponentType,
 } from "react";
 import { Link } from "@/i18n/navigation";
-import { Mark } from "@/components/site/mark";
+import { GlassMark } from "@/components/site/mark";
 import { Icon } from "@/components/site/ui";
 import { DEMOS } from "./registry";
 import css from "./viewer.module.css";
@@ -131,7 +131,7 @@ export function DemoViewer({ meta }: { meta: AppDemoMeta }) {
       {/* ---------- bara de sus ---------- */}
       <header className="relative z-20 flex h-14 shrink-0 items-center gap-3 border-b border-hair bg-ink/90 px-4 backdrop-blur-xl sm:px-5">
         <Link href="/software" className="flex shrink-0 items-center gap-2 text-bone" aria-label="MERIDIAN Software">
-          <Mark size={22} />
+          <GlassMark size={20} motion="hover" />
           <span className="hidden font-md-display text-[14px] font-bold tracking-tight sm:inline">
             MERIDIAN
           </span>

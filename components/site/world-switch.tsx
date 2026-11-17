@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useRouter } from "@/i18n/navigation";
-import { Mark } from "./mark";
+import { GlassMark } from "./mark";
 
 /* ============================================================
    COMUTATORUL DE DIVIZII — sfert de cerc lipit în colț.
@@ -195,7 +195,7 @@ export function WorldSwitch({ to }: { to: Target }) {
             />
             <span className="ws-wipe-label fixed inset-0 z-[91] grid place-items-center">
               <span className="flex flex-col items-center gap-4 text-bone">
-                <Mark size={44} />
+                <GlassMark size={44} />
                 <span className="font-md-display text-[clamp(1.6rem,5vw,2.6rem)] font-bold tracking-[0.2em]">
                   {t.name}
                 </span>

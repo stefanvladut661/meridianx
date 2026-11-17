@@ -1,9 +1,9 @@
 /**
- * Generează iconurile de brand din marca MERIDIAN.
+ * Generează iconurile de brand și fișierele variantelor de marcă.
  *
- * Sursa e aceeași geometrie ca `components/site/mark.tsx` — inel
- * întrerupt la 12 și la 6, plus chevronul „<" — desenată aici ca SVG
- * de sine stătător, ca fișierele să nu depindă de React.
+ * Geometria vine din `lib/brand/mark.mjs` — aceeași sursă ca
+ * `components/site/mark.tsx`, deci iconurile nu pot rămâne în urmă față
+ * de site. Iconurile folosesc varianta activă (`ACTIVE_MARK`).
  *
  * De ce fundal plin și nu transparent: un favicon transparent cu marcă
  * deschisă dispare pe barele de file albe. Fundalul e negrul comun al
@@ -13,45 +13,45 @@
  *   app/favicon.ico      16 + 32 + 48, PNG în container ICO
  *   app/icon.png         512, pentru browsere moderne și Google
  *   app/apple-icon.png   180, pentru ecranul de start iOS
+ *   public/brand/icon-{192,512}.png               pentru manifest
+ *   public/brand/variante/<varianta>/marca.svg    glob, egal, vechi
  *
  * Rulare: node scripts/brand-icons.mjs
  */
 
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { ACTIVE_MARK, MARK_VARIANTS, markSvg } from "../lib/brand/mark.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const APP = join(ROOT, "app");
+const BRAND = join(ROOT, "public", "brand");
 
 const BG = "#08080F"; // negrul comun al celor două lumi
-const FG = "#F2F3F8"; // bone, nu alb pur
+const FG = "#FFFFFF";
 
-/** Marca, într-un pătrat de `size`, cu marginea de siguranță proprie. */
-function markSvg(size, { rounded = 0 } = {}) {
-  const r = 38;
-  const c = 2 * Math.PI * r;
-  const gap = 12;
-  const dash = c / 2 - gap;
-  const offset = dash + gap / 2 - c / 4;
-
-  // La 16px liniile subțiri dispar; îngroșăm progresiv sub 64px.
-  const boost = size < 64 ? 1.25 : 1;
-
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="${rounded}" fill="${BG}"/>
-  <g transform="translate(50 50) scale(0.82) translate(-50 -50)">
-    <circle cx="50" cy="50" r="${r}" fill="none" stroke="${FG}" stroke-width="${(7.5 * boost).toFixed(2)}"
-      stroke-dasharray="${dash} ${gap}" stroke-dashoffset="${offset}"/>
-    <path d="M67 27 L33.5 50 L67 73" fill="none" stroke="${FG}" stroke-width="${(8.5 * boost).toFixed(2)}"
-      stroke-linejoin="miter" stroke-linecap="butt"/>
-  </g>
-</svg>`);
+/** Iconul: marca pe fundal plin, cu marginea de siguranță proprie. */
+function iconSvg(size, { rounded = 0 } = {}) {
+  // Sub 64px liniile subțiri dispar: marca umple mai mult din pătrat și
+  // se îngroașă puțin.
+  const small = size < 64;
+  return Buffer.from(
+    markSvg({
+      variant: ACTIVE_MARK,
+      fg: FG,
+      bg: BG,
+      size,
+      pad: small ? 150 : 230,
+      weight: small ? 1.3 : 1,
+      rounded,
+    })
+  );
 }
 
 const png = (size, opts) =>
-  sharp(markSvg(size, opts), { density: 384 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+  sharp(iconSvg(size, opts), { density: 384 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
 
 /** Container ICO cu imagini PNG — acceptat de toate browserele actuale. */
 function ico(images) {
@@ -95,6 +95,14 @@ writeFileSync(join(APP, "apple-icon.png"), await png(180));
 console.log("apple-icon.png 180px");
 
 // Pentru manifest: două mărimi maskable, cu marjă proprie.
-writeFileSync(join(ROOT, "public", "brand", "icon-192.png"), await png(192, { rounded: 22 }));
-writeFileSync(join(ROOT, "public", "brand", "icon-512.png"), await png(512, { rounded: 22 }));
+writeFileSync(join(BRAND, "icon-192.png"), await png(192, { rounded: 22 }));
+writeFileSync(join(BRAND, "icon-512.png"), await png(512, { rounded: 22 }));
 console.log("brand/icon-192.png, brand/icon-512.png");
+
+// Variantele păstrate: marca albă pe transparent, vectorial.
+for (const variant of MARK_VARIANTS) {
+  const dir = join(BRAND, "variante", variant);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "marca.svg"), markSvg({ variant, fg: FG }) + "\n");
+  console.log(`brand/variante/${variant}/marca.svg`);
+}

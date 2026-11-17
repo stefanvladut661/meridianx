@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
-import { Mark } from "@/components/site/mark";
+import { GlassMark } from "@/components/site/mark";
 import { LEGAL_LINKS } from "@/components/site/legal-links";
 import { Reveal } from "@/components/site/motion";
 import { Icon } from "@/components/site/ui";
@@ -38,7 +38,7 @@ function Nav() {
         aria-label="Principal"
       >
         <Link href="/video" className="flex items-center gap-2.5 text-bone">
-          <Mark size={24} />
+          <GlassMark size={22} />
           <span className="flex items-baseline gap-1.5">
             <span className="font-md-display text-[15px] font-bold tracking-tight">
               MERIDIAN

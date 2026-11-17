@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "@/i18n/navigation";
-import { Mark } from "@/components/site/mark";
+import { GlassMark } from "@/components/site/mark";
 
 /* ============================================================
    VĂLUL DE TRECERE AL PORȚII
@@ -77,7 +77,7 @@ export function useWorldWipe() {
             />
             <span className="ws-wipe-label fixed inset-0 z-[91] grid place-items-center">
               <span className="flex flex-col items-center gap-4 text-bone">
-                <Mark size={44} />
+                <GlassMark size={44} />
                 <span className="font-md-display text-[clamp(1.6rem,5vw,2.6rem)] font-bold tracking-[0.2em]">
                   {NAME[leaving.to]}
                 </span>

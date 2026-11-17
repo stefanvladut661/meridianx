@@ -171,6 +171,6 @@ Cât timp lipsesc datele de contact, subsolul scrie explicit că sunt placeholde
 | Cifrele de capabilitate | `CAPABILITY_STATS` | `isPlaceholder: true` |
 | Plăcile media din hero și din secțiunea de servicii | `MediaFrame` în `components/site/ui.tsx` | badge **exemplu** pe placă; butonul de redare e inert până intră materialul real |
 | Afirmații despre programele de finanțare | `software-content.ts` | comentarii `TODO: verificat juridic` |
-| Logo | `components/site/mark.tsx` | marcă redesenată vectorial după `public/brand/meridian-logo.jpeg` |
+| Logo | `lib/brand/mark.mjs` (geometria), `components/site/mark.tsx` | varianta „glob” e activă; „egal” și „vechi” sunt păstrate în `public/brand/variante/`. Se schimbă din `ACTIVE_MARK`, iar iconurile se refac cu `node scripts/brand-icons.mjs` |
 
 Lista de lansare completă e în `PLAN.md`.

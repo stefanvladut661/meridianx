@@ -1,0 +1,157 @@
+/* ============================================================
+   Discul de sticlă al mărcii (GlassMark din mark.tsx).
+
+   Trei straturi: fondul de sticlă (gradient translucid + muchii
+   interioare), muchia de lumină (::before — un conic-gradient
+   decupat la 1px, care se poate roti) și reflexia (::after — o
+   bandă diagonală care trece peste disc). Fără backdrop-filter:
+   discul stă în bare care au deja blur, iar pe iPhone fiecare
+   backdrop-filter în plus costă un layer compozit.
+   ============================================================ */
+
+@property --gm-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 220deg;
+}
+
+.glass {
+  --gm-fill-a: rgb(255 255 255 / 0.13);
+  --gm-fill-b: rgb(255 255 255 / 0.015);
+  --gm-top: rgb(255 255 255 / 0.22);
+  --gm-bottom: rgb(0 0 0 / 0.35);
+  --gm-glow: rgb(76 125 255 / 0.5);
+  --gm-rim-base: rgb(255 255 255 / 0.1);
+  --gm-rim-mid: rgb(76 125 255 / 0.95);
+  --gm-rim-peak: rgb(255 255 255 / 0.95);
+  --gm-sheen: rgb(255 255 255 / 0.28);
+
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 120% at 30% 12%, var(--gm-fill-a), transparent 58%),
+    linear-gradient(160deg, var(--gm-fill-a), var(--gm-fill-b));
+  box-shadow:
+    inset 0 1px 0 var(--gm-top),
+    inset 0 -1px 0 var(--gm-bottom),
+    0 8px 22px -12px var(--gm-glow);
+}
+
+/* Hârtia de la software: sticlă albă, muchie închisă. */
+[data-scope="software"] .glass {
+  --gm-fill-a: rgb(255 255 255 / 0.95);
+  --gm-fill-b: rgb(255 255 255 / 0.55);
+  --gm-top: rgb(255 255 255 / 1);
+  --gm-bottom: rgb(18 23 27 / 0.08);
+  --gm-glow: rgb(18 23 27 / 0.3);
+  --gm-rim-base: rgb(18 23 27 / 0.12);
+  --gm-rim-mid: rgb(76 125 255 / 0.85);
+  --gm-rim-peak: rgb(18 23 27 / 0.55);
+  --gm-sheen: rgb(255 255 255 / 0.85);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--gm-angle),
+    var(--gm-rim-base) 0deg,
+    var(--gm-rim-mid) 70deg,
+    var(--gm-rim-peak) 110deg,
+    var(--gm-rim-base) 175deg,
+    var(--gm-rim-base) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    var(--gm-sheen) 50%,
+    transparent 64%
+  );
+  translate: -120% 0;
+  pointer-events: none;
+}
+
+.mark {
+  position: relative;
+  z-index: 1;
+}
+
+/* Poarta și video: lumina circulă pe muchie, reflexia trece rar. */
+.ambient::before {
+  animation: gm-spin 8s linear infinite;
+}
+.ambient::after {
+  animation: gm-sheen 7s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
+}
+
+@keyframes gm-spin {
+  to {
+    --gm-angle: 580deg;
+  }
+}
+@keyframes gm-sheen {
+  0%,
+  82% {
+    translate: -120% 0;
+  }
+  100% {
+    translate: 120% 0;
+  }
+}
+
+/* Software și subsoluri: o singură trecere, sub 400ms. */
+.hover:hover::after,
+a:hover .hover::after,
+a:focus-visible .hover::after {
+  animation: gm-pass 380ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes gm-pass {
+  from {
+    translate: -120% 0;
+  }
+  to {
+    translate: 120% 0;
+  }
+}
+
+/* Pe touch: o tură la încărcare, apoi liniște. */
+@media (hover: none), (max-width: 767px) {
+  .ambient::before {
+    animation: gm-spin 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1;
+  }
+  .ambient::after {
+    animation: gm-pass 900ms cubic-bezier(0.4, 0, 0.2, 1) 600ms 1 both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass::before,
+  .glass::after {
+    animation: none !important;
+  }
+  .glass::after {
+    display: none;
+  }
+}

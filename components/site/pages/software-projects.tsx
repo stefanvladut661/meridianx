@@ -3,7 +3,7 @@
 import type { ComponentProps } from "react";
 import { Link } from "@/i18n/navigation";
 import { LEGAL_LINKS } from "@/components/site/legal-links";
-import { Mark } from "@/components/site/mark";
+import { GlassMark } from "@/components/site/mark";
 import { Reveal } from "@/components/site/motion";
 import { Icon } from "@/components/site/ui";
 import { DEMOS, demoPoster } from "@/components/site/app-demos/registry";
@@ -196,7 +196,7 @@ export function ProjectsIndexScreen() {
           aria-label="Principal"
         >
           <Link href="/software" className="flex items-center gap-2.5 text-bone">
-            <Mark size={24} />
+            <GlassMark size={22} motion="hover" />
             <span className="flex items-baseline gap-1.5">
               <span className="font-md-display text-[15px] font-bold tracking-tight">MERIDIAN</span>
               <span className="hidden font-md-mono text-[11px] tracking-widest text-dim sm:inline">

@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { useId, useState, type ReactNode } from "react";
-import { Mark } from "@/components/site/mark";
+import { GlassMark } from "@/components/site/mark";
 import { ClientMark } from "@/components/site/client-marks";
 import { LEGAL_LINKS } from "@/components/site/legal-links";
 import { VideoLeadForm } from "@/components/site/video-form";
@@ -132,7 +132,7 @@ function Nav() {
           className="flex shrink-0 items-center gap-2 pl-0.5 text-bone sm:gap-2.5 sm:pl-1"
         >
           <span className="block origin-left scale-[0.82] sm:scale-100">
-            <Mark size={26} />
+            <GlassMark size={24} />
           </span>
           <span className="font-md-display text-[13px] font-semibold tracking-[0.1em] sm:text-[15px] sm:tracking-[0.18em]">
             MERIDIAN
@@ -1018,7 +1018,7 @@ function Foot() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <span className="flex items-center gap-2.5 text-bone">
-            <Mark size={25} />
+            <GlassMark size={22} motion="hover" />
             <span className="font-md-display text-[16px] font-bold tracking-tight">
               MERIDIAN
             </span>

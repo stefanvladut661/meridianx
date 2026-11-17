@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Mark } from "@/components/site/mark";
+import { GlassMark } from "@/components/site/mark";
 import { LEGAL_LINKS } from "@/components/site/legal-links";
 import { getDivisionFromCookies } from "@/lib/division";
 
@@ -38,7 +38,7 @@ export default async function LegalLayout({
       <header className="border-b border-hair">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-5 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5 text-bone">
-            <Mark size={24} />
+            <GlassMark size={22} motion="hover" />
             <span className="font-md-display text-[15px] font-bold tracking-tight">
               MERIDIAN
             </span>

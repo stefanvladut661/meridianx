@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
-import { Mark } from "@/components/site/mark";
+import { GlassMark } from "@/components/site/mark";
 import { LEGAL_LINKS } from "@/components/site/legal-links";
 import { MeridianSoftware, MeridianVideo } from "@/components/site/meridian";
 import { Reveal, useReducedMotion } from "@/components/site/motion";
@@ -197,7 +197,7 @@ function TopBar() {
     <header className="absolute inset-x-0 top-0 z-30">
       <div className="mx-auto flex h-16 max-w-[1500px] items-center gap-4 px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5 text-bone">
-          <Mark size={24} />
+          <GlassMark size={22} />
           <span className="font-md-display text-[15px] font-semibold tracking-[0.2em]">
             MERIDIAN
           </span>
@@ -789,7 +789,7 @@ function Foot() {
     <footer className="relative overflow-hidden border-t border-hair">
       <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-10 gap-y-5 px-5 py-8 sm:px-8">
         <span className="flex items-center gap-2.5 text-bone">
-          <Mark size={22} />
+          <GlassMark size={20} motion="hover" />
           <span className="font-md-display text-[14px] font-semibold tracking-[0.2em]">
             MERIDIAN
           </span>

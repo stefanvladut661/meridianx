@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { markSvg } from "@/lib/brand/mark.mjs";
 
 /**
  * Imaginile de Open Graph, generate dinamic (FAZA 7).
@@ -67,6 +68,8 @@ export async function GET(request: Request) {
         ? "Video și software, sub același acoperiș"
         : "Web și aplicații la comandă");
   const subtitle = searchParams.get("subtitle")?.slice(0, 140) ?? "";
+  // Marca cu săgeata în culoarea textului lumii, ca în bara site-ului.
+  const markSrc = `data:image/svg+xml;base64,${btoa(markSvg({ fg: world.fg, pad: 20 }))}`;
 
   return new ImageResponse(
     (
@@ -132,14 +135,8 @@ export async function GET(request: Request) {
           : null}
 
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-          <div
-            style={{
-              width: "14px",
-              height: "14px",
-              background: world.accent,
-              display: "flex",
-            }}
-          />
+          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse nu are next/image */}
+          <img src={markSrc} width={44} height={44} alt="" />
           <div
             style={{
               color: world.fg,
