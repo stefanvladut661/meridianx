@@ -74,7 +74,7 @@ export function ActivateFlow() {
             aria-current={i === step ? "step" : undefined}
             className="flex items-center gap-1.5 rounded-full border border-white/[0.07] px-2.5 py-1 text-[13px] text-muted-foreground"
           >
-            <span className={cn("pu-num flex h-4 w-4 items-center justify-center rounded-full text-[10.5px]", i === step ? "bg-lav text-[#171222]" : "bg-white/[0.08]")}>{i < step ? "✓" : i + 1}</span>
+            <span className={cn("pu-num flex h-4 w-4 items-center justify-center rounded-full text-[10.5px]", i === step ? "bg-lav text-on-lav" : "bg-white/[0.08]")}>{i < step ? "✓" : i + 1}</span>
             {label}
           </li>
         ))}
@@ -198,7 +198,7 @@ function RecoveryCodeCard({ code }: { code: string }) {
       </div>
       <RecoveryWarning />
       <label className="mt-3 flex items-start gap-2 text-[13px] text-muted-foreground">
-        <input type="checkbox" checked={saved} onChange={(event) => setSaved(event.target.checked)} className="mt-0.5 accent-[#8FE3B0]" />
+        <input type="checkbox" checked={saved} onChange={(event) => setSaved(event.target.checked)} className="mt-0.5 accent-mint" />
         L-am notat în afara seifului. Nu se mai afișează.
       </label>
       <Btn variant="primary" className="mt-3 w-full justify-center" icon={CheckCircle2} disabled={!saved} onClick={() => vault.acknowledgeRecoveryCode()}>
@@ -283,7 +283,7 @@ function RecoverSteps() {
       <InlineNote tone="neutral" className="mt-4">
         Fără cod: un membru activ te elimină și te reinvită.
       </InlineNote>
-      <Link href="/vault/activare" className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-lav px-4 text-[15px] font-medium text-[#171222] transition-colors hover:bg-[#D4C7FF]">
+      <Link href="/vault/activare" className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-lav px-4 text-[15px] font-medium text-on-lav transition-colors hover:bg-lav-hover">
         <KeyRound className="h-4 w-4" aria-hidden="true" />
         Activează cu parola temporară
       </Link>

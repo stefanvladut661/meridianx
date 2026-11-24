@@ -37,7 +37,7 @@ export default async function AdminLoginPage({
         <div className="pu-aurora absolute inset-0" aria-hidden="true" />
         <div className="pu-gridlines absolute inset-0 opacity-30" aria-hidden="true" />
         <div className="relative flex items-center gap-3">
-          <PanouMark />
+          <PanouMark motion="ambient" />
           <p className="pu-display text-[20px] leading-none tracking-[0.16em]">MERIDIAN</p>
         </div>
         <div className="relative max-w-md">
@@ -60,7 +60,7 @@ export default async function AdminLoginPage({
           <h1 className="text-[28px] font-semibold leading-tight">Intră în panou</h1>
 
           {error ? (
-            <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose/25 bg-rose/[0.08] px-3.5 py-3 text-[14px] leading-relaxed text-[#FFC2CE]">
+            <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose/25 bg-rose/[0.08] px-3.5 py-3 text-[14px] leading-relaxed text-rose-ink-2">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{error}</span>
             </div>

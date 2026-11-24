@@ -46,10 +46,14 @@ export function Menu({
           role="menu"
           onClick={(event) => {
             // Un link sau un buton din meniu îl închide; textul din el nu.
-            if ((event.target as HTMLElement).closest("a, button")) setOpen(false);
+            // Închiderea vine DUPĂ clic (setTimeout), nu în el: altfel React scoate
+            // meniul din pagină înainte ca browserul să trimită formularul de sub
+            // buton, iar un formular scos din pagină nu se mai trimite. Așa nu mergea
+            // „Ieși din cont” din meniul avatarului (constatat pe 24 nov 2026).
+            if ((event.target as HTMLElement).closest("a, button")) window.setTimeout(() => setOpen(false), 0);
           }}
           className={cn(
-            "absolute top-full z-50 mt-2 rounded-2xl border border-white/[0.09] bg-[#121216] p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95)]",
+            "absolute top-full z-50 mt-2 rounded-2xl border border-white/[0.09] bg-pop p-2 shadow-(--pu-shadow-pop)",
             align === "end" ? "right-0" : "left-0",
             className
           )}

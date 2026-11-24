@@ -42,8 +42,9 @@
     0 8px 22px -12px var(--gm-glow);
 }
 
-/* Hârtia de la software: sticlă albă, muchie închisă. */
-[data-scope="software"] .glass {
+/* Hârtia de la software și tema deschisă a panoului: sticlă albă, muchie închisă. */
+[data-scope="software"] .glass,
+:root[data-panou-tema="deschisa"] .glass {
   --gm-fill-a: rgb(255 255 255 / 0.95);
   --gm-fill-b: rgb(255 255 255 / 0.55);
   --gm-top: rgb(255 255 255 / 1);

@@ -23,7 +23,7 @@ const RESULT: Record<"ok" | "eroare" | "sarit", { tone: PillTone; label: string;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const chip = (active: boolean) =>
-  cn("whitespace-nowrap rounded-full px-3 py-1.5 text-[14px] font-medium transition-colors", active ? "bg-white/[0.11] text-foreground shadow-[0_1px_0_rgba(255,255,255,0.07)_inset]" : "text-muted-foreground hover:text-foreground");
+  cn("whitespace-nowrap rounded-full px-3 py-1.5 text-[14px] font-medium transition-colors", active ? "bg-white/[0.11] text-foreground shadow-(--pu-shadow-inset)" : "text-muted-foreground hover:text-foreground");
 
 /** /admin/postari/istoric — fiecare acțiune a modulului: cine, ce, când, rezultatul. Ultimele 300. */
 export default async function IstoricPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

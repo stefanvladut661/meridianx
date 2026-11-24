@@ -42,7 +42,7 @@ export function PanouSidebar({
   const firmaActive = active.id === "firma";
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[266px] flex-col border-r border-white/[0.06] bg-[#09090C] lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[266px] flex-col border-r border-white/[0.06] bg-side lg:flex">
       <Link href="/admin" className="flex items-center gap-3 px-5 pb-6 pt-6">
         <PanouMark />
         <p className="pu-display min-w-0 text-[20px] leading-none tracking-[0.16em] text-foreground">MERIDIAN</p>
@@ -65,7 +65,7 @@ export function PanouSidebar({
               {isActive ? <BaraActiva /> : null}
               <module.icon className={cn("h-[17px] w-[17px] shrink-0", isActive ? "text-lav" : "text-foreground/70 group-hover:text-white")} aria-hidden="true" />
               <span className="truncate">{module.label}</span>
-              {count > 0 ? <span className="pu-num ml-auto rounded-full border border-lav/25 bg-lav/12 px-1.5 text-[12px] font-medium leading-[18px] text-[#D8CCFF]">{count}</span> : null}
+              {count > 0 ? <span className="pu-num ml-auto rounded-full border border-lav/25 bg-lav/12 px-1.5 text-[12px] font-medium leading-[18px] text-lav-ink">{count}</span> : null}
             </Link>
           );
         })}

@@ -50,7 +50,7 @@ function WorkspaceSwitch({ workspaces, currentId }: { workspaces: WorkspaceSumma
               title={workspace.tokenConfigured ? undefined : `Fără cheie: setează ${workspace.tokenEnv} în Vercel`}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors",
-                active ? "bg-white/[0.11] text-foreground shadow-[0_1px_0_rgba(255,255,255,0.07)_inset]" : "text-muted-foreground hover:text-foreground"
+                active ? "bg-white/[0.11] text-foreground shadow-(--pu-shadow-inset)" : "text-muted-foreground hover:text-foreground"
               )}
             >
               <span className={cn("h-1.5 w-1.5 rounded-full", workspace.tokenConfigured ? "bg-mint" : "bg-white/25")} aria-hidden="true" />
@@ -96,7 +96,7 @@ export function CautariHeader({
               aria-current={isActive ? "page" : undefined}
               className={cn(
                 "shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[14px] font-medium transition-colors",
-                isActive ? "bg-white/[0.11] text-foreground shadow-[0_1px_0_rgba(255,255,255,0.07)_inset]" : "text-muted-foreground hover:text-foreground"
+                isActive ? "bg-white/[0.11] text-foreground shadow-(--pu-shadow-inset)" : "text-muted-foreground hover:text-foreground"
               )}
             >
               {tab.label}

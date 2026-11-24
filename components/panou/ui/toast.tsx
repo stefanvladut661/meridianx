@@ -45,12 +45,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             className={cn(
-              "pointer-events-auto flex w-full max-w-sm items-start gap-2.5 rounded-xl border px-3.5 py-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] animate-rise",
+              "pointer-events-auto flex w-full max-w-sm items-start gap-2.5 rounded-xl border px-3.5 py-3 shadow-(--pu-shadow-float) animate-rise",
               toast.tone === "error"
-                ? "border-rose/25 bg-[#1A1013] text-[#FFC2CE]"
+                ? "border-rose/25 bg-rose-wash text-rose-ink-2"
                 : toast.tone === "warn"
-                  ? "border-apricot/25 bg-[#191310] text-[#FFD0AC]"
-                  : "border-mint/25 bg-[#0F1712] text-[#C4F5D8]"
+                  ? "border-apricot/25 bg-apricot-wash text-apricot-ink-2"
+                  : "border-mint/25 bg-mint-wash text-mint-ink-3"
             )}
           >
             {toast.tone === "error" || toast.tone === "warn" ? (

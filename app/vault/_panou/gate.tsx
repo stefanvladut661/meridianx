@@ -111,7 +111,7 @@ function VaultBar() {
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-mint/15 bg-mint/[0.04] px-3.5 py-2.5">
-      <span className="flex items-center gap-1.5 text-[13px] text-[#B4F2CD]" aria-live="polite">
+      <span className="flex items-center gap-1.5 text-[13px] text-mint-ink-2" aria-live="polite">
         <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
         {snapshot ? (
           <>

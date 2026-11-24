@@ -142,7 +142,7 @@ function AlegeOra({ onSalveaza, onRenunta }: { onSalveaza: (iso: string) => void
           ))}
         </div>
         {eroare ? (
-          <p id={`${id}-eroare`} role="alert" className="mt-2 text-[14px] text-[#FFB0C0]">
+          <p id={`${id}-eroare`} role="alert" className="mt-2 text-[14px] text-rose-ink">
             {eroare}
           </p>
         ) : null}
@@ -272,7 +272,7 @@ export function CallCard({
             {!firma.este_mobil ? <p className="w-full text-[13.5px] text-muted-foreground sm:text-[13px]">Număr fix: fără WhatsApp după apel.</p> : null}
           </div>
         ) : (
-          <p className="mt-3 rounded-xl border border-rose/25 bg-rose/[0.07] px-3 py-2 text-[14px] text-[#FFC2CE]">
+          <p className="mt-3 rounded-xl border border-rose/25 bg-rose/[0.07] px-3 py-2 text-[14px] text-rose-ink-2">
             Fără telefon în fișă: marchează „Număr greșit”.
           </p>
         )}
@@ -320,7 +320,7 @@ export function CallCard({
         </div>
 
         {linie.rezultat === "nu_raspunde" ? (
-          <p className="mt-2 text-[14px] leading-snug text-[#FFD0AC] sm:text-[13px]">
+          <p className="mt-2 text-[14px] leading-snug text-apricot-ink-2 sm:text-[13px]">
             N-a răspuns: înapoi în distribuție. O poți suna din nou azi.
           </p>
         ) : null}

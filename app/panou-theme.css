@@ -35,12 +35,6 @@
   --color-input: hsl(var(--pu-input));
   --color-ring: hsl(var(--pu-ring));
 
-  --color-lav: #c6b5ff;
-  --color-apricot: #ffb27a;
-  --color-mint: #8fe3b0;
-  --color-sky: #8fd3ff;
-  --color-rose: #ff8fa8;
-
   --animate-dotpulse: pu-dotpulse 1.6s ease-in-out infinite;
   --animate-rise: pu-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-sweep: pu-sweep 1.4s linear infinite;
@@ -76,6 +70,79 @@
   }
 }
 
+/* ------------------------------------------------------------
+   Culorile panoului ca variabile (nu `inline`): utilitarele citesc
+   var(--color-…), deci tema deschisă le poate schimba dintr-un singur
+   loc. Valorile de aici sunt tema închisă, exact ca înainte.
+
+   - accentele: lav, mint, sky, rose, apricot;
+   - *-ink: textul colorat de pe fundalurile tentate (pill-uri, alerte);
+   - on-*: textul de pe o umplere plină (butonul lav, comutatorul);
+   - suprafețele: treptele de gri pe care ecranele le aveau ca hex.
+   ------------------------------------------------------------ */
+@theme {
+  --color-lav: #c6b5ff;
+  --color-apricot: #ffb27a;
+  --color-mint: #8fe3b0;
+  --color-sky: #8fd3ff;
+  --color-rose: #ff8fa8;
+  --color-mint-strong: #5fcb8b;
+  --color-quiet: #3f3f4a;
+
+  --color-lav-ink: #d8ccff;
+  --color-lav-hover: #d4c7ff;
+  --color-mint-ink: #a7efc3;
+  --color-mint-ink-2: #b4f2cd;
+  --color-mint-ink-3: #c4f5d8;
+  --color-apricot-ink: #ffc79c;
+  --color-apricot-ink-2: #ffd0ac;
+  --color-sky-ink: #aee3ff;
+  --color-rose-ink: #ffb0c0;
+  --color-rose-ink-2: #ffc2ce;
+  --color-rose-ink-3: #ffd6de;
+
+  --color-on-lav: #171222;
+  --color-on-mint: #0b1a12;
+  --color-on-fg: #0c0c10;
+
+  --color-side: #09090c;
+  --color-bar: #0b0b0f;
+  --color-deep: #0c0c10;
+  --color-well-deep: #08080b;
+  --color-well: #0a0a0e;
+  --color-sunken: #0f0f13;
+  --color-sheet: #101014;
+  --color-sheet-2: #101015;
+  --color-pop: #121216;
+  --color-field: #14141a;
+  --color-field-2: #141418;
+  --color-tip: #15151a;
+  --color-float: #16151f;
+  --color-raise: #17171c;
+  --color-lav-sel: #1b1830;
+  --color-head-1: #1a1a22;
+  --color-head-2: #1a1c26;
+  --color-head-3: #22242f;
+  --color-cut: #12161a;
+  --color-mint-wash: #0f1712;
+  --color-apricot-wash: #191310;
+  --color-rose-wash: #1a1013;
+
+  /* Plăcile media (previzualizări de reclame, clipuri) */
+  --color-tile-lav: #2a2340;
+  --color-tile-lav-2: #1a1826;
+  --color-tile-lav-3: #1b1728;
+  --color-tile-lav-end: #101018;
+  --color-tile-lav-end-2: #121018;
+  --color-tile-warm: #2b2118;
+  --color-tile-warm-2: #1d1712;
+  --color-tile-warm-end: #100f0c;
+  --color-tile-ember: #241a16;
+  --color-tile-ember-end: #12100f;
+  --color-tile-gray: #22222a;
+  --color-tile-gray-end: #111114;
+}
+
 .panou-ui {
   --pu-background: 250 8% 5%;
   --pu-foreground: 40 8% 94%;
@@ -106,6 +173,29 @@
   --font-body: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, monospace;
 
+  /* Ce nu e o culoare de utilitar: umbre, sticla barei, grila, lumina. */
+  --pu-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -40px rgba(0, 0, 0, 0.9);
+  --pu-shadow-inset: 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+  --pu-shadow-modal: 0 30px 80px -30px rgba(0, 0, 0, 0.95);
+  --pu-shadow-pop: 0 24px 60px -20px rgba(0, 0, 0, 0.95);
+  --pu-shadow-float: 0 20px 50px -20px rgba(0, 0, 0, 0.9);
+  --pu-shadow-menu: 0 16px 40px -16px rgba(0, 0, 0, 0.9);
+  --pu-shadow-edge: -12px 0 12px -12px rgba(0, 0, 0, 0.7);
+  --pu-glass-bg: rgba(12, 12, 16, 0.72);
+  --pu-grid-line: rgba(255, 255, 255, 0.04);
+  --pu-chart-grid: rgba(255, 255, 255, 0.055);
+  --pu-chart-tick: rgba(255, 255, 255, 0.42);
+  --pu-chart-cursor: rgba(255, 255, 255, 0.16);
+  --pu-ring-track: rgba(255, 255, 255, 0.1);
+  --pu-selection: rgba(198, 181, 255, 0.28);
+  --pu-scroll: rgba(255, 255, 255, 0.14);
+  --pu-scroll-thumb: rgba(255, 255, 255, 0.12);
+  --pu-glow-lav: rgba(198, 181, 255, 0.13);
+  --pu-glow-apricot: rgba(255, 178, 122, 0.09);
+  --pu-glow-mint: rgba(143, 227, 176, 0.06);
+  --pu-seal-mint: rgba(143, 227, 176, 0.09);
+  --pu-seal-lav: rgba(198, 181, 255, 0.07);
+
   color-scheme: dark;
   background-color: hsl(var(--pu-background));
   color: hsl(var(--pu-foreground));
@@ -131,7 +221,7 @@
   }
 
   .panou-ui ::selection {
-    background: rgba(198, 181, 255, 0.28);
+    background: var(--pu-selection);
   }
 
   .panou-ui :focus-visible {
@@ -142,14 +232,14 @@
 
   .panou-ui * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+    scrollbar-color: var(--pu-scroll) transparent;
   }
   .panou-ui *::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
   .panou-ui *::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--pu-scroll-thumb);
     border-radius: 999px;
     border: 3px solid transparent;
     background-clip: content-box;
@@ -162,7 +252,7 @@
 }
 
 @utility pu-glass {
-  background: rgba(12, 12, 16, 0.72);
+  background: var(--pu-glass-bg);
   backdrop-filter: blur(18px) saturate(140%);
 }
 
@@ -181,20 +271,20 @@
 }
 
 @utility pu-gridlines {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-image: linear-gradient(to right, var(--pu-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pu-grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 @utility pu-aurora {
-  background: radial-gradient(60% 80% at 12% 0%, rgba(198, 181, 255, 0.13), transparent 60%),
-    radial-gradient(50% 60% at 92% 8%, rgba(255, 178, 122, 0.09), transparent 65%),
-    radial-gradient(80% 60% at 60% 100%, rgba(143, 227, 176, 0.06), transparent 70%);
+  background: radial-gradient(60% 80% at 12% 0%, var(--pu-glow-lav), transparent 60%),
+    radial-gradient(50% 60% at 92% 8%, var(--pu-glow-apricot), transparent 65%),
+    radial-gradient(80% 60% at 60% 100%, var(--pu-glow-mint), transparent 70%);
 }
 
 @utility pu-sealed {
-  background: radial-gradient(70% 90% at 50% 0%, rgba(143, 227, 176, 0.09), transparent 65%),
-    radial-gradient(60% 70% at 100% 100%, rgba(198, 181, 255, 0.07), transparent 70%);
+  background: radial-gradient(70% 90% at 50% 0%, var(--pu-seal-mint), transparent 65%),
+    radial-gradient(60% 70% at 100% 100%, var(--pu-seal-lav), transparent 70%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -206,4 +296,156 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ============================================================
+   Tema deschisă
+   ------------------------------------------------------------
+   Se alege din bara de sus (soarele / luna) și stă în cookie-ul
+   `panou-tema`; layout-ul o pune pe <html> ca data-panou-tema.
+   Aceleași trepte ca tema închisă, inversate: pagina gri-hârtie,
+   cardurile albe, textul cerneală; accentele se închid până trec AA
+   ca text pe alb și pe tenta lor (mint #157347 are 4,7:1 pe mint/15).
+
+   Truc: --color-white devine cerneala. Ecranele își desenează liniile
+   și hover-urile cu `white/[0.06]`, `border-white/[0.1]`…; pe hârtie
+   aceleași clase dau linii și umbre fine de cerneală, fără să atingem
+   fiecare ecran. Ce trebuie să rămână alb pe bune (previzualizarea
+   Google) folosește `#ffffff` literal.
+   ============================================================ */
+:root[data-panou-tema="deschisa"],
+:root[data-panou-tema="deschisa"] .panou-ui {
+  --pu-background: 240 14% 96.5%;
+  --pu-foreground: 250 18% 10%;
+  --pu-card: 0 0% 100%;
+  --pu-card-foreground: 250 18% 10%;
+  --pu-popover: 0 0% 100%;
+  --pu-popover-foreground: 250 18% 10%;
+  --pu-primary: 251 71% 58%;
+  --pu-primary-foreground: 0 0% 100%;
+  --pu-secondary: 245 14% 93%;
+  --pu-secondary-foreground: 250 18% 10%;
+  --pu-muted-foreground: 250 8% 32%;
+  --pu-accent-foreground: 250 18% 10%;
+  --pu-destructive: 344 67% 44%;
+  --pu-destructive-foreground: 0 0% 100%;
+  --pu-border: 245 12% 87%;
+  --pu-input: 245 12% 82%;
+  --pu-ring: 251 71% 58%;
+  --muted: hsl(245 14% 94%);
+  --accent: hsl(245 14% 92%);
+
+  --color-white: #16141e;
+
+  --color-lav: #6347e0;
+  --color-apricot: #a24f0a;
+  --color-mint: #157347;
+  --color-sky: #0b65a3;
+  --color-rose: #b8264f;
+  --color-mint-strong: #12693f;
+  --color-quiet: #b9b8c4;
+
+  --color-lav-ink: #4a31c4;
+  --color-lav-hover: #5236d6;
+  --color-mint-ink: #11613f;
+  --color-mint-ink-2: #11613f;
+  --color-mint-ink-3: #11613f;
+  --color-apricot-ink: #8a4208;
+  --color-apricot-ink-2: #8a4208;
+  --color-sky-ink: #0b5488;
+  --color-rose-ink: #a51d45;
+  --color-rose-ink-2: #a51d45;
+  --color-rose-ink-3: #a51d45;
+
+  --color-on-lav: #ffffff;
+  --color-on-mint: #ffffff;
+  --color-on-fg: #ffffff;
+
+  --color-side: #fbfbfd;
+  --color-bar: #ffffff;
+  --color-deep: #eeeef3;
+  --color-well-deep: #f7f7fa;
+  --color-well: #f5f5f8;
+  --color-sunken: #f3f3f7;
+  --color-sheet: #ffffff;
+  --color-sheet-2: #f8f8fb;
+  --color-pop: #ffffff;
+  --color-field: #ffffff;
+  --color-field-2: #ffffff;
+  --color-tip: #ffffff;
+  --color-float: #ffffff;
+  --color-raise: #f4f3f9;
+  --color-lav-sel: #efebff;
+  --color-head-1: #f1f1f6;
+  --color-head-2: #eeedf8;
+  --color-head-3: #ebebf1;
+  --color-cut: #ffffff;
+  --color-mint-wash: #ecf8f1;
+  --color-apricot-wash: #fdf3ea;
+  --color-rose-wash: #fdeff3;
+
+  --color-tile-lav: #e2d9ff;
+  --color-tile-lav-2: #ece7fd;
+  --color-tile-lav-3: #ece7fd;
+  --color-tile-lav-end: #f7f6fb;
+  --color-tile-lav-end-2: #f6f4fc;
+  --color-tile-warm: #fde3cd;
+  --color-tile-warm-2: #fdeee0;
+  --color-tile-warm-end: #fbf8f4;
+  --color-tile-ember: #fbe1d3;
+  --color-tile-ember-end: #faf6f3;
+  --color-tile-gray: #e7e7ee;
+  --color-tile-gray-end: #f6f6f9;
+
+  --pu-shadow-card: 0 1px 2px rgba(22, 20, 40, 0.05), 0 12px 32px -24px rgba(22, 20, 40, 0.25);
+  --pu-shadow-inset: 0 1px 2px rgba(22, 20, 40, 0.08);
+  --pu-shadow-modal: 0 30px 80px -30px rgba(22, 20, 40, 0.35);
+  --pu-shadow-pop: 0 24px 60px -20px rgba(22, 20, 40, 0.3);
+  --pu-shadow-float: 0 20px 50px -20px rgba(22, 20, 40, 0.3);
+  --pu-shadow-menu: 0 16px 40px -16px rgba(22, 20, 40, 0.28);
+  --pu-shadow-edge: -12px 0 12px -12px rgba(22, 20, 40, 0.18);
+  --pu-glass-bg: rgba(250, 250, 252, 0.82);
+  --pu-grid-line: rgba(22, 20, 40, 0.06);
+  --pu-chart-grid: rgba(22, 20, 40, 0.08);
+  --pu-chart-tick: rgba(22, 20, 40, 0.58);
+  --pu-chart-cursor: rgba(22, 20, 40, 0.2);
+  --pu-ring-track: rgba(22, 20, 40, 0.1);
+  --pu-selection: rgba(99, 71, 224, 0.2);
+  --pu-scroll: rgba(22, 20, 40, 0.22);
+  --pu-scroll-thumb: rgba(22, 20, 40, 0.2);
+  --pu-glow-lav: rgba(99, 71, 224, 0.12);
+  --pu-glow-apricot: rgba(214, 120, 40, 0.1);
+  --pu-glow-mint: rgba(26, 127, 82, 0.07);
+  --pu-seal-mint: rgba(26, 127, 82, 0.07);
+  --pu-seal-lav: rgba(99, 71, 224, 0.06);
+
+  color-scheme: light;
+}
+
+:root[data-panou-tema="deschisa"] .panou-ui .skip-link {
+  /* --accent e aici o suprafață gri-deschis: textul alb al linkului ar dispărea. */
+  color: hsl(var(--pu-foreground));
+}
+
+:root[data-panou-tema="deschisa"] body {
+  background: hsl(240 14% 96.5%);
+}
+
+/* La schimbarea temei culorile sar dintr-o dată, fără sute de tranziții
+   pornite în același cadru. Clasa stă pe <html> un singur cadru. */
+:root.pu-tema-schimb *,
+:root.pu-tema-schimb *::before,
+:root.pu-tema-schimb *::after {
+  transition: none !important;
+}
+
+/* Iconul butonului de temă: luna pe închis (duce la deschis), soarele pe deschis. */
+.pu-tema-soare {
+  display: none;
+}
+:root[data-panou-tema="deschisa"] .pu-tema-soare {
+  display: block;
+}
+:root[data-panou-tema="deschisa"] .pu-tema-luna {
+  display: none;
 }

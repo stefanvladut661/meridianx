@@ -29,9 +29,9 @@ export const LABEL = "block text-[13px] font-medium uppercase tracking-[0.12em] 
 export const EYEBROW = "text-[12.5px] uppercase tracking-[0.14em] text-muted-foreground";
 
 /** Rândurile de eroare / avertisment / ok din verificări, ca în prototip (`NewPlanPage`). */
-export const ROW_ERROR = "flex items-start gap-2 rounded-xl border border-rose/25 bg-rose/[0.07] px-3 py-2 text-[13.5px] leading-relaxed text-[#FFC2CE]";
-export const ROW_WARNING = "flex items-start gap-2 rounded-xl border border-apricot/25 bg-apricot/[0.07] px-3 py-2 text-[13.5px] leading-relaxed text-[#FFD0AC]";
-export const ROW_OK = "flex items-start gap-2 rounded-xl border border-mint/25 bg-mint/[0.07] px-3 py-2 text-[13.5px] leading-relaxed text-[#B4F2CD]";
+export const ROW_ERROR = "flex items-start gap-2 rounded-xl border border-rose/25 bg-rose/[0.07] px-3 py-2 text-[13.5px] leading-relaxed text-rose-ink-2";
+export const ROW_WARNING = "flex items-start gap-2 rounded-xl border border-apricot/25 bg-apricot/[0.07] px-3 py-2 text-[13.5px] leading-relaxed text-apricot-ink-2";
+export const ROW_OK = "flex items-start gap-2 rounded-xl border border-mint/25 bg-mint/[0.07] px-3 py-2 text-[13.5px] leading-relaxed text-mint-ink-2";
 
 /** Titlul unei pagini, ca în prototip: `h1` de 22/26px, subtitlu de 12.5px. */
 export const PAGE_TITLE = "text-[22px] font-semibold leading-none sm:text-[26px]";

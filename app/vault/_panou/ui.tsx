@@ -113,8 +113,8 @@ export function Ring({
   progress,
   size = 34,
   stroke = 3,
-  color = "#8FE3B0",
-  track = "rgba(255,255,255,0.1)",
+  color = "var(--color-mint)",
+  track = "var(--pu-ring-track)",
 }: {
   progress: number;
   size?: number;
@@ -126,13 +126,13 @@ export function Ring({
   const c = 2 * Math.PI * r;
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" style={{ stroke: track }} strokeWidth={stroke} />
       <circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke={color}
+        style={{ stroke: color }}
         strokeWidth={stroke}
         strokeLinecap="round"
         strokeDasharray={c}

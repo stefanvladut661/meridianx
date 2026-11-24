@@ -80,7 +80,7 @@ export default async function CreatePage({ searchParams }: { searchParams: Promi
     <div className="space-y-4">
       {header}
       {!materials.ok ? (
-        <p role="alert" className="rounded-xl border border-rose/25 bg-rose/[0.07] px-3.5 py-3 text-[14px] leading-relaxed text-[#FFC2CE]">
+        <p role="alert" className="rounded-xl border border-rose/25 bg-rose/[0.07] px-3.5 py-3 text-[14px] leading-relaxed text-rose-ink-2">
           Materialele nu se pot citi: {materials.message}
         </p>
       ) : null}

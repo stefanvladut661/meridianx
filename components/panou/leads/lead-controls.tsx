@@ -65,7 +65,7 @@ export function StatusControl({ leadId, current }: { leadId: string; current: Le
               }}
               className={cn(
                 "rounded-lg border px-2 py-2 text-[13px] transition-colors disabled:opacity-50",
-                active ? "border-lav/40 bg-lav/15 text-[#D8CCFF]" : "border-white/[0.09] text-foreground/60 hover:border-white/20 hover:text-foreground"
+                active ? "border-lav/40 bg-lav/15 text-lav-ink" : "border-white/[0.09] text-foreground/60 hover:border-white/20 hover:text-foreground"
               )}
             >
               {statusLabel(status)}

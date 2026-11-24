@@ -39,7 +39,7 @@ export function ConversiiPasi({ setup, calls }: { setup: ConversionSetup; calls:
               </Pill>
             </p>
             <p className="mt-1">Administrator → Setările contului → Raportarea apelurilor: pornită, cu „Conversii din apeluri”.</p>
-            {callReportingOn ? null : <p className="mt-1 text-[#FFC79C]">Apelurile din anunțuri nu se numără.</p>}
+            {callReportingOn ? null : <p className="mt-1 text-apricot-ink">Apelurile din anunțuri nu se numără.</p>}
           </li>
           <li>
             <strong className="font-semibold text-foreground">Butonul de apel</strong> — id-ul acțiunii „apel din anunț” merge în planul de căutare, la{" "}

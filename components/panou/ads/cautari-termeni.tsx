@@ -63,7 +63,7 @@ function MatchSelect({ id, value, onChange, term }: { id: string; value: MatchTy
       </label>
       <select id={id} value={value} onChange={(event) => onChange(event.target.value as MatchType)} className={selectSmallClass}>
         {(Object.keys(MATCH_TYPE_LABEL) as MatchType[]).map((option) => (
-          <option key={option} value={option} className="bg-[#14141A] text-foreground">
+          <option key={option} value={option} className="bg-field text-foreground">
             {MATCH_TYPE_LABEL[option]}
           </option>
         ))}

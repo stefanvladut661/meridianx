@@ -31,7 +31,7 @@ const GRUPE: Record<number, string> = {
   3: "Fără site publicat",
 };
 
-const TH = "sticky top-0 z-10 whitespace-nowrap border-b border-r border-white/[0.12] bg-[#22242F] px-2.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-foreground/90";
+const TH = "sticky top-0 z-10 whitespace-nowrap border-b border-r border-white/[0.12] bg-head-3 px-2.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-foreground/90";
 const TD = "border-b border-r border-white/[0.08] px-2.5 py-2 align-middle";
 
 export function FirmeTabel({ firme, acum, selectatId, grupe = false }: { firme: FirmaRand[]; acum: number; selectatId: string | null; grupe?: boolean }) {
@@ -129,7 +129,7 @@ export function FirmeTabel({ firme, acum, selectatId, grupe = false }: { firme: 
                 <Fragment key={f.id}>
                   {grupaNoua ? (
                     <tr>
-                      <th scope="colgroup" colSpan={coloane} className="border-b border-l border-r border-white/[0.12] bg-[#1A1C26] px-3 py-1.5 text-left text-[12.5px] font-semibold text-lav">
+                      <th scope="colgroup" colSpan={coloane} className="border-b border-l border-r border-white/[0.12] bg-head-2 px-3 py-1.5 text-left text-[12.5px] font-semibold text-lav">
                         {GRUPE[f.grupa_tabel]}
                       </th>
                     </tr>

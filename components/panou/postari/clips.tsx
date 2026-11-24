@@ -204,7 +204,7 @@ export function ClipsLot({
                     </p>
                   ) : null}
                   {error ? (
-                    <p role="alert" className="mt-1.5 text-[13px] text-[#FFC2CE]">
+                    <p role="alert" className="mt-1.5 text-[13px] text-rose-ink-2">
                       {error}
                     </p>
                   ) : null}

@@ -211,7 +211,7 @@ export function ConversiiCreare({
                       <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-foreground">{spec.type}</span>
                     </div>
                     {existing[kind] ? (
-                      <p className="mt-1.5 text-[13.5px] leading-snug text-[#FFC79C]">Există deja „{existing[kind]}”: o a doua principală ar număra dublu.</p>
+                      <p className="mt-1.5 text-[13.5px] leading-snug text-apricot-ink">Există deja „{existing[kind]}”: o a doua principală ar număra dublu.</p>
                     ) : null}
                   </div>
                 </div>
@@ -356,12 +356,12 @@ function Verificare({ preview }: { preview: ConversionsPreview }) {
           <li key={row.kind}>
             <p className="text-[14px] [overflow-wrap:anywhere]">{row.name}</p>
             <p className="mt-0.5 text-[12.5px] leading-snug text-muted-foreground">{row.facts.join(" · ")}</p>
-            {row.similar ? <p className="mt-1 text-[12.5px] leading-snug text-[#FFC79C]">{row.similar}</p> : null}
+            {row.similar ? <p className="mt-1 text-[12.5px] leading-snug text-apricot-ink">{row.similar}</p> : null}
           </li>
         ))}
       </ul>
       {preview.warnings.length > 0 ? (
-        <ul className="mt-3 space-y-1 border-t border-white/[0.06] pt-3 text-[13px] leading-snug text-[#FFC79C]">
+        <ul className="mt-3 space-y-1 border-t border-white/[0.06] pt-3 text-[13px] leading-snug text-apricot-ink">
           {preview.warnings.map((warning) => (
             <li key={warning}>{warning}</li>
           ))}
@@ -403,7 +403,7 @@ function Creata({ result }: { result: ConversionsCreateResponse }) {
             </li>
           ))}
         </ul>
-        {result.journalWarning ? <p className="mt-3 text-[13px] text-[#FFC79C]">{result.journalWarning}</p> : null}
+        {result.journalWarning ? <p className="mt-3 text-[13px] text-apricot-ink">{result.journalWarning}</p> : null}
       </div>
     </InlineNote>
   );

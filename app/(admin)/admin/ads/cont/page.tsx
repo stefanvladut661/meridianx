@@ -183,7 +183,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                 aria-current={view === item.id ? "page" : undefined}
                 className={cn(
                   "shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors",
-                  view === item.id ? "bg-white/[0.11] text-foreground shadow-[0_1px_0_rgba(255,255,255,0.07)_inset]" : "text-muted-foreground hover:text-foreground"
+                  view === item.id ? "bg-white/[0.11] text-foreground shadow-(--pu-shadow-inset)" : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {item.label}

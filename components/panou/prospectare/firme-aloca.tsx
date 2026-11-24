@@ -126,7 +126,7 @@ export function DialogAloca({ firmaIds, terminale, onGata, onInchide }: { firmaI
                     <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-[14px]">
                       <input
                         type="checkbox"
-                        className="h-4 w-4 shrink-0 accent-[#C6B5FF]"
+                        className="h-4 w-4 shrink-0 accent-lav"
                         checked={ales}
                         onChange={() => setAlese((a) => (a.includes(t.nume) ? a.filter((x) => x !== t.nume) : [...a, t.nume]))}
                       />
@@ -185,7 +185,7 @@ export function DialogAloca({ firmaIds, terminale, onGata, onInchide }: { firmaI
 
         <div className="space-y-1">
           <label className="flex w-fit cursor-pointer items-center gap-2 text-[14px]">
-            <input type="checkbox" className="h-4 w-4 accent-[#C6B5FF]" checked={egal} onChange={(e) => setEgal(e.target.checked)} />
+            <input type="checkbox" className="h-4 w-4 accent-lav" checked={egal} onChange={(e) => setEgal(e.target.checked)} />
             Împarte egal
           </label>
           {!egal ? (

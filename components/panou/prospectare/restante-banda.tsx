@@ -31,7 +31,7 @@ export function RestanteBanda({ restante, azi, ce }: { restante: { id: number; z
   const zile = Math.round((Date.parse(`${azi}T12:00:00Z`) - Date.parse(`${veche}T12:00:00Z`)) / 86400000);
   return (
     <>
-      <div role="alert" className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-rose/40 bg-rose/[0.14] px-3.5 py-3 text-[14.5px] text-[#FFC2CE]">
+      <div role="alert" className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-rose/40 bg-rose/[0.14] px-3.5 py-3 text-[14.5px] text-rose-ink-2">
         <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
         <p className="min-w-0 flex-1 font-medium">
           {restante.length === 1 ? `O firmă programată ${ce} și netrimisă` : `${num(restante.length)} firme programate ${ce} și netrimise`} {deZile(zile)}

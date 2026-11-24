@@ -55,7 +55,7 @@ export function AdsPreview({
                 ))}
                 {ad.headlines.length === 0 && ad.descriptions.length === 0 ? <p className="text-[13.5px] text-muted-foreground">Fără titlu și descriere.</p> : null}
               </div>
-              <span className="rounded-md bg-lav px-2 py-1 text-[12.5px] font-semibold text-[#171222]">{summary.cta ?? "buton neales"}</span>
+              <span className="rounded-md bg-lav px-2 py-1 text-[12.5px] font-semibold text-on-lav">{summary.cta ?? "buton neales"}</span>
             </div>
           </div>
         </li>

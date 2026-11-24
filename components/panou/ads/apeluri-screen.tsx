@@ -69,7 +69,7 @@ const TEXTAREA =
 const chip = (selected: boolean, invalid: boolean) =>
   cn(
     "flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border px-3 text-[14px] font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-lav",
-    selected ? "border-lav/40 bg-lav/12 text-[#D8CCFF]" : "border-white/[0.12] bg-white/[0.03] text-foreground/80 hover:bg-white/[0.06]",
+    selected ? "border-lav/40 bg-lav/12 text-lav-ink" : "border-white/[0.12] bg-white/[0.03] text-foreground/80 hover:bg-white/[0.06]",
     invalid && !selected && "border-rose/50"
   );
 

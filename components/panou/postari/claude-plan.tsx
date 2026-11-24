@@ -159,11 +159,11 @@ export function ClaudePlan({
             <legend className={labelClass}>Platforme</legend>
             <div className="flex flex-wrap gap-x-5 gap-y-2">
               <label className="inline-flex min-h-8 items-center gap-2 text-[14px]">
-                <input type="checkbox" checked={instagram} onChange={(event) => setInstagram(event.currentTarget.checked)} className="h-4 w-4 accent-[#C6B5FF]" />
+                <input type="checkbox" checked={instagram} onChange={(event) => setInstagram(event.currentTarget.checked)} className="h-4 w-4 accent-lav" />
                 Instagram
               </label>
               <label className="inline-flex min-h-8 items-center gap-2 text-[14px]">
-                <input type="checkbox" checked={tiktok} onChange={(event) => setTiktok(event.currentTarget.checked)} className="h-4 w-4 accent-[#C6B5FF]" />
+                <input type="checkbox" checked={tiktok} onChange={(event) => setTiktok(event.currentTarget.checked)} className="h-4 w-4 accent-lav" />
                 TikTok, în ciorne
               </label>
             </div>
@@ -198,12 +198,12 @@ export function ClaudePlan({
             <label className="block">
               <span className={labelClass}>Începe din</span>
               <TextInput type="date" className="mt-1" value={start} aria-invalid={startOk ? undefined : true} onChange={(event) => setStart(event.target.value)} />
-              {startOk ? null : <span className="mt-1 block text-[13px] text-[#FFC2CE]">Alege o zi.</span>}
+              {startOk ? null : <span className="mt-1 block text-[13px] text-rose-ink-2">Alege o zi.</span>}
             </label>
             <label className="block">
               <span className={labelClass}>Ore</span>
               <TextInput className="mt-1" value={ore} aria-invalid={hoursOk ? undefined : true} onChange={(event) => setOre(event.target.value)} />
-              <span className={cn("mt-1 block text-[13px]", hoursOk ? "text-muted-foreground" : "text-[#FFC2CE]")}>
+              <span className={cn("mt-1 block text-[13px]", hoursOk ? "text-muted-foreground" : "text-rose-ink-2")}>
                 {hoursOk ? defaults.fus : "Scrie orele ca „12:30, 19:00”."}
               </span>
             </label>
@@ -234,11 +234,11 @@ export function ClaudePlan({
                 Deschide în editor
               </Btn>
             ) : null}
-            <p role="status" aria-live="polite" className={cn("text-[13px]", error ? "text-[#FFC2CE]" : "text-muted-foreground")}>
+            <p role="status" aria-live="polite" className={cn("text-[13px]", error ? "text-rose-ink-2" : "text-muted-foreground")}>
               {running ? `${written.length} din ${clips.length} scrise` : error ? error : platforms.length === 0 ? "Alege cel puțin o platformă." : null}
             </p>
           </div>
-          {draftExists && !running ? <p className="text-[13px] text-[#FFD0AC]">Înlocuiește ciorna din „Plan nou”.</p> : null}
+          {draftExists && !running ? <p className="text-[13px] text-apricot-ink-2">Înlocuiește ciorna din „Plan nou”.</p> : null}
         </div>
       )}
     </Card>

@@ -327,9 +327,9 @@ export function SelectField({
         className={cn(FIELD, "mt-1.5 h-9 pr-8", field.invalid && FIELD_INVALID)}
       >
         {current === "" ? <option value="">{placeholder}</option> : null}
-        {!known && current !== "" ? <option value={current} className="bg-[#14141A] text-foreground">„{current}” — nu există</option> : null}
+        {!known && current !== "" ? <option value={current} className="bg-field text-foreground">„{current}” — nu există</option> : null}
         {options.map(([value, text]) => (
-          <option key={value} value={value} className="bg-[#14141A] text-foreground">
+          <option key={value} value={value} className="bg-field text-foreground">
             {text}
           </option>
         ))}
@@ -403,7 +403,7 @@ export function ToggleField({
             aria-hidden="true"
             className={cn(
               "absolute top-1/2 h-4 w-4 -translate-y-1/2 rounded-full transition-[left] duration-150",
-              on ? "left-[1.4rem] bg-[#171222]" : "left-1 bg-foreground/70"
+              on ? "left-[1.4rem] bg-on-lav" : "left-1 bg-foreground/70"
             )}
           />
         </button>

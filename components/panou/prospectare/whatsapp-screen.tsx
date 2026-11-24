@@ -152,7 +152,7 @@ function ConturiAzi({
           {laLimita ? <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-apricot" /> : null}
         </span>
         <span className="pu-num text-[13.5px] leading-4 text-muted-foreground" aria-hidden="true">
-          <span className={laLimita ? "text-[#FFC79C]" : "text-foreground/90"}>
+          <span className={laLimita ? "text-apricot-ink" : "text-foreground/90"}>
             {num(trimise)}
             {c.limita !== null ? ` / ${num(c.limita)}` : ""}
           </span>{" "}
@@ -555,7 +555,7 @@ export function WhatsAppScreen({
   }
   if (restante.length) {
     note.push(
-      <div key="restante" role="alert" className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-rose/40 bg-rose/[0.14] px-3.5 py-3 text-[14.5px] text-[#FFC2CE]">
+      <div key="restante" role="alert" className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-rose/40 bg-rose/[0.14] px-3.5 py-3 text-[14.5px] text-rose-ink-2">
         <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
         <p className="min-w-0 flex-1 font-medium">
           {restante.length === 1 ? "O firmă programată și netrimisă" : `${num(restante.length)} firme programate și netrimise`} {deZile(zileRestanta)}
@@ -633,7 +633,7 @@ export function WhatsAppScreen({
               setInlocuiri((m) => (v ? cu(m, c.id, v) : fara(m, c.id)));
             }}
             aria-label={`Contul de pe care pleacă firmele lui „${c.nume}”`}
-            className="h-10 rounded-lg border border-white/[0.14] bg-[#141418] px-2.5 text-[14.5px] text-foreground sm:h-8 sm:text-[14px]"
+            className="h-10 rounded-lg border border-white/[0.14] bg-field-2 px-2.5 text-[14.5px] text-foreground sm:h-8 sm:text-[14px]"
           >
             <option value="">Alege contul</option>
             {active.map((a) => (

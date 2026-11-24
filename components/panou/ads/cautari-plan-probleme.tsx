@@ -53,7 +53,7 @@ export function PlanProbleme({
       aria-label={title}
       className={cn(
         "rounded-xl border px-3.5 py-3",
-        error ? "border-rose/25 bg-rose/[0.07] text-[#FFC2CE]" : "border-apricot/25 bg-apricot/[0.07] text-[#FFD0AC]"
+        error ? "border-rose/25 bg-rose/[0.07] text-rose-ink-2" : "border-apricot/25 bg-apricot/[0.07] text-apricot-ink-2"
       )}
     >
       <h3 className="flex items-center gap-2 text-[14px] font-semibold">

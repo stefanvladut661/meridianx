@@ -595,13 +595,13 @@ export function CreateWizard({
                   aria-current={current ? "step" : undefined}
                   className={cn(
                     "flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[13px] transition-colors disabled:cursor-default",
-                    current ? "border-lav/40 bg-lav/12 text-[#D8CCFF]" : errorsHere ? "border-rose/30 text-[#FFB0C0]" : index < reached ? "border-white/[0.1] text-foreground/70 hover:text-foreground" : "border-white/[0.07] text-muted-foreground"
+                    current ? "border-lav/40 bg-lav/12 text-lav-ink" : errorsHere ? "border-rose/30 text-rose-ink" : index < reached ? "border-white/[0.1] text-foreground/70 hover:text-foreground" : "border-white/[0.07] text-muted-foreground"
                   )}
                 >
                   <span
                     className={cn(
                       "pu-num flex h-4 w-4 items-center justify-center rounded-full text-[10.5px]",
-                      current ? "bg-lav text-[#171222]" : errorsHere ? "bg-rose text-[#171222]" : index < reached ? "bg-mint/20 text-mint" : "bg-white/[0.08]"
+                      current ? "bg-lav text-on-lav" : errorsHere ? "bg-rose text-on-lav" : index < reached ? "bg-mint/20 text-mint" : "bg-white/[0.08]"
                     )}
                     aria-hidden="true"
                   >
@@ -754,10 +754,10 @@ export function CreateWizard({
                                   selected ? "border-lav/40 bg-lav/[0.08]" : "border-white/[0.09] hover:border-white/20"
                                 )}
                               >
-                                <span className="relative flex aspect-video min-h-0 shrink-0 items-center justify-center overflow-hidden bg-[#0A0A0E]">
+                                <span className="relative flex aspect-video min-h-0 shrink-0 items-center justify-center overflow-hidden bg-well">
                                   <Film className="h-5 w-5 text-foreground/25" aria-hidden="true" />
                                   {material.previewUrl ? <video src={`${material.previewUrl}#t=0.1`} preload="metadata" muted playsInline className="absolute inset-0 h-full w-full object-contain" aria-hidden /> : null}
-                                  {selected ? <span className="pu-num absolute left-2 top-2 grid h-5 min-w-5 place-items-center rounded-full bg-lav px-1.5 text-[12px] font-semibold text-[#171222]">{order + 1}</span> : null}
+                                  {selected ? <span className="pu-num absolute left-2 top-2 grid h-5 min-w-5 place-items-center rounded-full bg-lav px-1.5 text-[12px] font-semibold text-on-lav">{order + 1}</span> : null}
                                 </span>
                                 <span className="flex items-start gap-2 p-2.5">
                                   <input type="checkbox" checked={selected} onChange={() => toggleMaterial(material.id)} disabled={!selected && chosen.length >= MAX_VIDEOS} className="mt-0.5 h-4 w-4 shrink-0 accent-lav" />
@@ -926,7 +926,7 @@ export function CreateWizard({
                   <Section>
                     <details className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3.5">
                       <summary className="cursor-pointer text-[14px] font-medium">Planul, în JSON</summary>
-                      <pre className="mt-3 max-h-80 overflow-auto rounded-xl border border-white/[0.1] bg-[#0A0A0E] p-3 font-mono text-[12.5px] leading-relaxed text-foreground/80">{JSON.stringify(plan, null, 2)}</pre>
+                      <pre className="mt-3 max-h-80 overflow-auto rounded-xl border border-white/[0.1] bg-well p-3 font-mono text-[12.5px] leading-relaxed text-foreground/80">{JSON.stringify(plan, null, 2)}</pre>
                       <Btn size="sm" variant="outline" className="mt-3" onClick={openInEditor}>
                         Deschide în „Importă JSON”
                       </Btn>

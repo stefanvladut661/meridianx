@@ -97,7 +97,7 @@ export function CautariPlanResult({ result }: { result: SearchCreateResponse }) 
     return (
       <div ref={ref} tabIndex={-1} role="alert" className="outline-none">
         <Card className="border-apricot/25 bg-apricot/[0.035]">
-          <p className="flex items-center gap-2 text-[15px] font-semibold text-[#FFD0AC]">
+          <p className="flex items-center gap-2 text-[15px] font-semibold text-apricot-ink-2">
             <AlertTriangle className="h-4 w-4" aria-hidden="true" />
             Plan deja creat.
           </p>

@@ -40,7 +40,7 @@ export function Modal({
         if (event.target === ref.current) onOpenChange(false);
       }}
       className={cn(
-        "m-auto w-[min(28rem,calc(100vw-2rem))] max-w-none rounded-[22px] border border-white/[0.09] bg-[#121216] p-6 text-foreground shadow-[0_30px_80px_-30px_rgba(0,0,0,0.95)] backdrop:bg-black/70",
+        "m-auto w-[min(28rem,calc(100vw-2rem))] max-w-none rounded-[22px] border border-white/[0.09] bg-pop p-6 text-foreground shadow-(--pu-shadow-modal) backdrop:bg-black/70",
         className
       )}
     >

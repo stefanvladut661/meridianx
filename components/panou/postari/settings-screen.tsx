@@ -67,7 +67,7 @@ function initialValues(settings: Setari): Values {
 
 function FieldError({ message }: { message?: string }) {
   return message ? (
-    <span role="alert" className="mt-1 block text-[13px] text-[#FFC2CE]">
+    <span role="alert" className="mt-1 block text-[13px] text-rose-ink-2">
       {message}
     </span>
   ) : null;
@@ -307,10 +307,10 @@ export function SettingsScreen({
           <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
             Conectat {dateTimeRo(account.conectatLa)} de {account.conectatDe}
             {account.reinnoitLa ? ` · reînnoit ${dateTimeRo(account.reinnoitLa)}` : ""}
-            {account.eroare && account.stare === "activ" ? <span className="text-[#FFC2CE]"> · {account.eroare}</span> : null}
+            {account.eroare && account.stare === "activ" ? <span className="text-rose-ink-2"> · {account.eroare}</span> : null}
           </p>
         ) : platform === "tiktok" && tiktokMissing ? (
-          <p className="mt-1.5 text-[13px] leading-relaxed text-[#FFD0AC]">{tiktokMissing}</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-apricot-ink-2">{tiktokMissing}</p>
         ) : null}
       </li>
     );
@@ -349,7 +349,7 @@ export function SettingsScreen({
           />
           <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
             Legătura:{" "}
-            {drive.linked ? <span className="text-mint">{drive.linked}</span> : <span className="text-[#FFD0AC]">{drive.missingText}</span>}
+            {drive.linked ? <span className="text-mint">{drive.linked}</span> : <span className="text-apricot-ink-2">{drive.missingText}</span>}
           </p>
           <label className="mt-3 block">
             <span className={labelClass}>Adresa sau id-ul folderului</span>
@@ -406,7 +406,7 @@ export function SettingsScreen({
                 </button>
               </li>
             ))}
-            {values.slots.length === 0 ? <li className="text-[13px] text-[#FFC2CE]">Adaugă cel puțin un slot.</li> : null}
+            {values.slots.length === 0 ? <li className="text-[13px] text-rose-ink-2">Adaugă cel puțin un slot.</li> : null}
           </ul>
           <FieldError message={errors.slots} />
           <div className="mt-3 flex flex-wrap items-end gap-2">

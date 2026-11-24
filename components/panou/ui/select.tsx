@@ -34,7 +34,7 @@ export function SoftSelect({
           className="h-8 w-full appearance-none truncate rounded-lg border border-white/[0.1] bg-white/[0.04] pl-2.5 pr-7 text-[14px] text-foreground outline-none transition-colors hover:bg-white/[0.07] focus:border-lav/50 disabled:opacity-50"
         >
           {options.map((option) => (
-            <option key={option.value} value={option.value} className="bg-[#14141A] text-foreground">
+            <option key={option.value} value={option.value} className="bg-field text-foreground">
               {option.label}
             </option>
           ))}

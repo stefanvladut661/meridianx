@@ -254,7 +254,7 @@ function Distributie({ firma, programari, acum }: { firma: Firma; programari: Fi
       </h3>
 
       {activa && pagina ? (
-        <div className="rounded-lg border border-lav/25 bg-lav/[0.07] px-3 py-2.5 text-[#D8CCFF]">
+        <div className="rounded-lg border border-lav/25 bg-lav/[0.07] px-3 py-2.5 text-lav-ink">
           <p className="font-medium">{programareText(activa, azi)}.</p>
           <p className="mt-1 text-[13px] text-foreground/70">
             {activa.sursa === "automat" ? "Automat, la 00:00." : `De ${activa.creat_de}.`}
@@ -270,7 +270,7 @@ function Distributie({ firma, programari, acum }: { firma: Firma; programari: Fi
           </Link>
         </div>
       ) : stare ? (
-        <p className={stare.ton === "apricot" ? "text-[#FFD0AC]" : "text-muted-foreground"}>{stare.text}</p>
+        <p className={stare.ton === "apricot" ? "text-apricot-ink-2" : "text-muted-foreground"}>{stare.text}</p>
       ) : null}
       {programari === null ? <p className="text-muted-foreground">Programările nu s-au citit: redeschide fișa.</p> : null}
 
@@ -286,13 +286,13 @@ function Distributie({ firma, programari, acum }: { firma: Firma; programari: Fi
         {firma.link_demo ? (
           <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-3">
             <dt className="text-muted-foreground">Link demo</dt>
-            <dd className={firma.demo_verificat ? undefined : "text-[#FFD0AC]"}>{firma.demo_verificat ? "verificat, publicat" : "neverificat"}</dd>
+            <dd className={firma.demo_verificat ? undefined : "text-apricot-ink-2"}>{firma.demo_verificat ? "verificat, publicat" : "neverificat"}</dd>
           </div>
         ) : null}
         {firma.telefon_gresit ? (
           <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-x-3">
             <dt className="text-muted-foreground">Telefon</dt>
-            <dd className="text-[#FFC2CE]">Număr greșit: doar email</dd>
+            <dd className="text-rose-ink-2">Număr greșit: doar email</dd>
           </div>
         ) : null}
         {firma.apel_incercari > 0 ? (
@@ -343,7 +343,7 @@ function RandCanal({
             {dupa ?? ""}
           </span>
         ) : permis ? (
-          <span className="text-[#D8CCFF]">
+          <span className="text-lav-ink">
             <LockOpen className="mr-1 inline h-3 w-3 -translate-y-px" aria-hidden="true" />
             permis, nefolosit
           </span>
@@ -424,7 +424,7 @@ function Canale({ firma }: { firma: Firma }) {
         </dl>
 
         {permis ? (
-          <div className="rounded-lg border border-lav/25 bg-lav/[0.07] px-3 py-2.5 text-[#D8CCFF]">
+          <div className="rounded-lg border border-lav/25 bg-lav/[0.07] px-3 py-2.5 text-lav-ink">
             <p>
               <span className="font-medium">Recontactare permisă: {CANALE[permis].label}</span> · {UNDE_PERMIS[permis]}
               {firma.link_demo ? "" : " după ce demo-ul e gata"}.
@@ -442,7 +442,7 @@ function Canale({ firma }: { firma: Firma }) {
           </div>
         ) : null}
 
-        {blocata ? <p className="text-[#FFB0C0]">„Nu contacta”: nu mai primește nimic.</p> : null}
+        {blocata ? <p className="text-rose-ink">„Nu contacta”: nu mai primește nimic.</p> : null}
 
         {poatePermite ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border pt-2.5">
@@ -459,7 +459,7 @@ function Canale({ firma }: { firma: Firma }) {
               Permite alt canal
             </Btn>
             {/* Toast-ul stă sub fișă: confirmarea se vede (și se anunță) și aici. */}
-            <span className="text-[13px] text-[#B4F2CD]" aria-live="polite">
+            <span className="text-[13px] text-mint-ink-2" aria-live="polite">
               {raspuns}
             </span>
           </div>
@@ -553,7 +553,7 @@ function DialogRecontactare({ firma, folosite, onGata, onRenunta }: { firma: Fir
                   setCanal(c);
                   setEroare(null);
                 }}
-                className="mt-1 h-4 w-4 shrink-0 accent-[#C6B5FF]"
+                className="mt-1 h-4 w-4 shrink-0 accent-lav"
               />
               <span className="min-w-0">
                 <span className="flex items-center gap-1.5 text-[14.5px] font-medium">
@@ -594,7 +594,7 @@ function DialogRecontactare({ firma, folosite, onGata, onRenunta }: { firma: Fir
       </div>
 
       {eroare ? (
-        <p className="rounded-xl border border-rose/25 bg-rose/[0.07] px-3.5 py-2.5 text-[14px] leading-relaxed text-[#FFC2CE]" role="alert">
+        <p className="rounded-xl border border-rose/25 bg-rose/[0.07] px-3.5 py-2.5 text-[14px] leading-relaxed text-rose-ink-2" role="alert">
           {eroare}
         </p>
       ) : null}
@@ -665,7 +665,7 @@ function Fisa({ fisa, acum, onInchide }: { fisa: FisaFirma; acum: number; onInch
 
   return (
     <>
-      <div className="sticky top-0 z-10 border-b border-border bg-[#121216]/95 px-5 py-4 backdrop-blur">
+      <div className="sticky top-0 z-10 border-b border-border bg-pop/95 px-5 py-4 backdrop-blur">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 space-y-1 text-left">
             <div className="flex min-w-0 items-center gap-2 text-[12.5px] text-muted-foreground">
@@ -812,7 +812,7 @@ function Fisa({ fisa, acum, onInchide }: { fisa: FisaFirma; acum: number; onInch
         <Distributie firma={firma} programari={programari} acum={acum} />
 
         {rezervare || statusRobot || firma.de_refacut ? (
-          <div className="flex gap-2.5 rounded-xl border border-lav/20 bg-lav/[0.06] px-3.5 py-3 text-[13.5px] leading-relaxed text-[#D8CCFF]">
+          <div className="flex gap-2.5 rounded-xl border border-lav/20 bg-lav/[0.06] px-3.5 py-3 text-[13.5px] leading-relaxed text-lav-ink">
             <Bot className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <div className="space-y-1">
               {rezervare ? (
@@ -1114,7 +1114,7 @@ function Captura({ firma, demo }: { firma: Firma; demo: string | null }) {
               Programați o discuție, primiți oferta în aceeași zi.{firma.telefon ? ` Telefon: ${firma.telefon}` : ""}
             </p>
             <div className="mt-3 flex items-center gap-2">
-              <span className="rounded-full bg-foreground px-2.5 py-1 text-[11px] font-medium text-[#0C0C10]">Cere ofertă</span>
+              <span className="rounded-full bg-foreground px-2.5 py-1 text-[11px] font-medium text-on-fg">Cere ofertă</span>
               <span className="rounded-full border border-white/[0.16] px-2.5 py-1 text-[11px] text-foreground/75">Vezi serviciile</span>
             </div>
             <div className="mt-4 flex items-center gap-1 text-[11px] text-muted-foreground">

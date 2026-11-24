@@ -80,7 +80,7 @@ export function Info({ children, label = "Detalii", className }: { children: Rea
         role="note"
         hidden={!open}
         className={cn(
-          "absolute top-full z-50 mt-2 w-max max-w-[min(300px,calc(100vw-32px))] whitespace-normal rounded-xl border border-white/[0.1] bg-[#15151A] px-3.5 py-3 text-left text-[13.5px] font-normal normal-case leading-relaxed tracking-normal text-foreground/90 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95)]",
+          "absolute top-full z-50 mt-2 w-max max-w-[min(300px,calc(100vw-32px))] whitespace-normal rounded-xl border border-white/[0.1] bg-tip px-3.5 py-3 text-left text-[13.5px] font-normal normal-case leading-relaxed tracking-normal text-foreground/90 shadow-(--pu-shadow-pop)",
           alignEnd ? "right-0" : "left-0"
         )}
       >

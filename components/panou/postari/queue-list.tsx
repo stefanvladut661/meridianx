@@ -97,15 +97,15 @@ function PostRow({
 
         {detail ? <p className="mt-1.5 text-[13px] text-foreground/75">{detail}</p> : null}
         {post.stare === "esuata" && post.eroare ? (
-          <p className="mt-1.5 rounded-lg border border-rose/20 bg-rose/[0.06] px-2 py-1 text-[13px] text-[#FFC2CE]">
+          <p className="mt-1.5 rounded-lg border border-rose/20 bg-rose/[0.06] px-2 py-1 text-[13px] text-rose-ink-2">
             {post.eroare}
             {post.incercari > 1 ? <span className="opacity-75"> ({post.incercari} încercări)</span> : null}
           </p>
         ) : null}
         {post.stare !== "esuata" && post.stare !== "scoasa" && post.eroare && !detail?.includes(post.eroare) ? (
-          <p className="mt-1.5 rounded-lg border border-apricot/20 bg-apricot/[0.06] px-2 py-1 text-[13px] text-[#FFD0AC]">Ultima încercare: {post.eroare}</p>
+          <p className="mt-1.5 rounded-lg border border-apricot/20 bg-apricot/[0.06] px-2 py-1 text-[13px] text-apricot-ink-2">Ultima încercare: {post.eroare}</p>
         ) : null}
-        {post.avertisment ? <p className="mt-1.5 rounded-lg border border-apricot/20 bg-apricot/[0.06] px-2 py-1 text-[13px] text-[#FFD0AC]">{post.avertisment}</p> : null}
+        {post.avertisment ? <p className="mt-1.5 rounded-lg border border-apricot/20 bg-apricot/[0.06] px-2 py-1 text-[13px] text-apricot-ink-2">{post.avertisment}</p> : null}
         {post.stare === "publicata" ? (
           <p className="mt-1 text-[13px] text-muted-foreground">
             {post.publicataLa ? `Publicată ${momentLabel(post.publicataLa, fus)}` : "Publicată"}
@@ -230,11 +230,11 @@ function PostDetails({
       </dl>
 
       {post.eroare ? (
-        <p className={cn("mt-4 rounded-xl border px-3.5 py-3 text-[14px] leading-relaxed", post.stare === "esuata" ? "border-rose/25 bg-rose/[0.07] text-[#FFC2CE]" : "border-apricot/25 bg-apricot/[0.07] text-[#FFD0AC]")}>
+        <p className={cn("mt-4 rounded-xl border px-3.5 py-3 text-[14px] leading-relaxed", post.stare === "esuata" ? "border-rose/25 bg-rose/[0.07] text-rose-ink-2" : "border-apricot/25 bg-apricot/[0.07] text-apricot-ink-2")}>
           {post.eroare}
         </p>
       ) : null}
-      {post.avertisment ? <p className="mt-3 rounded-xl border border-apricot/25 bg-apricot/[0.07] px-3.5 py-3 text-[14px] leading-relaxed text-[#FFD0AC]">{post.avertisment}</p> : null}
+      {post.avertisment ? <p className="mt-3 rounded-xl border border-apricot/25 bg-apricot/[0.07] px-3.5 py-3 text-[14px] leading-relaxed text-apricot-ink-2">{post.avertisment}</p> : null}
 
       <h3 className="mt-5 text-[14.5px] font-semibold">Descrierea</h3>
       {post.caption ? (
@@ -253,7 +253,7 @@ function PostDetails({
       {!events ? (
         <p className="mt-1.5 text-[14px] text-muted-foreground">Se încarcă…</p>
       ) : !events.ok ? (
-        <p className="mt-1.5 text-[14px] text-[#FFC2CE]">{events.message}</p>
+        <p className="mt-1.5 text-[14px] text-rose-ink-2">{events.message}</p>
       ) : events.items.length === 0 ? (
         <p className="mt-1.5 text-[14px] text-muted-foreground">Nimic încă.</p>
       ) : (
@@ -263,7 +263,7 @@ function PostDetails({
               <p className="text-[13px] text-muted-foreground">
                 {momentLabel(item.createdAt, fus)} · {item.actor}
               </p>
-              <p className={cn(item.rezultat === "eroare" && "text-[#FFC2CE]")}>
+              <p className={cn(item.rezultat === "eroare" && "text-rose-ink-2")}>
                 <span className="font-medium">{item.actiune}</span>
                 {item.mesaj ? ` — ${item.mesaj}` : ""}
               </p>

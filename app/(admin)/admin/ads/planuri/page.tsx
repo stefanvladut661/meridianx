@@ -264,7 +264,7 @@ export default async function PlansPage({ searchParams }: { searchParams: Promis
                       <ul className="mt-3 space-y-1.5 border-t border-white/[0.06] pt-3">
                         <li className="flex items-start gap-2 text-[13px] leading-relaxed">
                           <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-apricot" aria-hidden="true" />
-                          <span className="text-[#FFD0AC]">
+                          <span className="text-apricot-ink-2">
                             <span className="text-muted-foreground">Creat parțial:</span> {first.creationError ?? "o parte din reclame lipsește."}
                           </span>
                         </li>
@@ -279,7 +279,7 @@ export default async function PlansPage({ searchParams }: { searchParams: Promis
       </section>
 
       <Card className="flex flex-wrap items-center justify-between gap-3 border-lav/20 bg-lav/[0.05]">
-        <p className="text-[14.5px] font-medium text-[#D8CCFF]">Instrucțiuni pentru Claude</p>
+        <p className="text-[14.5px] font-medium text-lav-ink">Instrucțiuni pentru Claude</p>
         <Link href="/admin/ads/claude" className={btnClass({ variant: "outline", size: "sm" })}>
           Deschide
         </Link>

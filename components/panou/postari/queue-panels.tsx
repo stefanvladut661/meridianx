@@ -76,7 +76,7 @@ export function QueueStrip({
               className={cn("min-w-[74px] flex-1 rounded-xl border px-2 py-2 text-left transition-colors", active ? "border-lav/40 bg-lav/[0.1]" : "border-white/[0.07] hover:border-white/20")}
             >
               <p className="text-[12px] uppercase tracking-[0.1em] text-muted-foreground">{day.weekday}</p>
-              <p className={cn("pu-num mt-0.5 text-[16px]", active ? "text-[#D8CCFF]" : "")}>{day.date}</p>
+              <p className={cn("pu-num mt-0.5 text-[16px]", active ? "text-lav-ink" : "")}>{day.date}</p>
               <div className="mt-1 flex items-center gap-1">
                 {Array.from({ length: Math.min(day.count, 4) }).map((_, index) => (
                   <span key={index} className="h-1 w-1 rounded-full bg-lav" aria-hidden="true" />
@@ -115,7 +115,7 @@ export function QueueStatus({
         {lastRun ? (
           <span className="text-foreground/80">
             {lastRun.ago} ({lastRun.source === "cron" ? "cron" : "manual"})
-            {lastRun.error ? <span className="text-[#FFC2CE]"> · {lastRun.error}</span> : null}
+            {lastRun.error ? <span className="text-rose-ink-2"> · {lastRun.error}</span> : null}
           </span>
         ) : (
           <span className="text-foreground/80">n-a rulat încă</span>

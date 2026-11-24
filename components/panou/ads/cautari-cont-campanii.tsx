@@ -280,7 +280,7 @@ export function CautariContCampanii({
                     <td className="pu-num px-3 py-2.5 text-right">{money(item.costAll)}</td>
                     <td className="pu-num px-3 py-2.5 text-right">{number.format(item.conversionsAll)}</td>
                     <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[12.5px] text-muted-foreground">{item.startDate ?? "—"}</td>
-                    <td className="sticky right-0 bg-card py-2.5 pl-3 pr-4 shadow-[-12px_0_12px_-12px_rgba(0,0,0,0.7)]">
+                    <td className="sticky right-0 bg-card py-2.5 pl-3 pr-4 shadow-(--pu-shadow-edge)">
                       <div className="flex items-center justify-end gap-1.5">
                         <Btn
                           size="xs"
@@ -316,7 +316,7 @@ export function CautariContCampanii({
         </div>
       </Card>
 
-      <div className="sticky bottom-[84px] z-10 flex flex-col gap-3 rounded-2xl border border-white/[0.09] bg-[#121216]/95 px-4 py-3 backdrop-blur-md sm:flex-row sm:items-center lg:bottom-4">
+      <div className="sticky bottom-[84px] z-10 flex flex-col gap-3 rounded-2xl border border-white/[0.09] bg-pop/95 px-4 py-3 backdrop-blur-md sm:flex-row sm:items-center lg:bottom-4">
         <Btn variant="primary" size="sm" icon={PauseCircle} onClick={() => setConfirming(true)} disabled={selected.size === 0} className="shrink-0">
           {`Pune pe pauză${selected.size > 0 ? ` (${selected.size})` : ""}`}
         </Btn>

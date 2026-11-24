@@ -136,11 +136,11 @@ export function CreateResult({
   if (result.duplicate) {
     return (
       <div ref={ref} tabIndex={-1} role="alert" className="rounded-xl border border-apricot/25 bg-apricot/[0.07] px-4 py-4 outline-none">
-        <p className="flex items-center gap-2 text-[15px] font-medium text-[#FFD0AC]">
+        <p className="flex items-center gap-2 text-[15px] font-medium text-apricot-ink-2">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Plan creat deja.
         </p>
-        <p className="mt-2 text-[14px] leading-relaxed text-[#FFD0AC]/85">{result.message}</p>
+        <p className="mt-2 text-[14px] leading-relaxed text-apricot-ink-2/85">{result.message}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <ExternalButton href={result.duplicate.adsManagerUrl}>Deschide campania existentă</ExternalButton>
           <Btn variant="outline" size="sm" onClick={onCreateAnyway} disabled={pending}>
@@ -154,12 +154,12 @@ export function CreateResult({
   if (result.partial) {
     return (
       <div ref={ref} tabIndex={-1} role="alert" className="rounded-xl border border-apricot/25 bg-apricot/[0.07] px-4 py-4 outline-none">
-        <p className="flex items-center gap-2 text-[15px] font-medium text-[#FFD0AC]">
+        <p className="flex items-center gap-2 text-[15px] font-medium text-apricot-ink-2">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Creată pe jumătate. Ce există e pe pauză.
         </p>
-        <p className="mt-2 text-[14px] leading-relaxed text-[#FFD0AC]/85">{result.message}</p>
-        <p className="mt-2 text-[14px] leading-relaxed text-[#FFD0AC]/85">
+        <p className="mt-2 text-[14px] leading-relaxed text-apricot-ink-2/85">{result.message}</p>
+        <p className="mt-2 text-[14px] leading-relaxed text-apricot-ink-2/85">
           Completează în {manager} sau șterge campania și creeaz-o din nou după corectură.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -173,11 +173,11 @@ export function CreateResult({
   return (
     <div ref={ref} tabIndex={-1} role="alert" className={cn("space-y-2 outline-none")}>
       <div className="rounded-xl border border-rose/25 bg-rose/[0.07] px-4 py-3">
-        <p className="flex items-center gap-2 text-[15px] font-medium text-[#FFC2CE]">
+        <p className="flex items-center gap-2 text-[15px] font-medium text-rose-ink-2">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Nu s-a creat nimic.
         </p>
-        <p className="mt-1.5 text-[14px] leading-relaxed text-[#FFC2CE]/85">{result.message}</p>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-rose-ink-2/85">{result.message}</p>
       </div>
       {result.problems && result.problems.length > 0 ? (
         <ProblemList title="De corectat" problems={result.problems} tone="error" />

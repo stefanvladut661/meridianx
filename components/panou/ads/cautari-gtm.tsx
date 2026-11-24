@@ -192,7 +192,7 @@ export function GtmExport({ trackingId, actions }: { trackingId: string | null; 
 
           {built ? (
             <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-3.5 py-3">
-              <p className="text-[13.5px] font-medium text-[#A7EFC3]">Ce intră în container</p>
+              <p className="text-[13.5px] font-medium text-mint-ink">Ce intră în container</p>
               <ul className="mt-2.5 space-y-2.5">
                 {built.items.map((item) => (
                   <li key={`${item.kind}-${item.name}`} className="text-[13.5px] leading-snug">

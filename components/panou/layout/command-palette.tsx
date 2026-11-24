@@ -2,26 +2,36 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CornerDownLeft, Search, type LucideIcon } from "lucide-react";
+import { CornerDownLeft, Search, SunMoon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Modal } from "../ui/modal";
 import { firmaModule, modules } from "./nav";
+import { usePanouTema } from "./theme-toggle";
 
 interface Entry {
   id: string;
   label: string;
   hint: string;
-  to: string;
+  /** Ecranul spre care duce; fără el, intrarea e o comandă (`action`). */
+  to?: string;
+  action?: "tema";
+  /** Cuvinte în plus pentru căutare, care nu se afișează. */
+  keywords?: string;
   icon: LucideIcon;
 }
 
 /** Fără diacritice și fără majuscule: „postari” găsește „Postări”. */
 const fold = (value: string): string => value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-const ENTRIES: Entry[] = [...modules, firmaModule].flatMap((module) => [
+const SCREENS: Entry[] = [...modules, firmaModule].flatMap((module) => [
   { id: module.to, label: module.label, hint: "Modul", to: module.to, icon: module.icon },
   ...module.items.filter((item) => item.to !== module.to).map((item) => ({ id: item.to, label: item.label, hint: module.label, to: item.to, icon: module.icon })),
 ]);
+
+const TEMA: Entry = { id: "tema", label: "Schimbă tema", hint: "Aspect", action: "tema", keywords: "deschisa inchisa light dark mod alb negru", icon: SunMoon };
+
+/** Comanda de temă apare doar când o cauți: lista goală rămâne a ecranelor. */
+const ENTRIES: Entry[] = [...SCREENS, TEMA];
 
 /** Căutarea de ecrane (Ctrl+K), ca în prototip: săgeți, Enter, Esc. */
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -29,6 +39,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
+  const [tema, toggleTema] = usePanouTema();
 
   useEffect(() => {
     if (!open) return;
@@ -39,19 +50,22 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
   }, [open]);
 
   const items = useMemo(() => {
-    if (!query.trim()) return ENTRIES.slice(0, 14);
+    if (!query.trim()) return SCREENS.slice(0, 14);
     const needle = fold(query);
-    return ENTRIES.filter((entry) => fold(`${entry.label} ${entry.hint}`).includes(needle)).slice(0, 14);
+    return ENTRIES.filter((entry) => fold(`${entry.label} ${entry.hint} ${entry.keywords ?? ""}`).includes(needle)).slice(0, 14);
   }, [query]);
 
   const go = (entry: Entry | undefined) => {
     if (!entry) return;
     onOpenChange(false);
-    router.push(entry.to);
+    if (entry.action === "tema") toggleTema();
+    else if (entry.to) router.push(entry.to);
   };
 
+  const labelOf = (entry: Entry) => (entry.action === "tema" ? (tema === "deschisa" ? "Treci pe tema închisă" : "Treci pe tema deschisă") : entry.label);
+
   return (
-    <Modal open={open} onOpenChange={onOpenChange} label="Caută sau rulează o comandă" className="mt-[14vh] max-w-xl overflow-hidden rounded-[20px] border-white/[0.1] bg-[#101014] p-0">
+    <Modal open={open} onOpenChange={onOpenChange} label="Caută sau rulează o comandă" className="mt-[14vh] max-w-xl overflow-hidden rounded-[20px] border-white/[0.1] bg-sheet p-0">
       <div className="flex items-center gap-2.5 border-b border-white/[0.07] px-4 py-3">
         <Search className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
         <input
@@ -94,7 +108,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                 className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors", position === index ? "bg-white/[0.08]" : "hover:bg-white/[0.04]")}
               >
                 <item.icon className="h-4 w-4 shrink-0 text-foreground/40" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate text-[14.5px]">{item.label}</span>
+                <span className="min-w-0 flex-1 truncate text-[14.5px]">{labelOf(item)}</span>
                 <span className="shrink-0 text-[12px] uppercase tracking-[0.1em] text-muted-foreground">{item.hint}</span>
                 {position === index ? <CornerDownLeft className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden="true" /> : null}
               </button>

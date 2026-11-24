@@ -68,7 +68,7 @@ function DraftCard({ post, fus, now, busy, onPublished }: { post: PostView; fus:
           ) : (
             <p className="rounded-xl border border-dashed border-white/[0.14] px-3 py-2.5 text-[14.5px] text-muted-foreground">Fără descriere: scrie-o în TikTok.</p>
           )}
-          {post.avertisment ? <p className="mt-2 rounded-lg border border-apricot/20 bg-apricot/[0.06] px-2 py-1 text-[13px] text-[#FFD0AC]">{post.avertisment}</p> : null}
+          {post.avertisment ? <p className="mt-2 rounded-lg border border-apricot/20 bg-apricot/[0.06] px-2 py-1 text-[13px] text-apricot-ink-2">{post.avertisment}</p> : null}
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {hasText ? (

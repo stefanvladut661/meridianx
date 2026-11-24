@@ -99,10 +99,10 @@ export function Spinner({ className, label = "Se încarcă" }: { className?: str
 }
 
 const AVATAR_TONES = {
-  lav: "bg-lav/15 text-[#D8CCFF] border-lav/25",
-  apricot: "bg-apricot/15 text-[#FFC79C] border-apricot/25",
-  mint: "bg-mint/15 text-[#A7EFC3] border-mint/25",
-  sky: "bg-sky/15 text-[#AEE3FF] border-sky/25",
+  lav: "bg-lav/15 text-lav-ink border-lav/25",
+  apricot: "bg-apricot/15 text-apricot-ink border-apricot/25",
+  mint: "bg-mint/15 text-mint-ink border-mint/25",
+  sky: "bg-sky/15 text-sky-ink border-sky/25",
 } as const;
 
 export function Avatar({ name = "", className, tone = "lav" }: { name?: string; className?: string; tone?: keyof typeof AVATAR_TONES }) {

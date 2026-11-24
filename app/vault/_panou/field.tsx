@@ -96,12 +96,12 @@ export function Totp({ value }: { value: string }) {
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
       <span
-        className="rounded-lg border border-mint/25 bg-mint/[0.08] px-2.5 py-1 font-mono text-[16px] tracking-[0.22em] text-[#B4F2CD]"
+        className="rounded-lg border border-mint/25 bg-mint/[0.08] px-2.5 py-1 font-mono text-[16px] tracking-[0.22em] text-mint-ink-2"
         aria-label={state ? `Cod ${state.code}` : "Se calculează codul"}
       >
         {state ? groupCode(state.code) : "··· ···"}
       </span>
-      <Ring progress={progress} color={state && state.remaining <= 5 ? "#FFB27A" : "#8FE3B0"} size={22} stroke={2.5} />
+      <Ring progress={progress} color={state && state.remaining <= 5 ? "var(--color-apricot)" : "var(--color-mint)"} size={22} stroke={2.5} />
       <span className="pu-num text-[12px] text-muted-foreground" aria-hidden="true">
         {state?.remaining ?? config.period} s
       </span>

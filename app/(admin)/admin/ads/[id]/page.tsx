@@ -156,7 +156,7 @@ export default async function CampaignPage({ params }: { params: Promise<{ id: s
         </div>
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-apricot/20 bg-apricot/[0.06] px-3.5 py-2.5 text-[13px] leading-relaxed text-[#FFD0AC]">
+      <div className="flex items-start gap-2.5 rounded-xl border border-apricot/20 bg-apricot/[0.06] px-3.5 py-2.5 text-[13px] leading-relaxed text-apricot-ink-2">
         <PlayCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <p>
           Creată oprită. Pornirea și bugetul: doar din platformă. Pauza: din{" "}
@@ -229,7 +229,7 @@ export default async function CampaignPage({ params }: { params: Promise<{ id: s
                 <DayChart
                   title={`${names.plural} pe zi`}
                   name={names.plural}
-                  color="#FFB27A"
+                  color="var(--color-apricot)"
                   days={daily.map((day) => ({ date: day.date, value: day.results }))}
                   unit={{ type: "count" }}
                   height={130}
@@ -318,7 +318,7 @@ export default async function CampaignPage({ params }: { params: Promise<{ id: s
               Planul JSON
             </span>
           </summary>
-          <pre className="mt-3 max-h-[28rem] overflow-auto rounded-xl border border-white/[0.08] bg-[#0A0A0E] p-3.5 font-mono text-[12.5px] leading-relaxed text-foreground/80">{planJson}</pre>
+          <pre className="mt-3 max-h-[28rem] overflow-auto rounded-xl border border-white/[0.08] bg-well p-3.5 font-mono text-[12.5px] leading-relaxed text-foreground/80">{planJson}</pre>
           <div className="mt-3">
             <CopyButton value={planJson} label="Copiază planul JSON" size="xs" />
           </div>

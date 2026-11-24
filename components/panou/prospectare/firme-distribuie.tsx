@@ -206,7 +206,7 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
           ) : (
             <div className="space-y-2">
               <label className="flex w-fit cursor-pointer items-center gap-2 text-[14px]">
-                <input type="checkbox" className="h-4 w-4 accent-[#C6B5FF]" checked={egal} onChange={(e) => setEgal(e.target.checked)} />
+                <input type="checkbox" className="h-4 w-4 accent-lav" checked={egal} onChange={(e) => setEgal(e.target.checked)} />
                 Împarte egal
               </label>
               <ul className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.08]">
@@ -216,7 +216,7 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
                   return (
                     <li key={c.cheie} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
                       <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-[14px]">
-                        <input type="checkbox" className="h-4 w-4 shrink-0 accent-[#C6B5FF]" checked={ales} onChange={() => comutaCont(c.cheie)} />
+                        <input type="checkbox" className="h-4 w-4 shrink-0 accent-lav" checked={ales} onChange={() => comutaCont(c.cheie)} />
                         <span className="min-w-0 truncate font-medium">{c.nume}</span>
                         {c.detaliu ? <span className="shrink-0 text-muted-foreground">· {c.detaliu}</span> : null}
                       </label>
@@ -364,7 +364,7 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
               <div className="mt-2 max-h-72 overflow-auto rounded-xl border border-white/[0.08]">
                 <table className="w-full border-collapse text-left text-[13.5px]">
                   <caption className="sr-only">Contul fiecărei firme</caption>
-                  <thead className="sticky top-0 bg-[#1A1A22] text-[12px] uppercase tracking-[0.08em] text-muted-foreground">
+                  <thead className="sticky top-0 bg-head-1 text-[12px] uppercase tracking-[0.08em] text-muted-foreground">
                     <tr>
                       <th scope="col" className="px-3 py-2 font-medium">
                         Site
@@ -401,7 +401,7 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
                             className={inputClass("h-8 py-0 text-[13.5px]")}
                           >
                             {aleseInOrdine.map((k) => (
-                              <option key={k} value={k} className="bg-[#14141A]">
+                              <option key={k} value={k} className="bg-field">
                                 {numeCont(k)}
                               </option>
                             ))}

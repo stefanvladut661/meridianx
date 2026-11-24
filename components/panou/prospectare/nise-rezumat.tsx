@@ -33,7 +33,7 @@ export function NiseRezumat({ rezumat, nise }: { rezumat: RezumatNise | null; ni
         <Stat
           label="Libere"
           value={num(pe.libere)}
-          hint={expirate > 0 ? <span className="text-[#FFC79C]">din care {num(expirate)} expirate</span> : undefined}
+          hint={expirate > 0 ? <span className="text-apricot-ink">din care {num(expirate)} expirate</span> : undefined}
         />
         <Stat label="Terminate" value={num(pe.terminate)} tone="dim" />
         <Stat
@@ -51,7 +51,7 @@ export function NiseRezumat({ rezumat, nise }: { rezumat: RezumatNise | null; ni
                   <span className="h-full bg-rose/80" style={{ width: `${(respinse / evaluate) * 100}%` }} />
                 </span>
                 <span className="pu-num mt-1.5 block">
-                  <span className="text-[#A7EFC3]">{num(eligibile)} eligibile</span> · <span className="text-[#FFB0C0]">{num(respinse)} respinse</span>
+                  <span className="text-mint-ink">{num(eligibile)} eligibile</span> · <span className="text-rose-ink">{num(respinse)} respinse</span>
                 </span>
               </>
             )

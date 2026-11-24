@@ -128,8 +128,8 @@ export function QueueBanner({ reason, by, at, setQueue }: { reason: string | nul
     <div role="alert" className="mb-5 flex flex-col gap-3 rounded-2xl border border-rose/25 bg-rose/[0.08] px-4 py-3.5 sm:flex-row sm:items-center">
       <PauseCircle className="hidden h-4 w-4 shrink-0 text-rose sm:block" aria-hidden="true" />
       <div className="min-w-0 flex-1">
-        <p className="text-[15px] font-semibold text-[#FFD6DE]">Coada e oprită</p>
-        <p className="text-[13.5px] text-[#FFC2CE]/85">
+        <p className="text-[15px] font-semibold text-rose-ink-3">Coada e oprită</p>
+        <p className="text-[13.5px] text-rose-ink-2/85">
           {reason || "Fără motiv"}
           {by ? ` · ${by}` : ""}
           {at ? `, ${at}` : ""}

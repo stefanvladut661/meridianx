@@ -87,11 +87,11 @@ export function BaraTrimitere({
     >
       <div
         className={cn(
-          "pointer-events-auto flex w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border px-3.5 py-2.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] motion-safe:animate-rise lg:max-w-2xl",
-          ton === "mint" && "border-mint/25 bg-[#0F1712] text-[#C4F5D8]",
-          ton === "apricot" && "border-apricot/25 bg-[#191310] text-[#FFD0AC]",
-          ton === "rose" && "border-rose/25 bg-[#1A1013] text-[#FFC2CE]",
-          ton === "neutral" && "border-white/[0.1] bg-[#121216] text-foreground"
+          "pointer-events-auto flex w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border px-3.5 py-2.5 shadow-(--pu-shadow-float) motion-safe:animate-rise lg:max-w-2xl",
+          ton === "mint" && "border-mint/25 bg-mint-wash text-mint-ink-3",
+          ton === "apricot" && "border-apricot/25 bg-apricot-wash text-apricot-ink-2",
+          ton === "rose" && "border-rose/25 bg-rose-wash text-rose-ink-2",
+          ton === "neutral" && "border-white/[0.1] bg-pop text-foreground"
         )}
       >
         <Icon className={cn("h-4 w-4 shrink-0", bara.tip === "anulare" && "motion-safe:animate-spin")} aria-hidden="true" />

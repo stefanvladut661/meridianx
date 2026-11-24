@@ -43,7 +43,7 @@ function Limita({ casuta }: { casuta: Casuta }) {
 
 function Oprita() {
   return (
-    <span className="mt-1 inline-flex items-center rounded-full border border-rose/25 bg-rose/10 px-2 py-0.5 text-[12px] font-medium text-[#FFB0C0]">
+    <span className="mt-1 inline-flex items-center rounded-full border border-rose/25 bg-rose/10 px-2 py-0.5 text-[12px] font-medium text-rose-ink">
       oprită din admin
     </span>
   );

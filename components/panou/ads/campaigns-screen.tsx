@@ -63,7 +63,7 @@ function columnValue(column: ChannelColumn, figures: RowFigures, currency: strin
 
 /** Celulele lipite la stânga (bifa și numele) au fundal plin, ca textul să nu treacă pe sub ele la derulare. */
 function stickyBackground(isOpen: boolean, checked: boolean): string {
-  return isOpen ? "bg-[#1b1830]" : checked ? "bg-[#17171c]" : "bg-card group-hover:bg-[#101015]";
+  return isOpen ? "bg-lav-sel" : checked ? "bg-raise" : "bg-card group-hover:bg-sheet-2";
 }
 
 /**
@@ -372,7 +372,7 @@ export function CampaignsScreen({
             ) : null}
             {removedHere > 0 ? (
               <label className="ml-auto flex items-center gap-2">
-                <input type="checkbox" checked={showRemoved} onChange={(event) => setShowRemoved(event.currentTarget.checked)} className="h-3.5 w-3.5 accent-[#C6B5FF]" />
+                <input type="checkbox" checked={showRemoved} onChange={(event) => setShowRemoved(event.currentTarget.checked)} className="h-3.5 w-3.5 accent-lav" />
                 Arată șterse ({removedHere})
               </label>
             ) : null}
@@ -421,7 +421,7 @@ export function CampaignsScreen({
                         checked={allSelected}
                         onChange={() => setSelected(allSelected ? new Set() : new Set(rows.map((entity) => entity.id)))}
                         aria-label={allSelected ? "Debifează toate rândurile" : "Bifează toate rândurile"}
-                        className="h-4 w-4 accent-[#C6B5FF]"
+                        className="h-4 w-4 accent-lav"
                       />
                     </th>
                     {sortButton("name", "Nume", undefined, "left", "sticky left-9 z-[3] bg-card")}
@@ -455,7 +455,7 @@ export function CampaignsScreen({
                         className={cn("group cursor-pointer transition-colors hover:bg-white/[0.03]", isOpen && "bg-lav/[0.07]", checked && !isOpen && "bg-white/[0.035]")}
                       >
                         <td className={cn("sticky left-0 z-[1] border-b border-white/[0.04] py-3 pl-4 pr-1 align-top", stickyBackground(isOpen, checked))}>
-                          <input type="checkbox" checked={checked} onChange={() => toggle(entity.id)} aria-label={`Bifează ${entity.name}`} className="mt-0.5 h-4 w-4 accent-[#C6B5FF]" />
+                          <input type="checkbox" checked={checked} onChange={() => toggle(entity.id)} aria-label={`Bifează ${entity.name}`} className="mt-0.5 h-4 w-4 accent-lav" />
                         </td>
                         <td className={cn("sticky left-9 z-[1] max-w-[22rem] border-b border-white/[0.04] px-3 py-3 align-top", stickyBackground(isOpen, checked))}>
                           <div className="flex min-w-0 items-start gap-2.5">
@@ -507,9 +507,9 @@ export function CampaignsScreen({
                   })}
                 </tbody>
                 <tfoot>
-                  <tr className="bg-[#0f0f13] text-[14px]">
-                    <td className="sticky left-0 z-[1] bg-[#0f0f13] py-3 pl-4 pr-1" />
-                    <th scope="row" className="sticky left-9 z-[1] bg-[#0f0f13] px-3 py-3 text-left text-[13.5px] font-medium">
+                  <tr className="bg-sunken text-[14px]">
+                    <td className="sticky left-0 z-[1] bg-sunken py-3 pl-4 pr-1" />
+                    <th scope="row" className="sticky left-9 z-[1] bg-sunken px-3 py-3 text-left text-[13.5px] font-medium">
                       Total · {rows.length} {rows.length === 1 ? "rând" : "rânduri"}
                     </th>
                     <td className="px-3 py-3" />

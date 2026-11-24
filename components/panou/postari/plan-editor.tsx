@@ -255,7 +255,7 @@ export function PlanEditor({
             className={inputClass(cn("h-auto min-h-[18rem] resize-y py-2.5 font-mono text-[13.5px] leading-[1.55]", syntax && !syntax.ok && "border-rose/50"))}
             placeholder={'{\n  "folder": "meridian reclame/lot-1",\n  "postari": [ … ]\n}'}
           />
-          <p id="plan-sintaxa" className={cn("text-[13px] leading-relaxed", syntax && !syntax.ok ? "text-[#FFC2CE]" : syntax?.ok ? "text-[#B4F2CD]" : "text-muted-foreground")}>
+          <p id="plan-sintaxa" className={cn("text-[13px] leading-relaxed", syntax && !syntax.ok ? "text-rose-ink-2" : syntax?.ok ? "text-mint-ink-2" : "text-muted-foreground")}>
             {!syntax ? null : syntax.ok ? "JSON valid." : syntax.message}
             {syntax && !syntax.ok && syntax.line !== null && syntax.column !== null ? (
               <>
@@ -332,7 +332,7 @@ export function PlanEditor({
                         {result.value.schema.map((issue, index) => (
                           <li key={`${issue.path}-${index}`} className="flex flex-wrap items-baseline gap-2 px-4 py-2.5 text-[13.5px]">
                             <span className="rounded-md border border-white/[0.1] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[12px]">{issue.path}</span>
-                            <span className="text-[#FFC2CE]">{issue.message}</span>
+                            <span className="text-rose-ink-2">{issue.message}</span>
                           </li>
                         ))}
                       </ul>

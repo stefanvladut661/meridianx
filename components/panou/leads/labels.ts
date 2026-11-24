@@ -26,12 +26,12 @@ export const STATUS_TONE: Record<LeadStatus, PillTone> = {
 
 /** `STATUS_COLORS` din `LeadStats.jsx` (bara de distribuție). */
 export const STATUS_COLORS: Record<LeadStatus, string> = {
-  new: "#C6B5FF",
-  contacted: "#8FD3FF",
-  qualified: "#FFB27A",
-  proposal: "#8FE3B0",
-  won: "#5FCB8B",
-  lost: "#3F3F4A",
+  new: "var(--color-lav)",
+  contacted: "var(--color-sky)",
+  qualified: "var(--color-apricot)",
+  proposal: "var(--color-mint)",
+  won: "var(--color-mint-strong)",
+  lost: "var(--color-quiet)",
 };
 
 export const DIVISION_LABEL: Record<Division, string> = { video: "Video", software: "Software" };

@@ -331,7 +331,7 @@ export function EntriesView({
                         onClick={() => setQuery(active ? "" : `#${tag}`)}
                         className={cn(
                           "rounded-full border px-2 py-0.5 text-[12px]",
-                          active ? "border-lav/40 bg-lav/12 text-[#D8CCFF]" : "border-white/[0.09] text-muted-foreground hover:text-foreground"
+                          active ? "border-lav/40 bg-lav/12 text-lav-ink" : "border-white/[0.09] text-muted-foreground hover:text-foreground"
                         )}
                       >
                         #{tag}
@@ -503,7 +503,7 @@ function TrashView({
       <div className="border-b border-white/[0.06] px-4 py-3">
         <SectionTitle title="Coș" info="Ștergerea definitivă se face doar din SQL, de un om." />
       </div>
-      {error ? <p className="border-b border-rose/20 bg-rose/[0.07] px-4 py-2.5 text-[13.5px] text-[#FFC2CE]" role="alert">{error}</p> : null}
+      {error ? <p className="border-b border-rose/20 bg-rose/[0.07] px-4 py-2.5 text-[13.5px] text-rose-ink-2" role="alert">{error}</p> : null}
       {items === null ? (
         error ? null : (
           <div className="px-4 py-6">
@@ -519,7 +519,7 @@ function TrashView({
             return (
               <li key={item.entry.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
                 <div className="min-w-0 flex-1">
-                  <p className={cn("truncate text-[14px]", !ok && "text-[#FFC79C]")}>{ok ? ok.payload.title : "Intrare ilizibilă"}</p>
+                  <p className={cn("truncate text-[14px]", !ok && "text-apricot-ink")}>{ok ? ok.payload.title : "Intrare ilizibilă"}</p>
                   <p className="truncate text-[13px] text-muted-foreground">
                     {item.clientName}
                     {item.clientDeleted ? " (client șters)" : ""} · {ok ? KIND_LABEL[ok.payload.kind] : "ilizibilă"} · ștearsă {dateRo(item.deletedAt)} de {emailOf(item.entry.updatedBy)}

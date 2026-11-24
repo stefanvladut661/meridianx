@@ -1,4 +1,4 @@
-import { Mark } from "@/components/site/mark";
+import { GlassMark } from "@/components/site/mark";
 
 /**
  * Ecranul de configurare lipsă (FAZA 6).
@@ -40,7 +40,7 @@ export function SetupNotice() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-16 sm:px-8 sm:py-20">
       <div className="flex items-center gap-2.5 text-bone">
-        <Mark size={22} />
+        <GlassMark size={22} motion="hover" />
         <span className="font-md-display text-[15px] font-semibold tracking-[0.2em]">
           MERIDIAN
         </span>

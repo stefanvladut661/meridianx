@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
+import { TEMA_COOKIE, parseTema } from "@/lib/panou/tema";
 import { isVaultConfigured } from "@/lib/vault/supabase";
 import { vaultFontVariables } from "./fonts";
 import { VaultRoot } from "./_panou/root";
@@ -33,9 +35,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function VaultRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function VaultRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Aceeași temă ca adminul (cookie-ul `panou-tema`, vezi lib/panou/tema.ts).
+  const tema = parseTema((await cookies()).get(TEMA_COOKIE)?.value);
   return (
-    <html lang="ro">
+    <html lang="ro" data-panou-tema={tema}>
       <body className={`${vaultFontVariables} md-body min-h-dvh antialiased`}>
         <div data-scope="gate" className="md-root min-h-dvh">
           <VaultRoot configured={isVaultConfigured()}>{children}</VaultRoot>

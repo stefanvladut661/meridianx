@@ -54,13 +54,13 @@ export function PlatformPill({ platforma }: { platforma: Platforma }) {
 export const zoneLabel = (fus: string): string => (fus === "Europe/Bucharest" ? "ora României" : `ora din ${fus}`);
 
 const TILE_GRADIENT: Record<Platforma, string> = {
-  instagram: "from-[#2A2340] via-[#1B1728] to-[#101018]",
-  tiktok: "from-[#2B2118] via-[#1D1712] to-[#100F0C]",
+  instagram: "from-tile-lav via-tile-lav-3 to-tile-lav-end",
+  tiktok: "from-tile-warm via-tile-warm-2 to-tile-warm-end",
 };
 
 /** Tile-ul clipului din prototip: gradient, triunghi de play, durata în colț. Nu avem miniatură; culoarea spune platforma. */
 export function ClipTile({ platform, durationMs, className }: { platform: Platforma | null; durationMs: number | null; className?: string }) {
-  const gradient = platform ? TILE_GRADIENT[platform] : "from-[#22222A] to-[#111114]";
+  const gradient = platform ? TILE_GRADIENT[platform] : "from-tile-gray to-tile-gray-end";
   return (
     <span aria-hidden="true" className={cn("relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-br", gradient, className)}>
       <Play className="h-4 w-4 text-white/40" />
@@ -89,7 +89,7 @@ export function IssueList({ issues, prefix, className }: { issues: Issue[]; pref
   return (
     <ul className={cn("space-y-1", className)}>
       {issues.map((issue, index) => (
-        <li key={`${issue.mesaj}-${index}`} className={cn("flex gap-2 text-[13px] leading-snug", issue.nivel === "eroare" ? "text-[#FFC2CE]" : "text-[#FFD0AC]")}>
+        <li key={`${issue.mesaj}-${index}`} className={cn("flex gap-2 text-[13px] leading-snug", issue.nivel === "eroare" ? "text-rose-ink-2" : "text-apricot-ink-2")}>
           <span aria-hidden="true" className={cn("mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full", issue.nivel === "eroare" ? "bg-rose" : "bg-apricot")} />
           <span>
             <span className="sr-only">{issue.nivel === "eroare" ? "Eroare: " : "Atenție: "}</span>

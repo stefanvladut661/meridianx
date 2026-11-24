@@ -61,7 +61,7 @@ export function NegativePreview({ preview }: { preview: NegativesPreview }) {
       ))}
       {bad.length > 0 ? (
         <div>
-          <h4 className="text-[14px] font-medium text-[#FFC79C]">Rânduri care nu se adaugă</h4>
+          <h4 className="text-[14px] font-medium text-apricot-ink">Rânduri care nu se adaugă</h4>
           <ul className="mt-2 space-y-1 text-[13.5px]">
             {bad.map((item) => (
               <li key={item.line} className="text-foreground/80">
@@ -72,7 +72,7 @@ export function NegativePreview({ preview }: { preview: NegativesPreview }) {
         </div>
       ) : null}
       {preview.warnings.map((warning, index) => (
-        <p key={index} className="text-[13.5px] text-[#FFC79C]">
+        <p key={index} className="text-[13.5px] text-apricot-ink">
           {warning}
         </p>
       ))}

@@ -57,7 +57,7 @@ export function RecoveryCodeBox({ code }: { code: string }) {
         <p className="hidden text-[13.5px] print:block">MERIDIAN · Vault · cod de recuperare. Cine îl are poate deschide seiful.</p>
         <ol
           aria-label="Codul de recuperare, opt grupuri"
-          className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-mint/25 bg-mint/[0.07] px-3 py-4 text-center font-mono text-[16px] tracking-[0.16em] text-[#B4F2CD] sm:grid-cols-4 sm:text-[17px]"
+          className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-mint/25 bg-mint/[0.07] px-3 py-4 text-center font-mono text-[16px] tracking-[0.16em] text-mint-ink-2 sm:grid-cols-4 sm:text-[17px]"
         >
           {groups.map((group, index) => (
             <li key={index} className="pu-num">
@@ -133,7 +133,7 @@ export function RecoveryCodeDialog({
       ref={ref}
       aria-labelledby="cod-nou-titlu"
       onCancel={(event) => event.preventDefault()}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] max-w-none rounded-[22px] border border-white/[0.09] bg-[#121216] p-6 text-foreground shadow-[0_30px_80px_-30px_rgba(0,0,0,0.95)] backdrop:bg-black/70"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] max-w-none rounded-[22px] border border-white/[0.09] bg-pop p-6 text-foreground shadow-(--pu-shadow-modal) backdrop:bg-black/70"
     >
       {code ? (
         <>
@@ -146,7 +146,7 @@ export function RecoveryCodeDialog({
           </div>
           <RecoveryWarning />
           <label className="mt-3 flex items-start gap-2 text-[13px] text-muted-foreground">
-            <input type="checkbox" checked={saved} onChange={(event) => setSaved(event.target.checked)} className="mt-0.5 accent-[#8FE3B0]" />
+            <input type="checkbox" checked={saved} onChange={(event) => setSaved(event.target.checked)} className="mt-0.5 accent-mint" />
             L-am notat în afara seifului. Nu se mai afișează.
           </label>
           <div className="mt-4 flex justify-end">

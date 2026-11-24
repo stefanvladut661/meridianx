@@ -190,7 +190,7 @@ function UploadModalBody({
 // ---------------------------------------------------------------------------
 
 function uploadPill(upload: MaterialUploadRow) {
-  const tone = upload.status === "failed" ? "border-rose/25 bg-rose/10 text-[#FFB0C0]" : upload.status === "sent" ? "border-sky/25 bg-sky/10 text-[#AEE3FF]" : ACCOUNT_PILL;
+  const tone = upload.status === "failed" ? "border-rose/25 bg-rose/10 text-rose-ink" : upload.status === "sent" ? "border-sky/25 bg-sky/10 text-sky-ink" : ACCOUNT_PILL;
   const state = upload.status === "ready" ? "în bibliotecă" : upload.status === "failed" ? `n-a mers${upload.message ? `: ${upload.message}` : ""}` : "se procesează";
   return { tone, state };
 }
@@ -220,7 +220,7 @@ function MaterialRowItem({
   );
   const thumbClass = cn(
     "relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-br",
-    unfinished ? "from-[#241A16] to-[#12100F]" : "from-[#2A2340] to-[#121018]"
+    unfinished ? "from-tile-ember to-tile-ember-end" : "from-tile-lav to-tile-lav-end-2"
   );
 
   return (

@@ -455,7 +455,7 @@ export function PlanEditor({
             aria-invalid={syntax ? true : undefined}
             placeholder={'{\n  "workspace": "meta-meridian",\n  …\n}'}
             className={cn(
-              "mt-3 h-[22rem] w-full resize-y whitespace-pre rounded-xl border border-white/[0.1] bg-[#0A0A0E] p-3 font-mono text-[13px] leading-relaxed text-foreground/85 outline-none placeholder:text-muted-foreground/50 focus:border-lav/50 lg:h-[calc(100dvh-26rem)] lg:min-h-[22rem]",
+              "mt-3 h-[22rem] w-full resize-y whitespace-pre rounded-xl border border-white/[0.1] bg-well p-3 font-mono text-[13px] leading-relaxed text-foreground/85 outline-none placeholder:text-muted-foreground/50 focus:border-lav/50 lg:h-[calc(100dvh-26rem)] lg:min-h-[22rem]",
               syntax && "!border-rose/60"
             )}
           />

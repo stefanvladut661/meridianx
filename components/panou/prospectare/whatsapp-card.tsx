@@ -152,11 +152,11 @@ export function WhatsAppRand({
             {firma.nume}
           </Link>
           <p className="truncate text-[13.5px] leading-4 text-muted-foreground">
-            {firma.telefon ? <span className="pu-num text-foreground/85">{numarAfisat(firma.telefon)}</span> : <span className="text-[#FFB0C0]">fără telefon</span>}
+            {firma.telefon ? <span className="pu-num text-foreground/85">{numarAfisat(firma.telefon)}</span> : <span className="text-rose-ink">fără telefon</span>}
             {firma.oras ? ` · ${firma.oras}` : ""}
             {` · ${contNume}`}
-            {limita ? <span className="text-[#FFC79C]"> · {limita === "peste" ? "peste limită" : "la limită"}</span> : null}
-            {restantaDin ? <span className="text-[#FFB0C0]"> · restantă din {restantaDin}</span> : null}
+            {limita ? <span className="text-apricot-ink"> · {limita === "peste" ? "peste limită" : "la limită"}</span> : null}
+            {restantaDin ? <span className="text-rose-ink"> · restantă din {restantaDin}</span> : null}
           </p>
         </div>
 
@@ -209,7 +209,7 @@ export function WhatsAppRand({
                 type="button"
                 onClick={onScoate}
                 disabled={ocupat}
-                className="h-8 rounded-md border border-rose/25 px-2 text-[13.5px] text-[#FFB0C0] hover:bg-rose/10 disabled:opacity-50"
+                className="h-8 rounded-md border border-rose/25 px-2 text-[13.5px] text-rose-ink hover:bg-rose/10 disabled:opacity-50"
               >
                 Scoate
                 <span className="sr-only"> din coadă: {firma.nume}</span>
@@ -230,7 +230,7 @@ export function WhatsAppRand({
       </div>
 
       {motivBlocare ? <p className="mt-1 text-[13.5px] leading-snug text-muted-foreground">{motivBlocare}</p> : null}
-      {eroare ? <p className="mt-1.5 rounded-lg border border-rose/25 bg-rose/[0.07] px-2.5 py-1.5 text-[13.5px] leading-snug text-[#FFC2CE]">{eroare}</p> : null}
+      {eroare ? <p className="mt-1.5 rounded-lg border border-rose/25 bg-rose/[0.07] px-2.5 py-1.5 text-[13.5px] leading-snug text-rose-ink-2">{eroare}</p> : null}
     </li>
   );
 }

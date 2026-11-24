@@ -110,7 +110,7 @@ export function LeadsTable({
                     >
                       <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.05] text-[12px] font-semibold text-foreground/70">
                         {initials(lead.name)}
-                        {fresh ? <span className="absolute -right-0.5 -top-0.5 h-2 w-2 animate-dotpulse rounded-full bg-lav ring-2 ring-[#12161a]" /> : null}
+                        {fresh ? <span className="absolute -right-0.5 -top-0.5 h-2 w-2 animate-dotpulse rounded-full bg-lav ring-2 ring-cut" /> : null}
                       </span>
                       <span className="min-w-0">
                         <span className="flex items-center gap-2">

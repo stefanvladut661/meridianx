@@ -25,7 +25,7 @@ export function PanouMobileNav({ email, signOut }: { email: string | null; signO
 
   return (
     <>
-      <nav aria-label="Navigare principală" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-[#0B0B0F]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
+      <nav aria-label="Navigare principală" className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-bar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
         <ul className="grid grid-cols-6">
           {modules.map((module) => {
             const isActive = module.id === active.id;
@@ -60,7 +60,7 @@ export function PanouMobileNav({ email, signOut }: { email: string | null; signO
         </ul>
       </nav>
 
-      <Modal open={open} onOpenChange={setOpen} label="Toate ecranele" className="m-0 mt-auto max-h-[86dvh] w-full overflow-y-auto rounded-b-none rounded-t-[22px] border-white/[0.1] bg-[#101014] p-0 sm:m-auto sm:max-w-md sm:rounded-[22px]">
+      <Modal open={open} onOpenChange={setOpen} label="Toate ecranele" className="m-0 mt-auto max-h-[86dvh] w-full overflow-y-auto rounded-b-none rounded-t-[22px] border-white/[0.1] bg-sheet p-0 sm:m-auto sm:max-w-md sm:rounded-[22px]">
         <h2 className="px-5 pb-2 pt-5 text-[16px] font-semibold">Toate ecranele</h2>
         <div className="px-3 pb-3">
           {[...modules, firmaModule].map((module) => (

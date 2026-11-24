@@ -389,7 +389,7 @@ export function BatchEditor({
             aria-invalid={syntax ? true : undefined}
             placeholder={'{\n  "plans": [\n    { "workspace": "meta-meridian", … },\n    { "workspace": "tiktok-meridian", … }\n  ]\n}'}
             className={cn(
-              "mt-3 min-h-[16rem] w-full flex-1 resize-y whitespace-pre rounded-xl border border-white/[0.1] bg-[#0A0A0E] p-3 font-mono text-[13px] leading-relaxed text-foreground/85 outline-none placeholder:text-muted-foreground/50 focus:border-lav/50",
+              "mt-3 min-h-[16rem] w-full flex-1 resize-y whitespace-pre rounded-xl border border-white/[0.1] bg-well p-3 font-mono text-[13px] leading-relaxed text-foreground/85 outline-none placeholder:text-muted-foreground/50 focus:border-lav/50",
               syntax && "!border-rose/60"
             )}
           />
@@ -641,8 +641,8 @@ export function BatchEditor({
 
             {createdOnce && !busy ? (
               <Card className="border-mint/20 bg-mint/[0.05]">
-                <p className="text-[14.5px] font-medium text-[#C4F5D8]">Lot terminat</p>
-                <p className="pu-num mt-1 text-[13.5px] leading-relaxed text-[#C4F5D8]/75">
+                <p className="text-[14.5px] font-medium text-mint-ink-3">Lot terminat</p>
+                <p className="pu-num mt-1 text-[13.5px] leading-relaxed text-mint-ink-3/75">
                   {created.length} create · {skipped.length} sărite (existau deja) · {failedCreates} cu probleme · {creatable.length} rămase
                 </p>
               </Card>

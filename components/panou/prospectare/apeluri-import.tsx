@@ -129,11 +129,11 @@ function Alegere({
       </label>
       <div className="relative">
         <select id={id} value={value} onChange={(event) => onChange(event.target.value)} className={cn(CAMP_ALEGERE, "appearance-none truncate pl-2.5 pr-7")}>
-          <option value="" className="bg-[#14141A] text-foreground">
+          <option value="" className="bg-field text-foreground">
             {toate}
           </option>
           {options.map((option) => (
-            <option key={option.value} value={option.value} className="bg-[#14141A] text-foreground">
+            <option key={option.value} value={option.value} className="bg-field text-foreground">
               {option.label}
             </option>
           ))}
@@ -317,7 +317,7 @@ export function PanouRezerva({
                   className="h-11 w-28 text-base sm:h-8 sm:w-24 sm:text-[14px]"
                 />
               </div>
-              {preaMulte ? <p className="mt-1.5 text-[13.5px] text-[#FFB0C0]">Cel mult 500 de firme odată.</p> : null}
+              {preaMulte ? <p className="mt-1.5 text-[13.5px] text-rose-ink">Cel mult 500 de firme odată.</p> : null}
             </div>
 
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -355,7 +355,7 @@ export function PanouRezerva({
                   type="checkbox"
                   checked={filtre.doarMobil}
                   onChange={(e) => seteaza({ doarMobil: e.target.checked })}
-                  className="h-5 w-5 accent-[#C6B5FF] sm:h-3.5 sm:w-3.5"
+                  className="h-5 w-5 accent-lav sm:h-3.5 sm:w-3.5"
                 />
                 doar mobil
               </label>

@@ -152,7 +152,7 @@ export default async function ConversionsPage({ searchParams }: { searchParams: 
               )}
             </Tile>
             <Tile label="Gestionate de">
-              <span className={setup.conversionAccount ? "text-[#FFC79C]" : undefined}>
+              <span className={setup.conversionAccount ? "text-apricot-ink" : undefined}>
                 {setup.conversionAccount ? `contul ${formatCustomerId(setup.conversionAccount)} (între conturi)` : OWNER_LABEL[setup.owner]}
               </span>
             </Tile>

@@ -29,7 +29,7 @@ export function stareRobot(d: Pick<Dispozitiv, "activ" | "ultima_activitate">, a
 }
 
 const STARI: Record<StareRobot, { label: string; title: string; punct: string; text: string }> = {
-  acum: { label: "activ acum", title: "A cerut ceva în ultimele 15 minute", punct: "animate-dotpulse bg-mint", text: "text-[#A7EFC3]" },
+  acum: { label: "activ acum", title: "A cerut ceva în ultimele 15 minute", punct: "animate-dotpulse bg-mint", text: "text-mint-ink" },
   asteapta: { label: "în așteptare", title: "Activ, dar n-a cerut nimic în ultimele 15 minute", punct: "bg-apricot/70", text: "text-muted-foreground" },
   oprit: { label: "dezactivat", title: "Dezactivat din admin: primește 401 la orice cerere", punct: "bg-white/25", text: "text-muted-foreground" },
 };

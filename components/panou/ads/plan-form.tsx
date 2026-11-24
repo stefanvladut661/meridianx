@@ -217,7 +217,7 @@ function LocationsEditor({ platform }: { platform: Platform }) {
                           <option value="">— alege —</option>
                         ) : null}
                         {LOCATION_TYPES.map(([value, label]) => (
-                          <option key={value} value={value} className="bg-[#14141A] text-foreground">
+                          <option key={value} value={value} className="bg-field text-foreground">
                             {/* Raza există doar pe Meta; TikTok și Google țintesc orașul întreg. */}
                             {value === "city" && platform !== "meta" ? "Oraș" : label}
                           </option>
@@ -703,7 +703,7 @@ export function DestinationFields({ summary }: { summary: PlanSummary }) {
       </div>
       <div>
         <p className={LABEL}>Adresa finală</p>
-        <p className="mt-1.5 break-all rounded-lg border border-white/[0.1] bg-[#0A0A0E] px-3 py-2 font-mono text-[13px] leading-relaxed text-foreground/85">
+        <p className="mt-1.5 break-all rounded-lg border border-white/[0.1] bg-well px-3 py-2 font-mono text-[13px] leading-relaxed text-foreground/85">
           {summary.finalUrl ?? "—"}
         </p>
       </div>

@@ -169,7 +169,7 @@ function NumarSesiuni({ d, acum }: { d: Dispozitiv; acum: number }) {
   const active = d.sesiuni.filter((s) => sesiuneActiva(s, acum)).length;
   return (
     <span className="pu-num whitespace-nowrap text-[13.5px]" title={`${d.sesiuni.length} ${d.sesiuni.length === 1 ? "sesiune cunoscută" : "sesiuni cunoscute"} pe acest calculator`}>
-      <span className={cn("font-semibold", active ? "text-[#A7EFC3]" : "text-muted-foreground")}>{num(active)}</span>
+      <span className={cn("font-semibold", active ? "text-mint-ink" : "text-muted-foreground")}>{num(active)}</span>
       <span className="text-muted-foreground"> {active === 1 ? "activă" : "active"}</span>
     </span>
   );

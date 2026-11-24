@@ -74,7 +74,7 @@ export function ProgramariViitoare({
             {lista.map((p) => (
               <li key={p.id}>
                 <label className="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-white/[0.03]">
-                  <input type="checkbox" className="h-4 w-4 shrink-0 accent-[#C6B5FF]" checked={alese.has(p.id)} onChange={() => comuta(p.id)} aria-label={`Alege #${p.firma.nr} ${p.firma.nume}`} />
+                  <input type="checkbox" className="h-4 w-4 shrink-0 accent-lav" checked={alese.has(p.id)} onChange={() => comuta(p.id)} aria-label={`Alege #${p.firma.nr} ${p.firma.nume}`} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[14px] font-medium">
                       <span className="pu-num text-muted-foreground">#{p.firma.nr}</span> {p.firma.nume}

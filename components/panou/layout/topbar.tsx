@@ -7,8 +7,10 @@ import { Bell, ChevronRight, Command, Lock, LogOut, Search, ShieldCheck, User } 
 import { cn } from "@/lib/utils";
 import { Menu, MenuLabel, MenuSeparator, menuItemClass } from "../ui/menu";
 import { Avatar } from "../ui/states";
+import { PanouMark } from "./mark";
 import { activeModule, getScreenMeta, isItemActive } from "./nav";
 import { useShownPath } from "./shell-context";
+import { ThemeToggle } from "./theme-toggle";
 
 export interface TopbarAlert {
   id: string;
@@ -67,11 +69,9 @@ export function PanouTopbar({
       ) : null}
       <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:h-16 lg:px-8">
         <div className="flex min-w-0 items-center gap-2 text-[13.5px] text-muted-foreground">
-          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-lav/25 bg-lav/10 lg:hidden">
-            <svg viewBox="0 0 24 24" className="h-3 w-3" aria-hidden="true">
-              <path d="M5 18V7l7 7 7-7v11" fill="none" stroke="#C6B5FF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
+          <Link href="/admin" className="flex lg:hidden" aria-label="MERIDIAN — acasă">
+            <PanouMark size="xs" />
+          </Link>
           <nav aria-label="Firimitură" className="flex min-w-0 items-center gap-1.5">
             <Link href={active.to} className="hidden hover:text-foreground sm:inline">
               {active.label}
@@ -97,6 +97,8 @@ export function PanouTopbar({
             </kbd>
           </button>
 
+          <ThemeToggle />
+
           <Menu
             className="w-[318px]"
             trigger={(props) => (
@@ -108,7 +110,7 @@ export function PanouTopbar({
               >
                 <Bell className="h-4 w-4" aria-hidden="true" />
                 {alerts.length > 0 ? (
-                  <span className="pu-num absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-lav px-1 text-[11px] font-semibold text-[#171222]">{alerts.length}</span>
+                  <span className="pu-num absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-lav px-1 text-[11px] font-semibold text-on-lav">{alerts.length}</span>
                 ) : null}
               </button>
             )}

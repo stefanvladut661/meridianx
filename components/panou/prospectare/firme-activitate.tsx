@@ -201,7 +201,7 @@ export function ActivitateFirma({ activitate, acum, gol = "Nicio activitate pent
         return (
           <li key={a.id} className="relative flex gap-3 pb-4 last:pb-0">
             {i < activitate.length - 1 ? <span className="absolute left-[13px] top-7 h-full w-px bg-border" aria-hidden="true" /> : null}
-            <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-[#121216]">
+            <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-pop">
               <Icon className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">

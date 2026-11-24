@@ -159,7 +159,7 @@ export function ClaudeHelper({
           <pre
             tabIndex={0}
             aria-label="Instrucțiunile pentru Claude"
-            className="mt-3 max-h-[520px] overflow-auto whitespace-pre-wrap rounded-xl border border-white/[0.07] bg-[#0A0A0E] p-3.5 font-mono text-[12.5px] leading-relaxed text-foreground/80"
+            className="mt-3 max-h-[520px] overflow-auto whitespace-pre-wrap rounded-xl border border-white/[0.07] bg-well p-3.5 font-mono text-[12.5px] leading-relaxed text-foreground/80"
           >
             {brief}
           </pre>
@@ -293,7 +293,7 @@ export function ClaudeHelper({
                     </ul>
                   </div>
                 ) : null}
-                <details className="group mt-3 rounded-xl border border-white/[0.07] bg-[#0A0A0E]">
+                <details className="group mt-3 rounded-xl border border-white/[0.07] bg-well">
                   <summary className="cursor-pointer list-none px-3.5 py-2.5 text-[13.5px] text-foreground/80 hover:text-foreground [&::-webkit-details-marker]:hidden">
                     <span aria-hidden="true" className="mr-2 inline-block transition-transform duration-150 group-open:rotate-90">
                       ›
@@ -311,7 +311,7 @@ export function ClaudeHelper({
           </Card>
 
           <Card className="flex flex-wrap items-center justify-between gap-3 border-lav/20 bg-lav/[0.05]">
-            <p className="flex items-center gap-1.5 text-[14.5px] font-medium text-[#D8CCFF]">
+            <p className="flex items-center gap-1.5 text-[14.5px] font-medium text-lav-ink">
               Răspunsul lui Claude
               <Info>Un plan merge în „Plan nou”; un JSON cu „plans”, în „Lot”.</Info>
             </p>

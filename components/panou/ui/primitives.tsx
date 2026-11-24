@@ -20,7 +20,7 @@ export function Card({
   return (
     <Tag
       className={cn(
-        "rounded-[22px] border border-white/[0.07] bg-card shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_24px_60px_-40px_rgba(0,0,0,0.9)]",
+        "rounded-[22px] border border-white/[0.07] bg-card shadow-(--pu-shadow-card)",
         padded && "p-5 sm:p-6",
         className
       )}
@@ -35,8 +35,8 @@ export type BtnVariant = "primary" | "solid" | "outline" | "ghost" | "danger" | 
 export type BtnSize = "xs" | "sm" | "md" | "lg";
 
 const BTN_VARIANTS: Record<BtnVariant, string> = {
-  primary: "bg-lav text-[#171222] hover:bg-[#D4C7FF] border border-transparent",
-  solid: "bg-foreground text-[#0C0C10] hover:bg-white/90 border border-transparent",
+  primary: "bg-lav text-on-lav hover:bg-lav-hover border border-transparent",
+  solid: "bg-foreground text-on-fg hover:bg-white/90 border border-transparent",
   outline: "border border-white/[0.14] text-foreground hover:bg-white/[0.06]",
   ghost: "border border-transparent text-muted-foreground hover:bg-white/[0.07] hover:text-foreground",
   danger: "border border-rose/25 bg-rose/15 text-rose hover:bg-rose/25",
@@ -88,12 +88,12 @@ export type PillTone = "neutral" | "lav" | "mint" | "apricot" | "sky" | "rose" |
 
 const PILL_TONES: Record<PillTone, string> = {
   neutral: "border-white/[0.09] bg-white/[0.05] text-foreground/75",
-  lav: "border-lav/25 bg-lav/12 text-[#D8CCFF]",
-  mint: "border-mint/25 bg-mint/12 text-[#A7EFC3]",
-  apricot: "border-apricot/25 bg-apricot/12 text-[#FFC79C]",
-  sky: "border-sky/25 bg-sky/12 text-[#AEE3FF]",
-  rose: "border-rose/25 bg-rose/12 text-[#FFB0C0]",
-  dark: "border-white/[0.08] bg-[#0C0C10] text-foreground/80",
+  lav: "border-lav/25 bg-lav/12 text-lav-ink",
+  mint: "border-mint/25 bg-mint/12 text-mint-ink",
+  apricot: "border-apricot/25 bg-apricot/12 text-apricot-ink",
+  sky: "border-sky/25 bg-sky/12 text-sky-ink",
+  rose: "border-rose/25 bg-rose/12 text-rose-ink",
+  dark: "border-white/[0.08] bg-deep text-foreground/80",
 };
 
 export function Pill({ tone = "neutral", className, children, dot = false }: { tone?: PillTone; className?: string; children?: ReactNode; dot?: boolean }) {
@@ -203,7 +203,7 @@ export function SegmentedControl<T extends string>({
             className={cn(
               "rounded-full font-medium transition-colors",
               size === "sm" ? "px-2.5 py-1 text-[13px]" : "px-3 py-1.5 text-[14px]",
-              active ? "bg-white/[0.11] text-foreground shadow-[0_1px_0_rgba(255,255,255,0.07)_inset]" : "text-muted-foreground hover:text-foreground"
+              active ? "bg-white/[0.11] text-foreground shadow-(--pu-shadow-inset)" : "text-muted-foreground hover:text-foreground"
             )}
           >
             {option.label}
@@ -219,7 +219,7 @@ export function Stamp({ children, className }: { children?: ReactNode; className
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border border-dashed border-apricot/35 bg-apricot/[0.07] px-2 py-1 font-mono text-[12px] uppercase tracking-[0.1em] text-[#FFC79C]",
+        "inline-flex items-center gap-1.5 rounded-md border border-dashed border-apricot/35 bg-apricot/[0.07] px-2 py-1 font-mono text-[12px] uppercase tracking-[0.1em] text-apricot-ink",
         className
       )}
     >

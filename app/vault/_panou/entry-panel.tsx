@@ -112,21 +112,21 @@ export function EntryPanel({
       </div>
 
       {error ? (
-        <p className="border-b border-rose/20 bg-rose/[0.07] px-4 py-2.5 text-[13.5px] text-[#FFC2CE]" role="alert">
+        <p className="border-b border-rose/20 bg-rose/[0.07] px-4 py-2.5 text-[13.5px] text-rose-ink-2" role="alert">
           {error}
         </p>
       ) : null}
 
       {!ok && entry.status === "unreadable" ? (
         <div className="px-4 py-6">
-          <div className="flex items-start gap-2.5 rounded-xl border border-apricot/25 bg-apricot/[0.06] px-3.5 py-3 text-[13.5px] leading-relaxed text-[#FFD0AC]">
+          <div className="flex items-start gap-2.5 rounded-xl border border-apricot/25 bg-apricot/[0.06] px-3.5 py-3 text-[13.5px] leading-relaxed text-apricot-ink-2">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <div>
               <p className="font-medium">Intrarea e ilizibilă</p>
-              <p className="mt-1 text-[#FFD0AC]/80">
+              <p className="mt-1 text-apricot-ink-2/80">
                 {entry.reason} Nu se editează. Spune-i echipei înainte s-o muți în coș.
               </p>
-              <p className="mt-2 font-mono text-[12px] text-[#FFD0AC]/70">id {entry.id}</p>
+              <p className="mt-2 font-mono text-[12px] text-apricot-ink-2/70">id {entry.id}</p>
             </div>
           </div>
         </div>

@@ -246,7 +246,7 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
           />
           <div className="mt-3">
             {measuredAny ? (
-              <DayChart title="Rezultate pe zi" name="Rezultate" color="#FFB27A" days={series.map((day) => ({ date: day.date, value: day.results }))} unit={{ type: "count" }} />
+              <DayChart title="Rezultate pe zi" name="Rezultate" color="var(--color-apricot)" days={series.map((day) => ({ date: day.date, value: day.results }))} unit={{ type: "count" }} />
             ) : (
               <p className="py-10 text-center text-[14px] text-muted-foreground">Nicio campanie nu numără rezultate.</p>
             )}

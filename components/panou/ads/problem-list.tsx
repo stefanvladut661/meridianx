@@ -54,14 +54,14 @@ export function ProblemList({
         error ? "border-rose/25 bg-rose/[0.07]" : "border-apricot/25 bg-apricot/[0.07]"
       )}
     >
-      <h3 className={cn("flex items-center gap-2 text-[14px] font-medium", error ? "text-[#FFC2CE]" : "text-[#FFD0AC]")}>
+      <h3 className={cn("flex items-center gap-2 text-[14px] font-medium", error ? "text-rose-ink-2" : "text-apricot-ink-2")}>
         <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         {title}
       </h3>
       <ul className="mt-2.5 space-y-1.5">
         {problems.map((problem, index) =>
           !linked ? (
-            <li key={index} className={cn("flex items-start gap-2.5 px-1 py-0.5 text-[13.5px] leading-relaxed", error ? "text-[#FFC2CE]" : "text-[#FFD0AC]")}>
+            <li key={index} className={cn("flex items-start gap-2.5 px-1 py-0.5 text-[13.5px] leading-relaxed", error ? "text-rose-ink-2" : "text-apricot-ink-2")}>
               <span aria-hidden="true" className="mt-px font-mono text-[12px] opacity-60">
                 →
               </span>
@@ -77,7 +77,7 @@ export function ProblemList({
                 onClick={() => jumpTo(problem.path)}
                 className={cn(
                   "group flex w-full items-start gap-2.5 rounded-lg px-1 py-0.5 text-left text-[13.5px] leading-relaxed hover:bg-white/[0.05]",
-                  error ? "text-[#FFC2CE]" : "text-[#FFD0AC]"
+                  error ? "text-rose-ink-2" : "text-apricot-ink-2"
                 )}
               >
                 <span aria-hidden="true" className="mt-px font-mono text-[12px] opacity-60 group-hover:opacity-100">

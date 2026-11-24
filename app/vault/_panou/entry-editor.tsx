@@ -106,7 +106,7 @@ function EditorDialog({ label, onRequestClose, children }: { label: string; onRe
       onClick={(event) => {
         if (event.target === ref.current) requestRef.current();
       }}
-      className="m-auto max-h-[90vh] w-[min(42rem,calc(100vw-1rem))] max-w-none overflow-y-auto rounded-[22px] border border-white/[0.09] bg-[#0F0F13] p-0 text-foreground shadow-[0_30px_80px_-30px_rgba(0,0,0,0.95)] backdrop:bg-black/70"
+      className="m-auto max-h-[90vh] w-[min(42rem,calc(100vw-1rem))] max-w-none overflow-y-auto rounded-[22px] border border-white/[0.09] bg-sunken p-0 text-foreground shadow-(--pu-shadow-modal) backdrop:bg-black/70"
     >
       {children}
     </dialog>
@@ -310,7 +310,7 @@ export function EntryEditor({
   return (
     <EditorDialog label={heading} onRequestClose={requestClose}>
       <form onSubmit={submit} onKeyDown={onKeyDown} noValidate>
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-white/[0.07] bg-[#0F0F13] px-5 py-3.5">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-white/[0.07] bg-sunken px-5 py-3.5">
           <div className="min-w-0">
             <h2 className="text-[16px] font-semibold">{heading}</h2>
           </div>
@@ -612,7 +612,7 @@ function Generator({ onUse }: { onUse: (password: string) => void }) {
             max={GENERATOR_MAX}
             value={options.length}
             onChange={(event) => update({ length: Number(event.target.value) })}
-            className="w-24 accent-[#C6B5FF]"
+            className="w-24 accent-lav"
             aria-label="Lungimea parolei"
           />
           <span className="pu-num w-5 text-foreground/80">{options.length}</span>
@@ -627,7 +627,7 @@ function Generator({ onUse }: { onUse: (password: string) => void }) {
             key={key}
             type="button"
             onClick={() => update({ [key]: !options[key] })}
-            className={cn("rounded-md border px-1.5 py-0.5 text-[12px]", options[key] ? "border-lav/30 bg-lav/10 text-[#D8CCFF]" : "border-white/[0.1] text-muted-foreground")}
+            className={cn("rounded-md border px-1.5 py-0.5 text-[12px]", options[key] ? "border-lav/30 bg-lav/10 text-lav-ink" : "border-white/[0.1] text-muted-foreground")}
             aria-pressed={options[key]}
           >
             {label}
@@ -636,7 +636,7 @@ function Generator({ onUse }: { onUse: (password: string) => void }) {
       </div>
       {value ? (
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <code className="min-w-0 flex-1 truncate rounded-lg border border-white/[0.09] bg-[#0A0A0E] px-2.5 py-1.5 font-mono text-[13.5px] text-mint select-all">{value}</code>
+          <code className="min-w-0 flex-1 truncate rounded-lg border border-white/[0.09] bg-well px-2.5 py-1.5 font-mono text-[13.5px] text-mint select-all">{value}</code>
           <Btn
             size="xs"
             variant="outline"

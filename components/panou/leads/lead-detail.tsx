@@ -192,7 +192,7 @@ export function LeadDetail({
             {lead.phone ? (
               <a
                 href={telHref(lead.phone)}
-                className="col-span-2 flex h-11 items-center justify-center gap-2 rounded-xl border border-mint/25 bg-mint/12 text-[14.5px] font-medium text-[#B4F2CD] transition-colors hover:bg-mint/20"
+                className="col-span-2 flex h-11 items-center justify-center gap-2 rounded-xl border border-mint/25 bg-mint/12 text-[14.5px] font-medium text-mint-ink-2 transition-colors hover:bg-mint/20"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" /> Sună {lead.phone}
               </a>

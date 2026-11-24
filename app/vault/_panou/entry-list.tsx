@@ -121,7 +121,7 @@ function EntryRow({ entry, selected, onSelect }: { entry: VaultEntry; selected: 
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className={cn("truncate text-[14px]", !ok && "text-[#FFC79C]")}>{ok ? ok.payload.title : "Intrare ilizibilă"}</span>
+          <span className={cn("truncate text-[14px]", !ok && "text-apricot-ink")}>{ok ? ok.payload.title : "Intrare ilizibilă"}</span>
           {!ok ? <Pill tone="apricot">ilizibil</Pill> : null}
         </span>
         <span className="block truncate text-[13px] text-muted-foreground">

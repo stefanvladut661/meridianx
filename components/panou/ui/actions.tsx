@@ -123,7 +123,7 @@ export function ConfirmDialog({
       </div>
 
       {consequence ? (
-        <p className="mt-3 rounded-xl border border-rose/20 bg-rose/[0.07] px-3.5 py-3 text-[14px] leading-relaxed text-[#FFC2CE]">{consequence}</p>
+        <p className="mt-3 rounded-xl border border-rose/20 bg-rose/[0.07] px-3.5 py-3 text-[14px] leading-relaxed text-rose-ink-2">{consequence}</p>
       ) : null}
 
       {children}
@@ -169,9 +169,9 @@ export function ConfirmDialog({
 }
 
 const NOTE_TONES = {
-  apricot: "border-apricot/25 bg-apricot/[0.07] text-[#FFD0AC]",
-  rose: "border-rose/25 bg-rose/[0.07] text-[#FFC2CE]",
-  mint: "border-mint/25 bg-mint/[0.07] text-[#B4F2CD]",
+  apricot: "border-apricot/25 bg-apricot/[0.07] text-apricot-ink-2",
+  rose: "border-rose/25 bg-rose/[0.07] text-rose-ink-2",
+  mint: "border-mint/25 bg-mint/[0.07] text-mint-ink-2",
   neutral: "border-white/[0.09] bg-white/[0.04] text-muted-foreground",
 } as const;
 

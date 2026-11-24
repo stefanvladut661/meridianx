@@ -20,8 +20,8 @@ const AXIS = 22;
 const LEFT = 48;
 const RIGHT = 8;
 const TOP = 10;
-const GRID = "rgba(255,255,255,0.055)";
-const TICK = "rgba(255,255,255,0.42)";
+const GRID = "var(--pu-chart-grid)";
+const TICK = "var(--pu-chart-tick)";
 
 export interface ChartDay {
   date: string;
@@ -89,7 +89,7 @@ export function DayChart({
   days,
   unit,
   withTable = true,
-  color = "#C6B5FF",
+  color = "var(--color-lav)",
   name,
   height = HEIGHT,
 }: {
@@ -187,21 +187,21 @@ export function DayChart({
           <svg width={width} height={height + TOP + AXIS} aria-hidden className="block overflow-visible">
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={color} stopOpacity={0.24} />
-                <stop offset="100%" stopColor={color} stopOpacity={0} />
+                <stop offset="0%" style={{ stopColor: color }} stopOpacity={0.24} />
+                <stop offset="100%" style={{ stopColor: color }} stopOpacity={0} />
               </linearGradient>
             </defs>
             {ticks.map((tick) => (
               <g key={tick}>
-                <line x1={LEFT} x2={width - RIGHT} y1={y(tick)} y2={y(tick)} stroke={GRID} strokeWidth={1} />
-                <text x={LEFT - 8} y={y(tick)} textAnchor="end" dominantBaseline="middle" fill={TICK} fontSize={10.5} style={{ fontVariantNumeric: "tabular-nums" }}>
+                <line x1={LEFT} x2={width - RIGHT} y1={y(tick)} y2={y(tick)} style={{ stroke: GRID }} strokeWidth={1} />
+                <text x={LEFT - 8} y={y(tick)} textAnchor="end" dominantBaseline="middle" fontSize={10.5} style={{ fill: TICK, fontVariantNumeric: "tabular-nums" }}>
                   {shortNumber.format(tick)}
                 </text>
               </g>
             ))}
             {area ? <path d={area} fill={`url(#${gradientId})`} /> : null}
-            {line && points.length > 1 ? <path d={line} fill="none" stroke={color} strokeWidth={1.8} strokeLinejoin="round" strokeLinecap="round" /> : null}
-            {points.length === 1 ? <circle cx={points[0][0]} cy={points[0][1]} r={3} fill={color} /> : null}
+            {line && points.length > 1 ? <path d={line} fill="none" style={{ stroke: color }} strokeWidth={1.8} strokeLinejoin="round" strokeLinecap="round" /> : null}
+            {points.length === 1 ? <circle cx={points[0][0]} cy={points[0][1]} r={3} style={{ fill: color }} /> : null}
             {days.map((day, index) =>
               labelIndexes.has(index) ? (
                 <text
@@ -209,7 +209,7 @@ export function DayChart({
                   x={Math.min(Math.max(xOf(index), LEFT + 12), width - 24)}
                   y={TOP + height + 16}
                   textAnchor={index === 0 ? "start" : index === days.length - 1 ? "end" : "middle"}
-                  fill={TICK}
+                  style={{ fill: TICK }}
                   fontSize={10.5}
                 >
                   {formatDay(day.date)}
@@ -218,8 +218,8 @@ export function DayChart({
             )}
             {active !== null && points[active] ? (
               <>
-                <line x1={points[active][0]} x2={points[active][0]} y1={TOP} y2={baseline} stroke="rgba(255,255,255,0.16)" strokeWidth={1} />
-                <circle cx={points[active][0]} cy={points[active][1]} r={3.5} fill={color} />
+                <line x1={points[active][0]} x2={points[active][0]} y1={TOP} y2={baseline} style={{ stroke: "var(--pu-chart-cursor)" }} strokeWidth={1} />
+                <circle cx={points[active][0]} cy={points[active][1]} r={3.5} style={{ fill: color }} />
               </>
             ) : null}
           </svg>
@@ -227,7 +227,7 @@ export function DayChart({
 
         {shown && width ? (
           <div
-            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border border-white/[0.1] bg-[#08080B] px-3 py-2 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.9)]"
+            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border border-white/[0.1] bg-well-deep px-3 py-2 shadow-(--pu-shadow-menu)"
             style={{ left: Math.min(Math.max(xOf(active ?? 0), 72), width - 72) }}
           >
             <p className="mb-1 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground">{formatDay(shown.date, true)}</p>

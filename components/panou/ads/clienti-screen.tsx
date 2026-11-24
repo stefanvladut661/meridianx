@@ -210,13 +210,13 @@ function ClientCard({
 
       {broken.length > 0 ? (
         <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-rose/20 bg-rose/[0.06] px-2.5 py-2">
-          <p className="text-[13px] leading-tight text-[#FFC2CE]">Citire eșuată: {broken.map((row) => PLATFORM_LABEL[row.platform]).join(" și ")}</p>
+          <p className="text-[13px] leading-tight text-rose-ink-2">Citire eșuată: {broken.map((row) => PLATFORM_LABEL[row.platform]).join(" și ")}</p>
           <Btn size="xs" variant="danger" onClick={refresh} disabled={pending}>
             {pending ? "Se citește…" : "Reconectează"}
           </Btn>
         </div>
       ) : noKey && noKeyWorkspace ? (
-        <p className="mt-3 rounded-lg border border-apricot/20 bg-apricot/[0.06] px-2.5 py-2 text-[13px] leading-tight text-[#FFD0AC]">
+        <p className="mt-3 rounded-lg border border-apricot/20 bg-apricot/[0.06] px-2.5 py-2 text-[13px] leading-tight text-apricot-ink-2">
           {noKeyWorkspace.name} n-are cheie: setează <span className="font-mono">{noKeyWorkspace.tokenEnv}</span> în Vercel, apoi redeploy.
         </p>
       ) : (
@@ -536,7 +536,7 @@ function NewClient({ actions, onClose, onCreated }: { actions: ClientiActions; o
                 key={option.value}
                 className={cn(
                   "flex cursor-pointer flex-col rounded-lg border px-3 py-2 text-[14px] font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-lav",
-                  owner === option.value ? "border-lav/40 bg-lav/12 text-[#D8CCFF]" : "border-white/[0.12] bg-white/[0.03] text-foreground/80 hover:bg-white/[0.06]"
+                  owner === option.value ? "border-lav/40 bg-lav/12 text-lav-ink" : "border-white/[0.12] bg-white/[0.03] text-foreground/80 hover:bg-white/[0.06]"
                 )}
               >
                 <input type="radio" name={groupId} value={option.value} checked={owner === option.value} onChange={() => setOwner(option.value)} className="sr-only" />

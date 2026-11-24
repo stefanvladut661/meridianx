@@ -90,7 +90,7 @@ export function NisaRobot({ n, acum }: { n: Nisa; acum: number }) {
       {n.rezervata_la ? <Cand la={n.rezervata_la} acum={acum} prefix="rezervată" /> : "rezervată"}
       {" · "}
       {semn ? (
-        <span className={n.expirata ? "text-[#FFC79C]" : undefined}>
+        <span className={n.expirata ? "text-apricot-ink" : undefined}>
           <Cand la={semn} acum={acum} prefix="ultimul semn" />
         </span>
       ) : (
@@ -125,9 +125,9 @@ export function NisaRezultate({ n, className }: { n: Pick<Nisa, "gasite" | "elig
           <span className="text-muted-foreground">nimic evaluat încă</span>
         ) : (
           <>
-            <span className="text-[#A7EFC3]">{num(n.eligibile)} eligibile</span>
+            <span className="text-mint-ink">{num(n.eligibile)} eligibile</span>
             <span className="text-muted-foreground"> · </span>
-            <span className="text-[#FFB0C0]">{num(n.respinse)} respinse</span>
+            <span className="text-rose-ink">{num(n.respinse)} respinse</span>
           </>
         )}
       </p>

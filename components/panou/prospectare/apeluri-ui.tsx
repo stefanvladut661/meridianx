@@ -69,7 +69,7 @@ export function Taburi<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               "flex min-h-11 min-w-0 flex-col items-center justify-center rounded-[14px] px-2 py-1 text-[14.5px] font-medium leading-tight transition-colors sm:min-h-0 sm:flex-row sm:rounded-full sm:px-3 sm:py-1.5 sm:text-[14px]",
-              active ? "bg-white/[0.11] text-foreground shadow-[0_1px_0_rgba(255,255,255,0.07)_inset]" : "text-muted-foreground hover:text-foreground"
+              active ? "bg-white/[0.11] text-foreground shadow-(--pu-shadow-inset)" : "text-muted-foreground hover:text-foreground"
             )}
           >
             <span className="max-w-full truncate">{option.label}</span>

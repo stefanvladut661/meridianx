@@ -368,7 +368,7 @@ function DialogProgramare({
               {firme.map((f) => (
                 <li key={f.id}>
                   <label className="flex cursor-pointer items-start gap-3 px-3 py-2 hover:bg-white/[0.03]">
-                    <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#C6B5FF]" checked={alese.has(f.id)} onChange={() => comuta(f.id)} />
+                    <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-lav" checked={alese.has(f.id)} onChange={() => comuta(f.id)} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[14px] font-medium">
                         <span className="pu-num text-muted-foreground">#{f.nr}</span> {f.nume}

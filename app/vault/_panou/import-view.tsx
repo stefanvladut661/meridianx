@@ -291,13 +291,13 @@ export function ImportView({
               className={cn(
                 "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[13px]",
                 i === step && !outcome
-                  ? "border-mint/40 bg-mint/10 text-[#B4F2CD]"
+                  ? "border-mint/40 bg-mint/10 text-mint-ink-2"
                   : i < step || outcome
                     ? "border-white/[0.1] text-foreground/70"
                     : "border-white/[0.07] text-muted-foreground"
               )}
             >
-              <span className={cn("pu-num flex h-4 w-4 items-center justify-center rounded-full text-[10.5px]", i === step && !outcome ? "bg-mint text-[#0B1A12]" : "bg-white/[0.08]")}>
+              <span className={cn("pu-num flex h-4 w-4 items-center justify-center rounded-full text-[10.5px]", i === step && !outcome ? "bg-mint text-on-mint" : "bg-white/[0.08]")}>
                 {i < step || outcome ? "✓" : i + 1}
               </span>
               {label}
@@ -561,7 +561,7 @@ export function ImportView({
 
               {plan.duplicates > 0 ? (
                 <label className="mt-3 flex cursor-pointer items-center gap-2 text-[13.5px] text-muted-foreground">
-                  <input type="checkbox" checked={includeDuplicates} onChange={(event) => setIncludeDuplicates(event.target.checked)} className="accent-[#C6B5FF]" />
+                  <input type="checkbox" checked={includeDuplicates} onChange={(event) => setIncludeDuplicates(event.target.checked)} className="accent-lav" />
                   Importă și dublurile (același client, titlu, utilizator)
                 </label>
               ) : null}

@@ -16,14 +16,14 @@ const TOP = 10;
 const AXIS = 22;
 const LEFT = 40;
 const RIGHT = 8;
-const GRID = "rgba(255,255,255,0.055)";
-const TICK = "rgba(255,255,255,0.42)";
+const GRID = "var(--pu-chart-grid)";
+const TICK = "var(--pu-chart-tick)";
 
 const SERII = [
-  { key: "trimise", name: "Trimise", color: "#C6B5FF" },
-  { key: "raspunsuri", name: "Răspunsuri", color: "#8FE3B0" },
+  { key: "trimise", name: "Trimise", color: "var(--color-lav)" },
+  { key: "raspunsuri", name: "Răspunsuri", color: "var(--color-mint)" },
 ] as const;
-const BOUNCE = "#FF8FA8";
+const BOUNCE = "var(--color-rose)";
 
 /** Pași „rotunzi”, întregi (sunt numărători): 1, 2, 2,5, 5 × 10ⁿ. */
 function niceMax(max: number): { top: number; ticks: number[] } {
@@ -189,15 +189,15 @@ export function EmailGrafic({ zile }: { zile: ZiCasute[] }) {
             <defs>
               {serii.map((s) => (
                 <linearGradient key={s.key} id={`${gid}-${s.key}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={s.color} stopOpacity={0.22} />
-                  <stop offset="100%" stopColor={s.color} stopOpacity={0} />
+                  <stop offset="0%" style={{ stopColor: s.color }} stopOpacity={0.22} />
+                  <stop offset="100%" style={{ stopColor: s.color }} stopOpacity={0} />
                 </linearGradient>
               ))}
             </defs>
             {ticks.map((tick) => (
               <g key={tick}>
-                <line x1={LEFT} x2={width - RIGHT} y1={yOf(tick)} y2={yOf(tick)} stroke={GRID} strokeWidth={1} />
-                <text x={LEFT - 8} y={yOf(tick)} textAnchor="end" dominantBaseline="middle" fill={TICK} fontSize={10.5} style={{ fontVariantNumeric: "tabular-nums" }}>
+                <line x1={LEFT} x2={width - RIGHT} y1={yOf(tick)} y2={yOf(tick)} style={{ stroke: GRID }} strokeWidth={1} />
+                <text x={LEFT - 8} y={yOf(tick)} textAnchor="end" dominantBaseline="middle" fontSize={10.5} style={{ fill: TICK, fontVariantNumeric: "tabular-nums" }}>
                   {num(tick)}
                 </text>
               </g>
@@ -205,9 +205,9 @@ export function EmailGrafic({ zile }: { zile: ZiCasute[] }) {
             {serii.map((s) => (s.area ? <path key={`a-${s.key}`} d={s.area} fill={`url(#${gid}-${s.key})`} /> : null))}
             {serii.map((s) =>
               s.pts.length > 1 ? (
-                <path key={`l-${s.key}`} d={s.line} fill="none" stroke={s.color} strokeWidth={1.8} strokeLinejoin="round" strokeLinecap="round" />
+                <path key={`l-${s.key}`} d={s.line} fill="none" style={{ stroke: s.color }} strokeWidth={1.8} strokeLinejoin="round" strokeLinecap="round" />
               ) : s.pts.length === 1 ? (
-                <circle key={`p-${s.key}`} cx={s.pts[0][0]} cy={s.pts[0][1]} r={3} fill={s.color} />
+                <circle key={`p-${s.key}`} cx={s.pts[0][0]} cy={s.pts[0][1]} r={3} style={{ fill: s.color }} />
               ) : null
             )}
             {zile.map((z, i) =>
@@ -217,7 +217,7 @@ export function EmailGrafic({ zile }: { zile: ZiCasute[] }) {
                   x={xOf(i)}
                   y={TOP + PLOT + 16}
                   textAnchor={i === 0 ? "start" : i === ultima ? "end" : "middle"}
-                  fill={TICK}
+                  style={{ fill: TICK }}
                   fontSize={10.5}
                 >
                   {ziScurta(z.zi)}
@@ -226,9 +226,9 @@ export function EmailGrafic({ zile }: { zile: ZiCasute[] }) {
             )}
             {active !== null && serii[0].pts[active] ? (
               <>
-                <line x1={serii[0].pts[active][0]} x2={serii[0].pts[active][0]} y1={TOP} y2={baseline} stroke="rgba(255,255,255,0.16)" strokeWidth={1} />
+                <line x1={serii[0].pts[active][0]} x2={serii[0].pts[active][0]} y1={TOP} y2={baseline} style={{ stroke: "var(--pu-chart-cursor)" }} strokeWidth={1} />
                 {serii.map((s) => (
-                  <circle key={`d-${s.key}`} cx={s.pts[active][0]} cy={s.pts[active][1]} r={3.5} fill={s.color} />
+                  <circle key={`d-${s.key}`} cx={s.pts[active][0]} cy={s.pts[active][1]} r={3.5} style={{ fill: s.color }} />
                 ))}
               </>
             ) : null}
@@ -237,7 +237,7 @@ export function EmailGrafic({ zile }: { zile: ZiCasute[] }) {
 
         {shown && width && active !== null ? (
           <div
-            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border border-white/[0.1] bg-[#08080B] px-3 py-2 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.9)]"
+            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border border-white/[0.1] bg-well-deep px-3 py-2 shadow-(--pu-shadow-menu)"
             style={{ left: Math.min(Math.max(xOf(active), 80), width - 80) }}
           >
             <p className="mb-1 font-mono text-[12px] uppercase tracking-[0.1em] text-muted-foreground">{ziLunga(shown.zi)}</p>

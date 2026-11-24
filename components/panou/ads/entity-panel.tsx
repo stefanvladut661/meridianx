@@ -161,9 +161,9 @@ export function EntityPanel({
       aria-modal="false"
       aria-labelledby="panou-titlu"
       onKeyDown={onKeyDown}
-      className="animate-rise fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#121216] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.95)] sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[460px] sm:border-l sm:border-white/[0.09]"
+      className="animate-rise fixed inset-0 z-50 flex flex-col overflow-y-auto bg-pop shadow-(--pu-shadow-modal) sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[460px] sm:border-l sm:border-white/[0.09]"
     >
-      <div className="sticky top-0 z-10 border-b border-white/[0.07] bg-[#121216] px-5 py-4">
+      <div className="sticky top-0 z-10 border-b border-white/[0.07] bg-pop px-5 py-4">
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
@@ -229,7 +229,7 @@ export function EntityPanel({
                 <DayChart
                   title={`${RESULT_KIND_LABEL[figures.resultKind]} pe zi`}
                   name={RESULT_KIND_LABEL[figures.resultKind]}
-                  color="#FFB27A"
+                  color="var(--color-apricot)"
                   days={series((day) => resultsOf(day.figures, entity.resultKey) ?? 0)}
                   unit={{ type: "count" }}
                   withTable={false}

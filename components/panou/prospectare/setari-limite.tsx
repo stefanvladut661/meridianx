@@ -315,7 +315,7 @@ export function SetariLimite({ setari, casute, eroareCasute }: { setari: Limite;
                               setActive((a) => ({ ...a, [c.adresa]: v }));
                               setStare(null);
                             }}
-                            className="h-3.5 w-3.5 accent-[#C6B5FF]"
+                            className="h-3.5 w-3.5 accent-lav"
                           />
                           trimite
                           <span className="sr-only"> de pe {c.adresa}</span>

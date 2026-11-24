@@ -95,9 +95,9 @@ export function AdsSelectors({
                 const group = clients.filter((item) => item.owner === owner);
                 if (group.length === 0) return null;
                 return (
-                  <optgroup key={owner} label={owner === "clienti" ? "Clienți" : "Agenția"} className="bg-[#14141A] text-foreground">
+                  <optgroup key={owner} label={owner === "clienti" ? "Clienți" : "Agenția"} className="bg-field text-foreground">
                     {group.map((item) => (
-                      <option key={item.id} value={item.id} className="bg-[#14141A] text-foreground">
+                      <option key={item.id} value={item.id} className="bg-field text-foreground">
                         {item.name}
                       </option>
                     ))}

@@ -13,7 +13,7 @@ export function HouseRule({ title = "Doar pe pauză", children, className }: { t
     <Card className={cn("border-mint/20 bg-mint/[0.05] p-4 sm:p-4", className)}>
       <div className="flex items-center gap-2.5">
         <ShieldCheck className="h-4 w-4 shrink-0 text-mint" aria-hidden="true" />
-        <p className="text-[14.5px] font-medium text-[#C4F5D8]">{title}</p>
+        <p className="text-[14.5px] font-medium text-mint-ink-3">{title}</p>
         <Info label="Regula casei">{children ?? "Pornirea, bugetul și licitarea se schimbă doar în platformă, de mână."}</Info>
       </div>
     </Card>

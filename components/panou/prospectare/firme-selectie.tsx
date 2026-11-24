@@ -145,7 +145,7 @@ export function SelectieProvider({
         <div
           role="region"
           aria-label="Firmele selectate"
-          className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 flex flex-wrap items-center gap-2 rounded-2xl border border-lav/30 bg-[#16151F]/95 px-3.5 py-2.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95)] backdrop-blur lg:bottom-5 lg:left-[calc(266px+2rem)] lg:right-8"
+          className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 flex flex-wrap items-center gap-2 rounded-2xl border border-lav/30 bg-float/95 px-3.5 py-2.5 shadow-(--pu-shadow-pop) backdrop-blur lg:bottom-5 lg:left-[calc(266px+2rem)] lg:right-8"
         >
           <p className="mr-auto text-[14.5px] font-medium" aria-live="polite">
             {incarcTot ? (
@@ -201,7 +201,7 @@ export function CasutaFirma({ id, nume, className }: { id: string; nume: string;
   return (
     <input
       type="checkbox"
-      className={cn("h-4 w-4 shrink-0 cursor-pointer accent-[#C6B5FF]", className)}
+      className={cn("h-4 w-4 shrink-0 cursor-pointer accent-lav", className)}
       checked={s.alese.has(id)}
       onChange={() => s.comuta(id)}
       onClick={(event) => event.stopPropagation()}
@@ -218,7 +218,7 @@ export function CasutaTot({ className, cuText = false }: { className?: string; c
   const casuta = (
     <input
       type="checkbox"
-      className="h-4 w-4 shrink-0 cursor-pointer accent-[#C6B5FF] disabled:cursor-wait"
+      className="h-4 w-4 shrink-0 cursor-pointer accent-lav disabled:cursor-wait"
       checked={s.totFiltrul}
       disabled={s.incarcTot}
       onChange={s.comutaTot}
