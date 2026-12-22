@@ -101,4 +101,15 @@ rez=$(q < "$T/opriri.sql" 2>&1 | grep -E '^(ok|ERROR)')
 echo "$rez" | sed 's/→ \([0-9A-Z]*\): .*/→ \1/'
 ok=$(echo "$rez" | grep -c '^ok'); bad=$(echo "$rez" | grep -c '^ERROR')
 echo "Opririle și designul (40): $ok ok, $bad picate."
-[ "$bad" -eq 0 ]
+[ "$bad" -eq 0 ] || exit 1
+for runda in 1 2; do
+  out=$(q < "$M"/00000000000041_*.sql 2>&1) || { echo "MIGRARE PICATĂ ($runda): 41"; echo "$out" | tail -5; exit 1; }
+  echo "$out" | grep -q '|f$' && { echo "VERIFICARE FALSĂ în 41:"; echo "$out" | grep '|f$'; exit 1; }
+done
+echo "Migrarea 41: rulată de două ori peste baza testelor, toate verificările true."
+rez=$(q < "$T/fara-coada.sql" 2>&1 | grep -E '^(ok|ERROR)')
+echo "$rez" | sed 's/→ \([0-9A-Z]*\): .*/→ \1/'
+ok=$(echo "$rez" | grep -c '^ok'); bad=$(echo "$rez" | grep -c '^ERROR')
+echo "WhatsApp fără coadă (41): $ok ok, $bad picate."
+[ "$bad" -eq 0 ] || exit 1
+bash "$T/concurenta-fara-coada.sh"
