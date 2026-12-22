@@ -91,3 +91,14 @@ ok=$(echo "$rez" | grep -c '^ok'); bad=$(echo "$rez" | grep -c '^ERROR')
 echo "Distribuirea manuală (39): $ok ok, $bad picate."
 [ "$bad" -eq 0 ] || exit 1
 bash "$T/concurenta-distribuire.sh"
+[ $? -eq 0 ] || exit 1
+for runda in 1 2; do
+  out=$(q < "$M"/00000000000040_*.sql 2>&1) || { echo "MIGRARE PICATĂ ($runda): 40"; echo "$out" | tail -5; exit 1; }
+  echo "$out" | grep -q '|f$' && { echo "VERIFICARE FALSĂ în 40:"; echo "$out" | grep '|f$'; exit 1; }
+done
+echo "Migrarea 40: rulată de două ori peste baza testelor, toate verificările true."
+rez=$(q < "$T/opriri.sql" 2>&1 | grep -E '^(ok|ERROR)')
+echo "$rez" | sed 's/→ \([0-9A-Z]*\): .*/→ \1/'
+ok=$(echo "$rez" | grep -c '^ok'); bad=$(echo "$rez" | grep -c '^ERROR')
+echo "Opririle și designul (40): $ok ok, $bad picate."
+[ "$bad" -eq 0 ]

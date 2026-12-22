@@ -11,7 +11,7 @@ import { httpsUrl, methodNotAllowed, robotRoute, UUID } from "@/lib/prospectare/
  *
  *   { "firma_id" | "domeniu" | "nr": …, "link_demo": "https://…", "captura_url": "https://drive…", "link_verificat": true, "detalii": {…} }
  *      → { "ok": true, "firma": { firma_id, nr, nr_site, etapa, link_demo, demo_verificat } }
- *   Opțional, pe fiecare firmă: "telefon_mobil", "doar_whatsapp", "problema", "puncte" (listă de 2–3 rânduri).
+ *   Opțional, pe fiecare firmă: "telefon_mobil", "doar_whatsapp", "problema", "puncte" (listă de 2–3 rânduri), "design".
  *   { "firme": [ { … ca mai sus … }, … ] }            (cel mult 100)
  *      → { "ok": true, "terminate": 2, "erori": 1, "firme": [ { index, firma_id, nr, nr_site, … } | { index, …, eroare: { cod, mesaj } } ] }
  *
@@ -42,6 +42,8 @@ const firma = z.object({
   doar_whatsapp: z.boolean().optional(),
   problema: z.string().trim().max(500).optional(),
   puncte: z.union([z.array(z.string().trim().max(300)).max(6), z.string().trim().max(2000)]).optional(),
+  // Designul demo-ului (migrarea 40). Unul care nu începe cu „rito-” ridică singur oprirea „demo pe Rito”.
+  design: z.string().trim().toLowerCase().regex(/^[a-z0-9][a-z0-9._-]{0,59}$/, "litere, cifre, punct, liniuță; cel mult 60 de caractere").optional(),
 });
 
 // O firmă sau `{ firme: [...] }`: forma se alege după cheia `firme`, ca erorile să arate câmpul exact.

@@ -127,6 +127,7 @@ După ce site-ul demo e publicat **și linkul verificat** (200 + noindex). **Ori
 | `doar_whatsapp` | `true` / `false` → `date_extra.doar_whatsapp` (firma nu primește email) |
 | `problema` | problema site-ului vechi, pe înțelesul patronului, fără majusculă la început: „numărul de telefon nu se poate apăsa de pe mobil” → `date_extra.problema` |
 | `puncte` | cele 2–3 schimbări (listă sau text pe rânduri; „* ” / „- ” din față se scot) → `date_extra.puncte` |
+| `design` | designul demo-ului (litere mici, cifre, punct, liniuță; cel mult 60), păstrat pe firmă (migrarea 40). Dacă firma e ținută deoparte ca „demo pe Rito” și sosește un design care nu începe cu `rito-`, cu link verificat, oprirea se ridică singură (`oprire_ridicata: true` în răspuns) |
 
 `problema` și `puncte` intră în mesajul WhatsApp (`{problema}`, `{puncte}`). Fără ele, mesajul pleacă în varianta scurtă, fără rândurile acelea.
 
