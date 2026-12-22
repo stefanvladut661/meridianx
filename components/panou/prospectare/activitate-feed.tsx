@@ -142,11 +142,10 @@ export function descrieActivitate(a: Pick<ActivitateCuFirma, "tip" | "detalii">)
       return { ce: `Programată pe ${cn}${pe}`, amanunt: [text(d.sursa) === "manual" ? "Manual" : "Automat", text(d.casuta), d.zi_ceruta ? "ziua cerută era plină" : null].filter(Boolean).join(" · ") || cn };
     }
     case "evaluare": {
-      const scor = numar(d.scor);
       const fel = d.evaluare === "eligibila" ? "eligibilă" : d.evaluare === "respinsa" ? "respinsă" : (text(d.evaluare) ?? "fără verdict");
       const nisa = text(d.nisa);
       const amanunt = [text(d.motiv), nisa ? `Nișa: ${nisa}` : null].filter(Boolean).join(" · ");
-      return { ce: `Evaluată: ${fel}${scor !== null ? `, scor ${scor}` : ""}`, amanunt: amanunt || null };
+      return { ce: `Evaluată: ${fel}`, amanunt: amanunt || null };
     }
     case "creata": {
       const start = d.etapa;

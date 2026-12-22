@@ -19,7 +19,7 @@ import { firmeCuNumar } from "./firme-format";
  * (useOptimistic), nu după răspunsul bazei.
  */
 
-const CHEI_FILTRE = ["q", "etapa", "canal", "alocat", "nisa", "oras", "lot", "scor"] as const;
+const CHEI_FILTRE = ["q", "etapa", "canal", "alocat", "nisa", "oras", "lot"] as const;
 type Cheie = (typeof CHEI_FILTRE)[number] | "ordine";
 type Valori = Record<Cheie, string>;
 
@@ -30,13 +30,6 @@ interface Optiuni {
 }
 
 type Alegeri = { value: string; label: string }[];
-
-const SCORURI: Alegeri = [
-  { value: "", label: "Orice scor" },
-  { value: "85", label: "85 sau mai mult" },
-  { value: "70", label: "70 sau mai mult" },
-  { value: "50", label: "50 sau mai mult" },
-];
 
 /** O firmă poate avea mai multe canale: „au primit email” le include și pe cele care au primit și WhatsApp. */
 const CANALE_OPTIUNI: Alegeri = [
@@ -50,8 +43,8 @@ const CANALE_OPTIUNI: Alegeri = [
 ];
 
 const ORDINI: Alegeri = [
-  { value: "", label: "după numărul de site" },
-  { value: "scor", label: "după scor" },
+  { value: "", label: "site-uri gata recent" },
+  { value: "site", label: "după numărul de site" },
   { value: "nr", label: "după nr. de cercetare" },
   { value: "actualizat", label: "actualizate recent" },
   { value: "nume", label: "după nume (A–Z)" },
@@ -67,7 +60,6 @@ function valoriDin(params: { get(key: string): string | null }): Valori {
     nisa: v("nisa"),
     oras: v("oras"),
     lot: v("lot"),
-    scor: v("scor"),
     ordine: v("ordine"),
   };
 }
@@ -206,10 +198,9 @@ export function FirmeFiltre({
         </Btn>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 xl:grid-cols-7">
+      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 xl:grid-cols-6">
         <SoftSelect ariaLabel="Nișa" value={valori.nisa} onChange={(v) => aplica({ nisa: v })} options={cuCurenta([{ value: "", label: "Toate nișele" }, ...lista(optiuni?.nise)], valori.nisa)} />
         <SoftSelect ariaLabel="Orașul" value={valori.oras} onChange={(v) => aplica({ oras: v })} options={cuCurenta([{ value: "", label: "Toate orașele" }, ...lista(optiuni?.orase)], valori.oras)} />
-        <SoftSelect ariaLabel="Scorul minim" value={valori.scor} onChange={(v) => aplica({ scor: v })} options={cuCurenta(SCORURI, valori.scor)} />
         <SoftSelect
           ariaLabel="Etapa (arată și firmele fără site)"
           value={valori.etapa}
@@ -235,7 +226,7 @@ export function FirmeFiltre({
 /** Ordinea tabelului, lângă titlul lui. Tot în adresă (`?ordine=`), ca exportul și linkul să o păstreze. */
 export function FirmeOrdine() {
   const { valori, aplica } = useFiltreAdresa();
-  const value = valori.ordine === "scor" || valori.ordine === "nr" || valori.ordine === "actualizat" || valori.ordine === "nume" ? valori.ordine : "";
+  const value = valori.ordine === "site" || valori.ordine === "nr" || valori.ordine === "actualizat" || valori.ordine === "nume" ? valori.ordine : "";
   return <SoftSelect ariaLabel="Ordinea tabelului" value={value} onChange={(v) => aplica({ ordine: v })} options={ORDINI} className="w-[11.5rem]" />;
 }
 

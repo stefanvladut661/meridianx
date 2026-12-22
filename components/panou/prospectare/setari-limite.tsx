@@ -17,7 +17,7 @@ import { EroareCitire } from "./prezentare-eroare";
  * „Limite” din Setări: plafonul fiecărei căsuțe și plafonul de încălzire (căsuțele
  * fără limită proprie), câte apeluri pe zi primește un om la programarea manuală,
  * scorul minim al cozii comune de construcție, ora rezervării, cererile pe minut și
- * oprirea unei căsuțe. Limitele pe cont WhatsApp stau la „Conturi WhatsApp”.
+ * oprirea unei căsuțe.
  * „Încercări la «Nu răspunde»” nu mai are câmp: „Nu răspunde” nu scoate firma după
  * N încercări (firma se întoarce în distribuție, încercările doar se numără), deci
  * valoarea veche pleacă neschimbată la salvare.

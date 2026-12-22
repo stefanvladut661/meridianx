@@ -13,7 +13,6 @@ export function filtreDinAdresa(params: Record<string, string | string[] | undef
   };
   const etapa = p("etapa");
   const canal = p("canal");
-  const scor = p("scor");
   const ordine = p("ordine");
   const alocat = p("alocat");
   return {
@@ -24,7 +23,6 @@ export function filtreDinAdresa(params: Record<string, string | string[] | undef
     nisa: p("nisa"),
     oras: p("oras"),
     lot: p("lot"),
-    scorMin: scor && /^\d{1,4}$/.test(scor) ? Number(scor) : null,
-    ordine: ordine === "scor" || ordine === "nr" || ordine === "actualizat" || ordine === "nume" ? ordine : "site",
+    ordine: ordine === "site" || ordine === "nr" || ordine === "actualizat" || ordine === "nume" ? ordine : "recente",
   };
 }

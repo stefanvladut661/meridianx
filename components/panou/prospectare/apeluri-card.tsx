@@ -223,7 +223,7 @@ export function CallCard({
   };
 
   const loc = firma.oras && firma.judet && firma.oras !== firma.judet ? `${firma.oras}, ${firma.judet}` : firma.oras || firma.judet;
-  const meta = [loc, firma.nisa, firma.scor !== null ? `scor ${firma.scor}` : null].filter(Boolean).join(" · ");
+  const meta = [loc, firma.nisa].filter(Boolean).join(" · ");
 
   return (
     <Card className={cn("p-0 transition-opacity", pending && "opacity-70")} aria-busy={pending || undefined}>

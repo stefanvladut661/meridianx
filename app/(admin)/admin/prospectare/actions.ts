@@ -439,6 +439,8 @@ const contSchema = z.object({
     .trim()
     .refine((v) => /^(40|0)?7\d{8}$/.test(v.replace(/\D/g, "")), "Numărul contului: un mobil românesc, ex. +40 771 464 310."),
   activ: z.boolean(),
+  /** Nu se mai arată (migrarea 41): contul și-o păstrează pe a lui. */
+  limita: z.coerce.number().int().min(0).max(1000).default(30),
   // Lipsă = titularul rămâne cum e; text gol = fără titular.
   titular: z.string().trim().max(60, "Titularul: cel mult 60 de caractere.").optional(),
 });
@@ -448,13 +450,12 @@ export async function salveazaContWhatsapp(input: unknown): Promise<ActionResult
   if (!who) return { ok: false, message: SESSION_EXPIRED };
   const parsed = contSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
-  const { id, nume, telefon, activ, titular } = parsed.data;
+  const { id, nume, telefon, limita, activ, titular } = parsed.data;
   const result = await rpc<ContWhatsapp>("prospectare_salveaza_cont_whatsapp", {
     p_id: id ?? null,
     p_nume: nume,
     p_telefon: telefon,
-    // Limita pe zi nu mai contează (migrarea 41); coloana rămâne, cu valoarea ei maximă.
-    p_limita: 1000,
+    p_limita: limita,
     p_activ: activ,
     p_autor: who.nume,
     ...(titular === undefined ? {} : { p_titular: titular }),
@@ -718,7 +719,7 @@ const distribuieSchema = z.object({
   conturi: z.array(z.string().trim().min(1).max(320)).min(1, "Alege cel puțin un cont.").max(99),
   // null = „Împarte egal”; altfel câte firme pe fiecare cont, în ordinea conturilor.
   numere,
-  ordine: z.enum(["scor", "recente"]).default("scor"),
+  ordine: z.enum(["scor", "recente"]).default("recente"),
   // Opțiunile avansate: firma → contul ales pentru ea.
   alocari: z.record(z.uuid(), z.string().trim().min(1).max(320)).optional(),
   proba: z.boolean().default(true),

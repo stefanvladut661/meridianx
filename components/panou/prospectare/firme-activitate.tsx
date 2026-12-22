@@ -166,10 +166,9 @@ export function descrieActivitate(a: Activitate): Descriere {
       };
     }
     case "evaluare": {
-      const scor = numar(d.scor);
       const fel = d.evaluare === "eligibila" ? "eligibilă" : d.evaluare === "respinsa" ? "respinsă" : (text(d.evaluare) ?? "fără verdict");
       return {
-        titlu: `Evaluată: ${fel}${scor !== null ? `, scor ${scor}` : ""}`,
+        titlu: `Evaluată: ${fel}`,
         detaliu: unite([text(d.motiv), text(d.nisa) && `nișa ${text(d.nisa)}`]),
       };
     }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2, SearchX } from "lucide-react";
-import { aziBucuresti, citesteCanale, citesteCasute, citesteConturiWhatsapp, citesteFirme, citesteFisa, citesteOptiuni, citesteRezumat, citesteTerminale } from "@/lib/prospectare/citire";
+import { aziBucuresti, citesteCanale, citesteCasute, citesteFirme, citesteFisa, citesteOptiuni, citesteRezumat, citesteSetari, citesteTerminale } from "@/lib/prospectare/citire";
 import { filtreDinAdresa } from "@/lib/prospectare/filtre";
 import { btnClass, Card, SectionTitle } from "@/components/panou/ui/primitives";
 import { EmptyState } from "@/components/panou/ui/states";
@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 const CALE = "/admin/prospectare/firme";
 const PE_PAGINA = 500;
 /** Cheile pe care le citește `filtreDinAdresa` (pagina și exportul CSV). */
-const CHEI = ["q", "etapa", "canal", "alocat", "nisa", "oras", "lot", "scor", "ordine"] as const;
+const CHEI = ["q", "etapa", "canal", "alocat", "nisa", "oras", "lot", "ordine"] as const;
 
 type Params = Record<string, string | string[] | undefined>;
 
@@ -40,8 +40,7 @@ function interogare(params: Params, extra: Record<string, string | null> = {}): 
 const cu = (query: string, cale = CALE): string => (query ? `${cale}?${query}` : cale);
 
 /**
- * /admin/prospectare/firme — firmele cu site (sus cele necontactate, dedesubt cele contactate, fiecare
- * grupă cu numărul de site descrescător), filtrate din adresă, cu fișa unei firme în `?firma=<id>`.
+ * /admin/prospectare/firme — firmele cu site (cele mai recent terminate primele), filtrate din adresă, cu fișa unei firme în `?firma=<id>`.
  * Firmele fără site apar doar la căutare sau pe etapă; cele respinse la evaluare, niciodată.
  */
 export default async function FirmePage({ searchParams }: { searchParams: Promise<Params> }) {
@@ -54,18 +53,19 @@ export default async function FirmePage({ searchParams }: { searchParams: Promis
   const firmaId = firmaParam && firmaParam.length <= 64 ? firmaParam : null;
 
   const { azi } = aziBucuresti();
-  const [firme, rezumat, optiuni, fisa, canale, conturi, casute, terminale] = await Promise.all([
+  const [firme, rezumat, optiuni, fisa, canale, casute, terminale, setari] = await Promise.all([
     citesteFirme(filtre, pagina, PE_PAGINA),
     citesteRezumat(),
     citesteOptiuni(),
     firmaId ? citesteFisa(firmaId) : Promise.resolve(null),
     // „Distribuie” și „Alocă pentru construcție” (migrarea 39).
     citesteCanale(),
-    citesteConturiWhatsapp(),
     citesteCasute(azi),
     citesteTerminale(),
+    citesteSetari(),
   ]);
   const acum = Date.now();
+  const deschide = setari.ok ? setari.data.whatsapp_deschide : "laptop";
 
   const filtruQ = interogare(params);
   // Selecția se golește când se schimbă filtrele (nu și la altă pagină sau altă ordine).
@@ -96,7 +96,6 @@ export default async function FirmePage({ searchParams }: { searchParams: Promis
         date={{
           azi,
           canale: canale.ok ? canale.data : null,
-          conturi: conturi.ok ? conturi.data : [],
           casute: casute.ok ? casute.data.map((c) => ({ adresa: c.adresa, activa: c.activa, limita: c.limita_azi })) : [],
           terminale: terminale.ok ? terminale.data : [],
         }}
@@ -119,7 +118,7 @@ export default async function FirmePage({ searchParams }: { searchParams: Promis
         ) : firme.data.randuri.length > 0 ? (
           <>
             <FirmePaginare pozitie="sus" pagina={pagina} pePagina={PE_PAGINA} total={firme.data.total} hrefPagina={hrefPagina} />
-            <FirmeTabel firme={firme.data.randuri} acum={acum} selectatId={firmaId} grupe={filtre.ordine === "site"} />
+            <FirmeTabel firme={firme.data.randuri} acum={acum} selectatId={firmaId} grupe={filtre.ordine === "site"} deschide={deschide} />
             <FirmePaginare pozitie="jos" pagina={pagina} pePagina={PE_PAGINA} total={firme.data.total} hrefPagina={hrefPagina} />
           </>
         ) : firme.data.total > 0 ? (
@@ -158,7 +157,7 @@ export default async function FirmePage({ searchParams }: { searchParams: Promis
       </Card>
       </SelectieProvider>
 
-      {firmaId && stareFisa ? <FirmeFisa key={firmaId} stare={stareFisa} inchideHref={cu(interogare(params, { pagina: pagina > 1 ? String(pagina) : null }))} acum={acum} /> : null}
+      {firmaId && stareFisa ? <FirmeFisa key={firmaId} stare={stareFisa} inchideHref={cu(interogare(params, { pagina: pagina > 1 ? String(pagina) : null }))} acum={acum} deschide={deschide} sablon={setari.ok ? setari.data.sablon_whatsapp_primul : ""} /> : null}
     </div>
   );
 }

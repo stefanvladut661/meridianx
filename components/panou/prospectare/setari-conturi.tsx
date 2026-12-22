@@ -18,24 +18,20 @@ import { EroareCitire } from "./prezentare-eroare";
 import { telefonCont } from "./whatsapp-card";
 
 /**
- * „Conturi WhatsApp” din Setări: numerele de pe care se trimite din „WhatsApp
- * azi”, cu numele și limita pe zi (doar avertisment). Se adaugă, se editează și
+ * „Conturi WhatsApp” din Setări: numerele de pe care se trimite din pagina
+ * WhatsApp, cu numele și titularul. Se adaugă, se editează și
  * se dezactivează; nu se șterg, ca firmele trimise de pe ele să-și păstreze contul.
  */
 
-type Camp = "nume" | "telefon" | "limita" | "titular";
+type Camp = "nume" | "telefon" | "titular";
 type Erori = Partial<Record<Camp | "general", string>>;
 
-const LIMITA_IMPLICITA = 30;
 const TELEFON_RO = /^(40|0)?7\d{8}$/;
-
-const intreg = (s: string, min: number, max: number): boolean => /^\d+$/.test(s.trim()) && Number(s) >= min && Number(s) <= max;
 
 /** Mesajul acțiunii (sau al bazei) spune câmpul: îl punem sub el. */
 function campDinMesaj(message: string): Camp | "general" {
   if (message.startsWith("Contul are nevoie") || message.startsWith("Numele")) return "nume";
   if (message.startsWith("Numărul contului")) return "telefon";
-  if (message.startsWith("Limita")) return "limita";
   if (message.startsWith("Titularul")) return "titular";
   return "general";
 }
@@ -82,7 +78,6 @@ function FormularCont({ cont, toate, onGata }: { cont: ContWhatsapp | null; toat
   const urmatorul = toate.reduce((max, c) => Math.max(max, c.id), 0) + 1;
   const [nume, setNume] = useState(cont?.nume ?? `Cont ${urmatorul}`);
   const [telefon, setTelefon] = useState(cont?.telefon ?? "");
-  const [limita, setLimita] = useState(String(cont?.limita_zi ?? LIMITA_IMPLICITA));
   const [titular, setTitular] = useState(cont?.titular ?? "");
   const [erori, setErori] = useState<Erori>({});
 
@@ -101,7 +96,6 @@ function FormularCont({ cont, toate, onGata }: { cont: ContWhatsapp | null; toat
       const dublura = toate.find((c) => c.id !== cont?.id && numarScurt(c.telefon) === numarScurt(telefon));
       if (dublura) e.telefon = `Numărul e deja pe „${dublura.nume}”.`;
     }
-    if (!intreg(limita, 0, 1000)) e.limita = "Limita pe zi: între 0 și 1000.";
     if (titular.trim().length > 60) e.titular = "Titularul: cel mult 60 de caractere.";
     const numeDublura = n ? toate.find((c) => c.id !== cont?.id && c.nume.trim().toLowerCase() === n.toLowerCase()) : undefined;
     if (!e.nume && numeDublura) e.nume = `Există deja un cont „${numeDublura.nume}”: alege alt nume.`;
@@ -119,7 +113,7 @@ function FormularCont({ cont, toate, onGata }: { cont: ContWhatsapp | null; toat
         id: cont?.id ?? null,
         nume: nume.trim(),
         telefon: telefon.trim(),
-        limita: Number(limita),
+        limita: cont?.limita_zi,
         activ: cont?.activ ?? true,
         titular: titular.trim(),
       }).catch(() => ({ ok: false as const, message: "Conexiunea a căzut și nu știm dacă s-a salvat. Închide dialogul și verifică lista." }));
@@ -195,27 +189,6 @@ function FormularCont({ cont, toate, onGata }: { cont: ContWhatsapp | null; toat
             />
           )}
         </CampCont>
-
-        <CampCont id={`${id}-limita`} label="Limită pe zi" hint="Doar avertisment: mesajul pleacă oricum." eroare={erori.limita}>
-          {(descriere) => (
-            <input
-              id={`${id}-limita`}
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={1000}
-              step={1}
-              value={limita}
-              onChange={(e) => {
-                setLimita(e.target.value);
-                curata("limita");
-              }}
-              aria-invalid={erori.limita ? true : undefined}
-              aria-describedby={descriere}
-              className={inputClass(cn("mt-1.5 sm:w-32", CAMP, erori.limita && "border-rose/50"))}
-            />
-          )}
-        </CampCont>
       </div>
 
       {erori.general ? (
@@ -236,7 +209,7 @@ function FormularCont({ cont, toate, onGata }: { cont: ContWhatsapp | null; toat
   );
 }
 
-/** Un rând din listă: numele, starea, numărul, limita și cele două acțiuni. */
+/** Un rând din listă: numele, starea, numărul și cele două acțiuni. */
 function RandCont({ cont, lucreaza, onEditeaza, onComuta }: { cont: ContWhatsapp; lucreaza: boolean; onEditeaza: () => void; onComuta: () => void }) {
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
@@ -253,7 +226,7 @@ function RandCont({ cont, lucreaza, onEditeaza, onComuta }: { cont: ContWhatsapp
         </div>
         <p className="pu-num mt-0.5 text-[14px] text-muted-foreground sm:text-[13px]">
           {cont.titular ? `${cont.titular} · ` : ""}
-          {telefonCont(cont.telefon)} · {num(cont.limita_zi)} pe zi
+          {telefonCont(cont.telefon)}
         </p>
       </div>
       <div className="flex w-full gap-2 sm:w-auto">
@@ -304,7 +277,7 @@ export function SetariConturi({ conturi, eroare }: { conturi: ContWhatsapp[] | n
     <Card id="conturi-whatsapp" className="scroll-mt-24">
       <SectionTitle
         title="Conturi WhatsApp"
-        info="Limita pe zi e doar avertisment. Un cont dezactivat dispare din „WhatsApp azi”; nu se șterge, ca firmele trimise de pe el să-și păstreze contul."
+        info="Numerele de pe care trimiți, alese sus în pagina WhatsApp. Un cont dezactivat dispare de acolo; nu se șterge, ca firmele trimise de pe el să-și păstreze contul."
         hint={
           conturi && conturi.length
             ? active === toate.length
@@ -327,7 +300,7 @@ export function SetariConturi({ conturi, eroare }: { conturi: ContWhatsapp[] | n
         <div className="mt-4 flex flex-col items-start gap-3 rounded-xl border border-dashed border-white/[0.1] px-4 py-5">
           <p className="flex items-start gap-2 text-[14.5px] leading-relaxed text-muted-foreground">
             <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-lav" aria-hidden="true" />
-            Niciun cont încă: „WhatsApp azi” nu poate marca nimic.
+            Niciun cont încă: nu se poate trimite nimic.
           </p>
           <Btn size="sm" variant="primary" icon={Plus} className={TAP_SM} onClick={() => setDialog(null)}>
             Adaugă cont
@@ -337,7 +310,7 @@ export function SetariConturi({ conturi, eroare }: { conturi: ContWhatsapp[] | n
         <>
           {active === 0 ? (
             <InlineNote tone="apricot" className="mt-3">
-              Niciun cont activ: „WhatsApp azi” nu poate marca nimic.
+              Niciun cont activ: nu se poate trimite nimic.
             </InlineNote>
           ) : null}
           <ul className="mt-3 divide-y divide-white/[0.06] rounded-xl border border-white/[0.07]">

@@ -4,7 +4,7 @@ import { useId, useRef, useState, useTransition, type FormEvent, type ReactNode 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Ban, Bot, Building2, CalendarClock, CalendarDays, Check, ExternalLink, Files, ImageIcon, Loader2, Lock, LockOpen, Mail, MapPin, MessageCircle, Phone, StickyNote, Star, User, X, type LucideIcon } from "lucide-react";
-import { marcheazaFirma, permiteRecontactare, salveazaNota, schimbaEtapa } from "@/app/(admin)/admin/prospectare/actions";
+import { marcheazaFirma, permiteRecontactare, ridicaOprirea, salveazaNota, schimbaEtapa } from "@/app/(admin)/admin/prospectare/actions";
 import { cn } from "@/lib/utils";
 import { ConfirmDialog, CopyButton, InlineNote } from "@/components/panou/ui/actions";
 import { Modal } from "@/components/panou/ui/modal";
@@ -14,12 +14,14 @@ import { Info } from "@/components/panou/ui/info";
 import { dateRo, dateTimeRo, isoDay, num, relativeRo, untilRo } from "@/components/panou/ui/format";
 import { useToast } from "@/components/panou/ui/toast";
 import { CANALE, ETAPE, REZULTATE, UTILIZATORI } from "@/lib/prospectare/labels";
-import { numarAfisat, numarScurt } from "@/lib/prospectare/contact";
-import { CANALE_IDS, REZULTATE_IDS, type Canal, type Firma, type Rezultat } from "@/lib/prospectare/types";
+import { contactFirma, linkWhatsApp, numarAfisat, numarScurt } from "@/lib/prospectare/contact";
+import { CANALE_IDS, REZULTATE_IDS, type Canal, type DeschideWhatsapp, type Firma, type Rezultat } from "@/lib/prospectare/types";
 import type { FisaFirma } from "@/lib/prospectare/citire";
 import { CanaleBadge, StageBadge } from "./stage-badge";
 import { ActivitateFirma } from "./firme-activitate";
 import { faraProtocol, linkWeb } from "./firme-format";
+import { MesajFirma } from "./firme-mesaj";
+import { urlCaptura } from "./whatsapp-poza";
 
 /**
  * Fișa unei firme (prototip: FirmDrawer.jsx), ca panou lateral pe `<dialog>`:
@@ -32,7 +34,21 @@ export type StareFisa = { tip: "ok"; fisa: FisaFirma } | { tip: "lipsa" } | { ti
 const FOAIE =
   "m-0 ml-auto h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain rounded-none border-0 border-l border-white/[0.09] p-0 sm:max-w-[560px] sm:rounded-l-[22px]";
 
-export function FirmeFisa({ stare, inchideHref, acum }: { stare: StareFisa; inchideHref: string; acum: number }) {
+export function FirmeFisa({
+  stare,
+  inchideHref,
+  acum,
+  deschide,
+  sablon,
+}: {
+  stare: StareFisa;
+  inchideHref: string;
+  acum: number;
+  /** Unde se deschide WhatsApp (Setări). */
+  deschide: DeschideWhatsapp;
+  /** Șablonul primului mesaj, pentru firmele fără mesajul lor. */
+  sablon: string;
+}) {
   const router = useRouter();
   const [deschis, setDeschis] = useState(true);
   const inchis = useRef(false);
@@ -56,7 +72,7 @@ export function FirmeFisa({ stare, inchideHref, acum }: { stare: StareFisa; inch
       {/* Conținutul acoperă tot panoul: clicul pe un loc gol din fișă nu e „clic pe fundal”, deci n-o închide. */}
       <div className="min-h-full">
         {stare.tip === "ok" ? (
-          <Fisa fisa={stare.fisa} acum={acum} onInchide={inchide} />
+          <Fisa fisa={stare.fisa} acum={acum} deschide={deschide} sablon={sablon} onInchide={inchide} />
         ) : (
           <>
             <div className="flex justify-end px-5 pt-4">
@@ -103,7 +119,7 @@ function Detaliu({ eticheta, icon: Icon, children }: { eticheta: string; icon?: 
   );
 }
 
-/** Telefonul sau emailul din fișă: text de citit și de copiat, nu link de apel sau de email. */
+/** Telefonul sau emailul din fișă: text de citit și de copiat; mobilul are și butonul de WhatsApp. */
 function Contact({
   icon: Icon,
   eticheta,
@@ -112,6 +128,7 @@ function Contact({
   copie,
   labelCopie,
   info,
+  actiune,
 }: {
   icon: LucideIcon;
   eticheta: string;
@@ -120,6 +137,7 @@ function Contact({
   copie: string;
   labelCopie: string;
   info?: ReactNode;
+  actiune?: ReactNode;
 }) {
   return (
     <div className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-white/[0.03] px-3.5 py-2.5">
@@ -132,6 +150,7 @@ function Contact({
         </p>
         <p className="pu-num mt-0.5 select-all break-all text-[15px] font-medium leading-snug">{valoare}</p>
       </div>
+      {actiune}
       <CopyButton value={copie} label={labelCopie} size="xs" className="h-9 shrink-0 px-2.5 text-[13.5px] sm:h-8" />
     </div>
   );
@@ -147,7 +166,7 @@ const CANAL_MIC: Record<Canal, string> = { email: "email", whatsapp: "WhatsApp",
 /** Unde ajunge firma după ce un admin îi permite canalul (în distribuție, firmele cu canal permis trec primele). */
 const UNDE_PERMIS: Record<Canal, string> = {
   email: "se poate distribui pe email din Firme",
-  whatsapp: "se poate distribui pe WhatsApp din Firme",
+  whatsapp: "apare în lista de trimis pe WhatsApp",
   telefon: "intră prima în rezerva de apeluri",
 };
 
@@ -173,12 +192,12 @@ function lipsaPentru(f: Firma, c: Canal): string | null {
   if (c === "email") return f.email ? null : "fără adresă de email";
   // „Număr greșit” la apel: firma merge doar pe email.
   if (f.telefon_gresit) return "număr greșit: doar email";
-  if (c === "whatsapp") return !f.telefon ? "fără telefon" : !f.este_mobil ? "număr fix: fără WhatsApp" : null;
+  if (c === "whatsapp") return !f.telefon ? "fără mobil" : !f.este_mobil ? "are doar telefon fix" : null;
   return f.telefon ? null : "fără număr";
 }
 
 // ---------------------------------------------------------------------------
-// Distribuția pe canale: programarea activă și de ce firma intră (sau nu) la 00:00
+// Unde stă firma: programarea activă (email, apeluri), lista de WhatsApp sau de ce nu intră
 // ---------------------------------------------------------------------------
 
 type ProgramareFisa = NonNullable<FisaFirma["programari"]>[number];
@@ -213,30 +232,26 @@ function undeText(p: ProgramareFisa): string | null {
 /** „Programată pe email azi, de pe stefan@…”, „pe WhatsApp mâine, Cont 2”, „la apeluri pe 05.11, pentru Vlăduț”. */
 const programareText = (p: ProgramareFisa, azi: string): string => [`Programată ${PE_CANAL[p.canal]} ${ziText(p.zi, azi)}`, undeText(p)].filter(Boolean).join(", ");
 
-/** Fără programare activă: de ce firma intră sau nu în distribuția de la 00:00. Null = spun deja alte rânduri din fișă. */
+/** Fără programare activă: unde stă firma acum și de ce. Null = spun deja alte rânduri din fișă. */
 function stareDistributie(f: Firma): { ton: "neutral" | "apricot"; text: string } | null {
   if (f.etapa === "nu_contacta" || f.etapa === "client" || f.etapa === "respins" || f.date_extra?.duplicat_de) return null;
-  if (!f.link_demo) return { ton: "neutral", text: f.alocat_lui ? `Fără site demo publicat: în lista de construcție a lui ${f.alocat_lui}.` : "Fără site demo publicat: se distribuie după publicare." };
-  if (!f.demo_verificat) return { ton: "apricot", text: "Link demo neverificat: nu se poate distribui." };
+  if (!f.link_demo) return { ton: "neutral", text: f.alocat_lui ? `Fără site demo publicat: în lista de construcție a lui ${f.alocat_lui}.` : "Fără site demo publicat: se contactează după publicare." };
+  if (!f.demo_verificat) return { ton: "apricot", text: "Link demo neverificat: nu se poate trimite nimic." };
   if (f.canal_permis) return { ton: "neutral", text: `Recontactare permisă ${PE_CANAL[f.canal_permis]}: ${UNDE_PERMIS[f.canal_permis]}.` };
-  if (f.telefon_la) return { ton: "neutral", text: "Într-o listă de apeluri: nu intră în distribuție cât stă acolo." };
-  if (f.email_la && f.whatsapp_la) return { ton: "neutral", text: "A primit email și WhatsApp: nu mai intră în distribuție." };
-  if (f.email_la || f.whatsapp_la) {
-    const primit: Canal = f.email_la ? "email" : "whatsapp";
-    const urmator: Canal = f.email_la ? "whatsapp" : "email";
-    if (!["site_gata", "email_trimis", "whatsapp_trimis"].includes(f.etapa)) return { ton: "neutral", text: `Etapa „${ETAPE[f.etapa].label}”: continuă omul, nu distribuția.` };
-    const lipsa = urmator === "email" ? (emailBun(f) ? null : f.email ? "emailul nu e verificat ca bun" : "fără adresă de email") : lipsaPentru(f, "whatsapp");
-    if (lipsa) return { ton: "neutral", text: `A primit ${CANAL_MIC[primit]}; pe ${CANAL_MIC[urmator]} nu poate (${lipsa}): nu mai intră în distribuție.` };
-    return {
-      ton: "neutral",
-      text: `A primit ${CANAL_MIC[primit]}: se poate distribui și pe ${CANAL_MIC[urmator]}, din ziua următoare, dacă n-a răspuns.`,
-    };
+  if (f.telefon_la) return { ton: "neutral", text: "Într-o listă de apeluri: nu intră pe alt canal cât stă acolo." };
+  if (f.email_la && f.whatsapp_la) return { ton: "neutral", text: "A primit email și WhatsApp." };
+  if (f.whatsapp_la) {
+    if (f.etapa !== "whatsapp_trimis") return { ton: "neutral", text: `Etapa „${ETAPE[f.etapa].label}”: continuă omul.` };
+    return { ton: "neutral", text: emailBun(f) ? "A primit WhatsApp: se poate distribui și pe email, din ziua următoare, dacă n-a răspuns." : "A primit WhatsApp; pe email nu poate: lipsește o adresă bună." };
   }
-  if (f.etapa !== "site_gata") return { ton: "neutral", text: `Etapa „${ETAPE[f.etapa].label}”: se distribuie doar firmele cu site gata.` };
-  return {
-    ton: "neutral",
-    text: f.telefon_gresit ? "Necontactată: se poate distribui doar pe email." : "Necontactată: o distribui din Firme („Selectează” → „Distribuie”).",
-  };
+  if (f.email_la) return { ton: "neutral", text: "A primit email: nu intră singură în lista de WhatsApp. O permiți din „Canale”, cu motiv." };
+  if (f.etapa !== "site_gata") return { ton: "neutral", text: `Etapa „${ETAPE[f.etapa].label}”: se contactează doar firmele cu site gata.` };
+  if (f.tinuta_cod) return { ton: "apricot", text: "Oprită: nu apare în lista de trimis pe WhatsApp." };
+  const oprita = f.date_extra?.trimitere_oprita;
+  if (oprita && String(oprita) !== "false") return { ton: "apricot", text: "Trimiterea e oprită din evidența robotului." };
+  const lipsa = lipsaPentru(f, "whatsapp");
+  if (lipsa) return { ton: "apricot", text: `Nu apare în lista de WhatsApp: ${lipsa}.${emailBun(f) ? " Se poate distribui pe email." : ""}` };
+  return { ton: "neutral", text: "E în lista de trimis pe WhatsApp." };
 }
 
 function Distributie({ firma, programari, acum }: { firma: Firma; programari: FisaFirma["programari"]; acum: number }) {
@@ -250,7 +265,7 @@ function Distributie({ firma, programari, acum }: { firma: Firma; programari: Fi
     <div className="space-y-2.5 rounded-xl border border-border bg-white/[0.03] px-3.5 py-3 text-[13.5px] leading-relaxed">
       <h3 className="flex items-center gap-1.5 text-[12px] uppercase tracking-[0.12em] text-muted-foreground">
         <CalendarClock className="h-3 w-3" aria-hidden="true" />
-        Distribuție
+        Unde stă
       </h3>
 
       {activa && pagina ? (
@@ -614,9 +629,9 @@ function DialogRecontactare({ firma, folosite, onGata, onRenunta }: { firma: Fir
 const textExtra = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
 
 /** Telefonul și emailul din fișă sunt de copiat, nu de folosit direct. */
-const UNDE_SE_CONTACTEAZA = "Suni doar din „Apeluri azi”. Emailul îl trimite robotul; WhatsApp-ul pleacă din lista zilei, doar în ziua programată.";
+const UNDE_SE_CONTACTEAZA = "Suni doar din „Apeluri azi”. Emailul îl trimite robotul. Primul mesaj WhatsApp pleacă din pagina WhatsApp, unde se și marchează; butonul de aici deschide doar conversația.";
 
-function Fisa({ fisa, acum, onInchide }: { fisa: FisaFirma; acum: number; onInchide: () => void }) {
+function Fisa({ fisa, acum, deschide, sablon, onInchide }: { fisa: FisaFirma; acum: number; deschide: DeschideWhatsapp; sablon: string; onInchide: () => void }) {
   const { firma, activitate, liste, rezervare, original, programari } = fisa;
   const router = useRouter();
   const { notify } = useToast();
@@ -637,6 +652,8 @@ function Fisa({ fisa, acum, onInchide }: { fisa: FisaFirma; acum: number; onInch
   const modificata = nota.trim() !== salvata.trim();
   const blocata = firma.etapa === "nu_contacta";
   const programataAcum = programari?.find((p) => p.stare === "programata") ?? null;
+  const contact = contactFirma(firma);
+  const lipsuri = [contact.mobil ? null : "fără mobil", contact.fix || contact.mobil ? null : "fără telefon fix", contact.email ? null : "fără email"].filter(Boolean);
   const demo = linkWeb(firma.link_demo);
   const siteVechi = linkWeb(firma.site_vechi);
   const statusRobot = textExtra(firma.date_extra?.status_robot);
@@ -701,27 +718,31 @@ function Fisa({ fisa, acum, onInchide }: { fisa: FisaFirma; acum: number; onInch
       <div className="space-y-5 px-5 py-5">
         {original ? <NotaDuplicat original={original} /> : null}
 
+        {firma.tinuta_cod && !firma.whatsapp_la ? <Oprire firma={firma} /> : null}
+
         {/* Fără tel: și mailto: aici: apelurile pleacă doar din „Apeluri azi”, unde firma intră pe telefon. */}
-        {firma.telefon || firma.email ? (
-          <div className="space-y-2">
-            {firma.telefon ? (
-              <Contact
-                icon={Phone}
-                eticheta="Telefon"
-                detaliu={`${firma.este_mobil ? "mobil" : "fix"}${firma.telefon_gresit ? " · greșit, doar email" : ""}`}
-                valoare={numarAfisat(firma.telefon)}
-                copie={numarScurt(firma.telefon)}
-                labelCopie="Copiază numărul"
-                info={UNDE_SE_CONTACTEAZA}
-              />
-            ) : null}
-            {firma.email ? (
-              <Contact icon={Mail} eticheta="Email" valoare={firma.email} copie={firma.email} labelCopie="Copiază emailul" info={firma.telefon ? undefined : UNDE_SE_CONTACTEAZA} />
-            ) : null}
-          </div>
-        ) : (
-          <p className="text-[14px] text-muted-foreground">Fără telefon și email.</p>
-        )}
+        <div className="space-y-2">
+          {contact.mobil ? (
+            <Contact
+              icon={MessageCircle}
+              eticheta="Mobil"
+              detaliu={firma.telefon_gresit ? "greșit, doar email" : undefined}
+              valoare={numarAfisat(contact.mobil)}
+              copie={numarScurt(contact.mobil)}
+              labelCopie="Copiază"
+              info={UNDE_SE_CONTACTEAZA}
+              actiune={
+                <a href={linkWhatsApp(contact.mobil, "", deschide)} target="_blank" rel="noreferrer" className={btnClass({ variant: "mint", size: "xs", className: "h-9 shrink-0 px-2.5 text-[13.5px] sm:h-8" })}>
+                  WhatsApp
+                  <span className="sr-only"> cu {firma.nume} (filă nouă)</span>
+                </a>
+              }
+            />
+          ) : null}
+          {contact.fix ? <Contact icon={Phone} eticheta="Telefon fix" valoare={contact.fix} copie={contact.fix.replace(/\D/g, "")} labelCopie="Copiază" /> : null}
+          {contact.email ? <Contact icon={Mail} eticheta="Email" valoare={contact.email} copie={contact.email} labelCopie="Copiază" /> : null}
+          {lipsuri.length ? <p className="text-[14px] text-apricot-ink">{lipsuri.join(" · ")}</p> : null}
+        </div>
 
         {demo ? (
           <a href={demo} target="_blank" rel="noreferrer" className={btnClass({ variant: "primary", size: "sm" })}>
@@ -743,21 +764,20 @@ function Fisa({ fisa, acum, onInchide }: { fisa: FisaFirma; acum: number; onInch
           <Detaliu eticheta="Persoană de contact" icon={User}>
             {firma.persoana_contact ?? "—"}
           </Detaliu>
-          <div className="min-w-0">
-            <dt className="text-[12px] uppercase tracking-[0.12em] text-muted-foreground">Scor</dt>
-            <dd className="mt-0.5 flex items-center gap-2">
-              <span className="pu-num font-medium">{firma.scor === null ? "—" : num(firma.scor)}</span>
-              {firma.scor !== null ? (
-                <span className="h-1.5 w-20 overflow-hidden rounded-full bg-white/[0.07]" aria-hidden="true">
-                  <span className="block h-full rounded-full bg-lav" style={{ width: `${Math.min(100, Math.max(0, firma.scor))}%` }} />
-                </span>
-              ) : null}
-            </dd>
-          </div>
           <Detaliu eticheta="Lot">{firma.lot ?? "—"}</Detaliu>
           {firma.alocat_lui ? (
             <Detaliu eticheta="Construiește">
               <span className="font-mono">{firma.alocat_lui}</span>
+            </Detaliu>
+          ) : null}
+          {firma.design ? (
+            <Detaliu eticheta="Design demo">
+              <span className="font-mono">{firma.design}</span>
+            </Detaliu>
+          ) : null}
+          {firma.site_verificat_la ? (
+            <Detaliu eticheta="Site vechi verificat">
+              <span className={acum - Date.parse(firma.site_verificat_la) > 30 * 24 * 60 * 60 * 1000 ? "text-apricot-ink" : undefined}>{dateRo(firma.site_verificat_la)}</span>
             </Detaliu>
           ) : null}
           <Detaliu eticheta="Adăugată" icon={CalendarDays}>
@@ -769,7 +789,6 @@ function Fisa({ fisa, acum, onInchide }: { fisa: FisaFirma; acum: number; onInch
               <dd className="mt-1 space-y-1">
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <Pill tone={firma.evaluare === "eligibila" ? "mint" : "rose"}>{firma.evaluare === "eligibila" ? "eligibilă" : "respinsă"}</Pill>
-                  {firma.scor !== null ? <span className="pu-num">scor {num(firma.scor)}</span> : null}
                   {firma.evaluat_la || evaluatDe ? (
                     <span className="text-muted-foreground">
                       {firma.evaluat_la ? <time dateTime={firma.evaluat_la}>{dateTimeRo(firma.evaluat_la)}</time> : null}
@@ -806,6 +825,8 @@ function Fisa({ fisa, acum, onInchide }: { fisa: FisaFirma; acum: number; onInch
             )}
           </p>
         </div>
+
+        {firma.link_demo || firma.mesaj_whatsapp ? <MesajFirma firma={firma} sablon={sablon} /> : null}
 
         <Canale firma={firma} />
 
@@ -1066,6 +1087,47 @@ function NotaDuplicat({ original }: { original: NonNullable<FisaFirma["original"
   );
 }
 
+/** Ținută deoparte din trimiterea pe WhatsApp, cu motiv. „Ridică oprirea” o pune înapoi în listă. */
+function Oprire({ firma }: { firma: Firma }) {
+  const router = useRouter();
+  const { notify } = useToast();
+  const [eroare, setEroare] = useState<string | null>(null);
+  const [confirmare, setConfirmare] = useState(false);
+  const ridica = async () => {
+    const r = await ridicaOprirea(firma.id).catch(() => ({ ok: false as const, message: "Conexiunea a căzut: nu știm dacă s-a ridicat. Reîncarcă fișa." }));
+    setEroare(r.ok ? null : r.message);
+    notify(`${firma.nume}: ${r.message}`, r.ok ? undefined : "error");
+    router.refresh();
+  };
+  return (
+    <InlineNote tone="apricot" className="space-y-2">
+      <p>
+        <span className="font-medium">Oprită din WhatsApp:</span> {firma.tinuta_motiv ?? "fără motiv scris"}
+        {firma.tinuta_la ? ` · ${dateRo(firma.tinuta_la)}` : ""}
+      </p>
+      {firma.tinuta_cod === "rito" ? <p className="text-[13px]">Se ridică singură când robotul publică demo-ul cu alt design.</p> : null}
+      <Btn size="sm" variant="outline" icon={LockOpen} onClick={() => setConfirmare(true)}>
+        Ridică oprirea
+      </Btn>
+      {eroare ? (
+        <p role="alert" className="text-[13px] text-rose">
+          {eroare}
+        </p>
+      ) : null}
+      <ConfirmDialog
+        open={confirmare}
+        onOpenChange={setConfirmare}
+        title="Ridici oprirea?"
+        description={firma.nume}
+        consequence="Dacă are site gata, link verificat și mobil, apare imediat în lista de trimis pe WhatsApp."
+        confirmLabel="Ridică oprirea"
+        tone="primary"
+        onConfirm={ridica}
+      />
+    </InlineNote>
+  );
+}
+
 function Captura({ firma, demo }: { firma: Firma; demo: string | null }) {
   const captura = linkWeb(firma.captura_url);
   return (
@@ -1082,7 +1144,13 @@ function Captura({ firma, demo }: { firma: Firma; demo: string | null }) {
         </span>
       </div>
 
-      {captura ? (
+      {firma.captura_la ? (
+        <a href={urlCaptura(firma.id, firma.captura_la)} target="_blank" rel="noreferrer" title="Deschide captura" className="block">
+          {/* Rută privată, cu sesiune: optimizatorul de imagini n-o poate citi. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={urlCaptura(firma.id, firma.captura_la)} alt={`Captura demo-ului ${firma.nume}`} className="max-h-80 w-full object-cover object-top" />
+        </a>
+      ) : captura ? (
         <div className="flex flex-col items-center gap-3 px-4 py-7 text-center">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04]">
             <ImageIcon className="h-4 w-4 text-lav" aria-hidden="true" />

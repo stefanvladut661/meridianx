@@ -12,20 +12,21 @@ import { Field, inputClass } from "@/components/panou/ui/states";
 import { dayMonthRo, num } from "@/components/panou/ui/format";
 import { useToast } from "@/components/panou/ui/toast";
 import { UTILIZATORI } from "@/lib/prospectare/labels";
-import type { CanalProgramare, ContWhatsapp, FiltreProgramare, FirmaProgramabila, OptiuniDistributie, RezultatProgramare, Utilizator } from "@/lib/prospectare/types";
+import type { FiltreProgramare, FirmaProgramabila, OptiuniDistributie, RezultatProgramare, Utilizator } from "@/lib/prospectare/types";
 import { cn } from "@/lib/utils";
 
 /**
  * „Programează”: alegi firme din rezervă (cele mai vechi site-uri primele) și ziua, de mâine
  * încolo. Filtre: lot, calculatorul care le-a construit, nișă, oraș, intervalul în care s-au
- * terminat site-urile, căutare, sau firme bifate una câte una. La WhatsApp alegi contul (sau
- * „împarte egal”), la apeluri cine sună. Ce nu încape în limita zilei trece în zilele următoare,
+ * terminat site-urile, căutare, sau firme bifate una câte una. La apeluri alegi cine sună. Ce nu încape în limita zilei trece în zilele următoare,
  * pe același canal: avertismentul spune până când. Totul se verifică din nou în bază.
  */
 
+/** WhatsApp-ul nu se programează (migrarea 41): pleacă din pagina lui. */
+type CanalProgramare = "email" | "telefon";
+
 const CANAL_TEXT: Record<CanalProgramare, { titlu: string; pe: string }> = {
   email: { titlu: "Programează emailuri", pe: "pe email" },
-  whatsapp: { titlu: "Programează pe WhatsApp", pe: "pe WhatsApp" },
   telefon: { titlu: "Programează apeluri", pe: "la apeluri" },
 };
 const PAGINA = 100;
@@ -42,7 +43,6 @@ export function ProgrameazaButon({
   canal,
   azi,
   optiuni,
-  conturi = [],
   utilizator = "stefan",
   className,
   suspendat = false,
@@ -50,7 +50,6 @@ export function ProgrameazaButon({
   canal: CanalProgramare;
   azi: string;
   optiuni: OptiuniDistributie | null;
-  conturi?: ContWhatsapp[];
   utilizator?: Utilizator;
   className?: string;
   /** Canalul e suspendat din Setări: nu se programează (migrarea 39). */
@@ -70,7 +69,7 @@ export function ProgrameazaButon({
         Programează
       </button>
       <Modal open={deschis} onOpenChange={setDeschis} label={CANAL_TEXT[canal].titlu} className="w-[min(46rem,calc(100vw-1.5rem))] p-0 sm:p-0">
-        <DialogProgramare canal={canal} azi={azi} optiuni={optiuni} conturi={conturi.filter((c) => c.activ)} utilizator={utilizator} onInchide={() => setDeschis(false)} />
+        <DialogProgramare canal={canal} azi={azi} optiuni={optiuni} utilizator={utilizator} onInchide={() => setDeschis(false)} />
       </Modal>
     </>
   );
@@ -80,14 +79,12 @@ function DialogProgramare({
   canal,
   azi,
   optiuni,
-  conturi,
   utilizator,
   onInchide,
 }: {
   canal: CanalProgramare;
   azi: string;
   optiuni: OptiuniDistributie | null;
-  conturi: ContWhatsapp[];
   utilizator: Utilizator;
   onInchide: () => void;
 }) {
@@ -96,7 +93,6 @@ function DialogProgramare({
   const { notify } = useToast();
   const maine = plusZile(azi, 1);
   const [zi, setZi] = useState(maine);
-  const [cont, setCont] = useState<"egal" | number>("egal");
   const [cineSuna, setCineSuna] = useState<Utilizator>(utilizator);
   const [filtre, setFiltre] = useState<FiltreProgramare>({});
   const [firme, setFirme] = useState<FirmaProgramabila[]>([]);
@@ -175,7 +171,6 @@ function DialogProgramare({
         canal,
         zi,
         firmaIds: [...alese],
-        cont: canal === "whatsapp" ? cont : undefined,
         utilizator: canal === "telefon" ? cineSuna : undefined,
       }).catch(() => ({ ok: false as const, message: "Conexiunea a căzut: programarea nu s-a salvat. Încearcă din nou." }));
       if (!r.ok) {
@@ -252,18 +247,6 @@ function DialogProgramare({
           <Field label="Ziua">
             <input type="date" className={inputClass()} value={zi} min={maine} max={plusZile(azi, 60)} onChange={(e) => setZi(e.target.value || maine)} required />
           </Field>
-          {canal === "whatsapp" ? (
-            <Field label="Contul" className="sm:col-span-2">
-              <select className={inputClass()} value={String(cont)} onChange={(e) => setCont(e.target.value === "egal" ? "egal" : Number(e.target.value))}>
-                <option value="egal">Egal pe conturile active</option>
-                {conturi.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.nume} · {c.telefon} · {c.limita_zi}/zi
-                  </option>
-                ))}
-              </select>
-            </Field>
-          ) : null}
           {canal === "telefon" ? (
             <fieldset className="sm:col-span-2">
               <legend className="text-[13px] font-medium uppercase tracking-[0.12em] text-muted-foreground">Cine sună</legend>

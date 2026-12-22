@@ -1,4 +1,4 @@
-import type { DeschideWhatsapp, FirmaRand } from "./types";
+import type { DeschideWhatsapp, Firma, FirmaRand } from "./types";
 
 /**
  * Telefon, WhatsApp, șabloane, .vcf și CSV, ca în prototip (lib/prospect.js).
@@ -34,7 +34,7 @@ export const linkWhatsApp = (telefon: string | null | undefined, mesaj = "", und
  * șablonul din Setări, umplut ca până acum.
  */
 export function mesajFirma(
-  firma: Pick<FirmaRand, "nume" | "persoana_contact" | "link_demo" | "oras" | "mesaj_whatsapp"> & { date_extra?: Record<string, unknown> | null },
+  firma: Pick<Firma, "nume" | "persoana_contact" | "link_demo" | "oras" | "mesaj_whatsapp"> & { date_extra?: Record<string, unknown> | null },
   sablon: string,
   titular: string
 ): string {
@@ -139,4 +139,9 @@ export function celulaCsv(valoare: unknown): string {
 export function continutCsv(antet: string[], randuri: unknown[][]): string {
   const linii = [antet, ...randuri].map((rand) => rand.map(celulaCsv).join(";"));
   return "\uFEFF" + linii.join("\r\n") + "\r\n";
+}
+
+/** Contactul firmei, desfăcut: mobilul, fixul (telefonul firmei sau cel păstrat când s-a găsit mobilul), emailul. */
+export function contactFirma(f: Pick<FirmaRand, "telefon" | "este_mobil" | "telefon_fix" | "email">): { mobil: string | null; fix: string | null; email: string | null } {
+  return { mobil: f.este_mobil ? f.telefon : null, fix: (f.este_mobil ? null : f.telefon) ?? (f.telefon_fix?.trim() || null), email: f.email };
 }

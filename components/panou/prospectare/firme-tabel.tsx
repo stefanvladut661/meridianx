@@ -3,12 +3,13 @@
 import { Fragment, useState, useTransition, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ExternalLink, Loader2 } from "lucide-react";
+import { ExternalLink, Loader2, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { dateTimeRo, num, relativeRo } from "@/components/panou/ui/format";
+import { dateTimeRo, relativeRo } from "@/components/panou/ui/format";
 import { ErrorState } from "@/components/panou/ui/states";
 import { ETAPE } from "@/lib/prospectare/labels";
-import type { FirmaRand } from "@/lib/prospectare/types";
+import { contactFirma, linkWhatsApp } from "@/lib/prospectare/contact";
+import type { DeschideWhatsapp, FirmaRand } from "@/lib/prospectare/types";
 import { CanaleBadge, StageBadge } from "./stage-badge";
 import { linkWeb } from "./firme-format";
 import { CasutaFirma, CasutaTot, useSelectie } from "./firme-selectie";
@@ -22,7 +23,33 @@ import { CasutaFirma, CasutaTot, useSelectie } from "./firme-selectie";
 
 const etapaMeta = (f: FirmaRand) => ETAPE[f.etapa] ?? ETAPE.cercetat;
 
-const clasaScor = (scor: number | null) => (scor === null || scor < 60 ? "text-muted-foreground" : scor >= 85 ? "text-mint" : "");
+/** Conversația cu firma, fără mesaj: primul mesaj pleacă doar din pagina WhatsApp, unde se și marchează. */
+function DeschideConversatia({ firma, mobil, deschide }: { firma: FirmaRand; mobil: string; deschide: DeschideWhatsapp }) {
+  return (
+    <a
+      href={linkWhatsApp(mobil, "", deschide)}
+      target="_blank"
+      rel="noreferrer"
+      title="Deschide conversația pe WhatsApp"
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] text-mint hover:bg-white/[0.07] lg:h-7 lg:w-7"
+    >
+      <MessageCircle className="h-4 w-4 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+      <span className="sr-only">
+        WhatsApp cu {firma.nume}, {mobil} (filă nouă)
+      </span>
+    </a>
+  );
+}
+
+const Lipsa = ({ children }: { children: string }) => <span className="whitespace-nowrap text-apricot-ink">{children}</span>;
+
+/** Ținută deoparte din trimiterea pe WhatsApp: se vede pe rând, motivul în fișă. */
+const Oprita = ({ firma }: { firma: FirmaRand }) =>
+  firma.tinuta_cod && !firma.whatsapp_la ? (
+    <span className="text-[12.5px] text-apricot-ink" title={firma.tinuta_motiv ?? undefined}>
+      oprită{firma.tinuta_cod === "rito" ? ": Rito" : ""}
+    </span>
+  ) : null;
 
 /** Grupele ordinii implicite (migrarea 37): eticheta rândului cu care începe fiecare grupă. */
 const GRUPE: Record<number, string> = {
@@ -34,7 +61,7 @@ const GRUPE: Record<number, string> = {
 const TH = "sticky top-0 z-10 whitespace-nowrap border-b border-r border-white/[0.12] bg-head-3 px-2.5 py-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-foreground/90";
 const TD = "border-b border-r border-white/[0.08] px-2.5 py-2 align-middle";
 
-export function FirmeTabel({ firme, acum, selectatId, grupe = false }: { firme: FirmaRand[]; acum: number; selectatId: string | null; grupe?: boolean }) {
+export function FirmeTabel({ firme, acum, selectatId, grupe = false, deschide: undeSeDeschide }: { firme: FirmaRand[]; acum: number; selectatId: string | null; grupe?: boolean; deschide: DeschideWhatsapp }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -42,7 +69,7 @@ export function FirmeTabel({ firme, acum, selectatId, grupe = false }: { firme: 
   const [deschid, setDeschid] = useState<string | null>(null);
   const selectie = useSelectie();
   const selectez = Boolean(selectie?.activ);
-  const coloane = selectez ? 12 : 11;
+  const coloane = selectez ? 11 : 10;
 
   const hrefFirma = (id: string) => {
     const next = new URLSearchParams(params.toString());
@@ -97,16 +124,13 @@ export function FirmeTabel({ firme, acum, selectatId, grupe = false }: { firme: 
               <th scope="col" className={cn(TH, "text-left")}>
                 Oraș
               </th>
-              <th scope="col" className={cn(TH, "w-[64px] text-center")}>
-                Scor
-              </th>
               <th scope="col" className={cn(TH, "text-center")}>
                 Etapă
               </th>
               <th scope="col" className={cn(TH, "text-center")}>
                 Canale
               </th>
-              <th scope="col" className={cn(TH, "text-center")}>
+              <th scope="col" className={cn(TH, "text-left")}>
                 Telefon
               </th>
               <th scope="col" className={cn(TH, "text-left")}>
@@ -124,6 +148,7 @@ export function FirmeTabel({ firme, acum, selectatId, grupe = false }: { firme: 
             {firme.map((f, i) => {
               const demo = linkWeb(f.link_demo);
               const activ = selectatId === f.id;
+              const contact = contactFirma(f);
               const grupaNoua = grupe && (i === 0 || firme[i - 1].grupa_tabel !== f.grupa_tabel) && Boolean(GRUPE[f.grupa_tabel]);
               return (
                 <Fragment key={f.id}>
@@ -196,19 +221,29 @@ export function FirmeTabel({ firme, acum, selectatId, grupe = false }: { firme: 
                       {f.judet ? <span className="text-muted-foreground"> · {f.judet}</span> : null}
                     </td>
                     <td className={cn(TD, "text-center")}>
-                      <span className={cn("pu-num text-[14px] font-medium", clasaScor(f.scor))}>{f.scor === null ? "—" : num(f.scor)}</span>
-                    </td>
-                    <td className={cn(TD, "text-center")}>
                       <StageBadge etapa={f.etapa} />
+                      <span className="block">
+                        <Oprita firma={f} />
+                      </span>
                     </td>
                     <td className={cn(TD, "text-center")}>
                       <CanaleBadge firma={f} className="justify-center" />
                     </td>
-                    <td className={cn(TD, "whitespace-nowrap text-center")}>
-                      {/* Text, nu link de apel: se sună doar din „Apeluri azi”, unde firma intră pe telefon. */}
-                      {f.telefon ?? <span className="text-muted-foreground">—</span>}
+                    <td className={cn(TD, "whitespace-nowrap")}>
+                      {/* Numărul e text, nu link de apel: se sună doar din „Apeluri azi”, unde firma intră pe telefon. */}
+                      <span className="flex items-center gap-2">
+                        {contact.mobil ? (
+                          <>
+                            <DeschideConversatia firma={f} mobil={contact.mobil} deschide={undeSeDeschide} />
+                            <span className="pu-num">{contact.mobil}</span>
+                          </>
+                        ) : (
+                          <Lipsa>fără mobil</Lipsa>
+                        )}
+                      </span>
+                      {contact.fix ? <span className="pu-num block text-[13px] text-muted-foreground">fix {contact.fix}</span> : null}
                     </td>
-                    <td className={cn(TD, "max-w-[190px] truncate text-muted-foreground")}>{f.email ?? "—"}</td>
+                    <td className={cn(TD, "max-w-[190px] truncate text-muted-foreground")}>{contact.email ?? <Lipsa>fără email</Lipsa>}</td>
                     <td className={cn(TD, "text-center")}>
                       {demo ? (
                         <a href={demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-sm text-lav hover:underline">
@@ -236,10 +271,10 @@ export function FirmeTabel({ firme, acum, selectatId, grupe = false }: { firme: 
       <ul className="space-y-2 p-3 lg:hidden">
         {firme.map((f) => {
           const activ = selectatId === f.id;
-          const loc = [f.nisa, f.oras, f.scor === null ? null : `scor ${num(f.scor)}`].filter(Boolean).join(" · ");
-          const contact = [f.telefon, f.email].filter((c): c is string => Boolean(c));
+          const loc = [f.nisa, f.oras].filter(Boolean).join(" · ");
+          const contact = contactFirma(f);
           return (
-            <li key={f.id} className={selectez ? "flex items-start gap-2.5" : undefined}>
+            <li key={f.id} className="relative flex items-start gap-2.5">
               {selectez ? <CasutaFirma id={f.id} nume={f.nume} className="mt-4 h-5 w-5" /> : null}
               <Link
                 href={hrefFirma(f.id)}
@@ -275,18 +310,21 @@ export function FirmeTabel({ firme, acum, selectatId, grupe = false }: { firme: 
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
                   <StageBadge etapa={f.etapa} />
                   <CanaleBadge firma={f} />
+                  <Oprita firma={f} />
                 </div>
-                {contact.length ? (
-                  <p className="mt-1.5 flex min-w-0 flex-wrap gap-x-2 text-[12.5px] text-muted-foreground">
-                    {contact.map((c, i) => (
-                      <span key={c} className="flex min-w-0 gap-x-2">
-                        {i > 0 ? <span aria-hidden="true">·</span> : null}
-                        <span className="truncate">{c}</span>
-                      </span>
-                    ))}
-                  </p>
-                ) : null}
+                <p className={cn("mt-1.5 flex min-w-0 flex-wrap gap-x-2 text-[13px] text-muted-foreground", contact.mobil && "min-h-9 items-center pr-11")}>
+                  {contact.mobil ? <span className="pu-num text-foreground/85">{contact.mobil}</span> : <Lipsa>fără mobil</Lipsa>}
+                  {contact.fix ? <span className="pu-num">· fix {contact.fix}</span> : null}
+                  <span aria-hidden="true">·</span>
+                  {contact.email ? <span className="min-w-0 truncate">{contact.email}</span> : <Lipsa>fără email</Lipsa>}
+                </p>
               </Link>
+              {/* Lângă link, nu în el: două linkuri nu se pun unul în altul. */}
+              {contact.mobil ? (
+                <span className="absolute bottom-3 right-3">
+                  <DeschideConversatia firma={f} mobil={contact.mobil} deschide={undeSeDeschide} />
+                </span>
+              ) : null}
             </li>
           );
         })}

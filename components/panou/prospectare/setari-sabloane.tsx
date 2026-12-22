@@ -13,7 +13,7 @@ import type { Setari } from "@/lib/prospectare/types";
 import { cn } from "@/lib/utils";
 
 /**
- * „Șabloane de mesaj” din Setări, ca în prototip, plus previzualizarea pe o
+ * „Texte automate” din Setări, ca în prototip, plus previzualizarea pe o
  * firmă inventată (cu `umpleSablon`, aceeași funcție ca în Apeluri și
  * WhatsApp) și avertismentul pentru variabilele scrise greșit.
  */
@@ -34,7 +34,7 @@ const VARIABILE: { v: string; ce: string }[] = [
 const CUNOSCUTE = new Set(VARIABILE.map((x) => x.v));
 
 const SABLOANE: { cheie: Cheie; label: string; hint: string }[] = [
-  { cheie: "sablon_whatsapp_primul", label: "WhatsApp — primul mesaj", hint: "Din „WhatsApp azi”, o dată pe firmă." },
+  { cheie: "sablon_whatsapp_primul", label: "WhatsApp — fără mesaj propriu", hint: "Pleacă la firmele care n-au mesajul lor scris." },
   { cheie: "sablon_whatsapp_dupa_apel", label: "WhatsApp — după apel „Interesat”", hint: "Se deschide singur la „Interesat”." },
   { cheie: "sablon_script_apel", label: "Script de apel", hint: "Pe fiecare card din „Apeluri azi”." },
 ];
@@ -106,7 +106,7 @@ export function SetariSabloane({ sabloane, utilizator }: { sabloane: Pick<Setari
 
   return (
     <Card>
-      <SectionTitle title="Șabloane de mesaj" info="Variabilele se înlocuiesc pentru fiecare firmă. Mesajele pleacă manual, din telefonul vostru: portalul doar pregătește textul." />
+      <SectionTitle title="Texte automate" info="Variabilele se înlocuiesc pentru fiecare firmă. Mesajele pleacă manual, din telefonul vostru: portalul doar pregătește textul." />
       <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Variabile">
         {VARIABILE.map((x) => (
           <li key={x.v}>

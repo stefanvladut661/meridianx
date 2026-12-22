@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getAdminUser } from "@/lib/supabase/clients";
 import { citesteFirmeExport } from "@/lib/prospectare/citire";
 import { filtreDinAdresa } from "@/lib/prospectare/filtre";
-import { continutCsv } from "@/lib/prospectare/contact";
+import { contactFirma, continutCsv } from "@/lib/prospectare/contact";
 import { ETAPE } from "@/lib/prospectare/labels";
 
 /**
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
   const result = await citesteFirmeExport(filtre);
   if (!result.ok) return NextResponse.json({ error: result.message }, { status: 503 });
 
-  const antet = ["Nr site", "Nr cercetare", "Nume", "Domeniu", "Nișă", "Oraș", "Județ", "Scor", "Etapă", "Email trimis la", "WhatsApp trimis la", "Cont WhatsApp", "În apeluri din", "Telefon", "Email", "Persoană de contact", "Site demo", "Site vechi", "Lot", "De refăcut", "Notă", "Actualizat"];
+  const antet = ["Nr site", "Nr cercetare", "Nume", "Domeniu", "Nișă", "Oraș", "Județ", "Etapă", "Email trimis la", "WhatsApp trimis la", "Cont WhatsApp", "În apeluri din", "Mobil", "Telefon fix", "Email", "Persoană de contact", "Site demo", "Site vechi", "Lot", "De refăcut", "Notă", "Actualizat"];
   const randuri = result.data.map((f) => [
     f.nr_site,
     f.nr,
@@ -32,13 +32,13 @@ export async function GET(request: NextRequest) {
     f.nisa,
     f.oras,
     f.judet,
-    f.scor,
     ETAPE[f.etapa]?.label ?? f.etapa,
     oraRo(f.email_la),
     oraRo(f.whatsapp_la),
     f.whatsapp_la ? f.whatsapp_cont : null,
     oraRo(f.telefon_la),
-    f.telefon,
+    contactFirma(f).mobil,
+    contactFirma(f).fix,
     f.email,
     f.persoana_contact,
     f.link_demo,

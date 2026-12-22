@@ -15,6 +15,7 @@ import {
   citesteActivitateRecenta,
   citesteCasute,
   citesteDispozitive,
+  citestePaginaWhatsapp,
   citesteRezumat,
   citesteRezumatDistributie,
   citesteSiteuriConstruite,
@@ -181,19 +182,6 @@ function randuriDistributie(d: RezumatDistributie): RandDistributie[] {
       intoarse: d.restante?.email ?? 0,
     },
     {
-      cheie: "whatsapp",
-      label: "WhatsApp",
-      Icon: MessageCircle,
-      ton: "text-lav",
-      href: "/admin/prospectare/whatsapp",
-      azi: d.programate_azi.whatsapp,
-      aziDetaliu: `din ${num(d.capacitate.whatsapp)} · ${num(d.programate_azi.whatsapp_ramase)} de trimis`,
-      maine: d.programate_maine.whatsapp,
-      maineDetaliu: "manuale",
-      rezerva: d.rezerva.whatsapp,
-      intoarse: d.restante?.whatsapp ?? 0,
-    },
-    {
       cheie: "telefon",
       label: "Apeluri",
       Icon: Phone,
@@ -212,7 +200,7 @@ function randuriDistributie(d: RezumatDistributie): RandDistributie[] {
 
 /**
  * Distribuția pe canale (migrarea 39): nimic nu se programează singur; firmele se distribuie din Firme.
- * Netrimisele de pe email și WhatsApp rămân pe contul lor (restanțe). Tabel de la 768 în sus, carduri sub.
+ * Netrimisele de pe email rămân pe căsuța lor (restanțe). Tabel de la 768 în sus, carduri sub.
  */
 function Distributie({ d }: { d: RezumatDistributie }) {
   const randuri = randuriDistributie(d);
@@ -228,7 +216,7 @@ function Distributie({ d }: { d: RezumatDistributie }) {
         title="Distribuția pe canale"
         info={
           <>
-            Nimic nu se programează singur: firmele se distribuie din Firme („Selectează” → „Distribuie”). Ce e programat și netrimis rămâne pe contul lui, ca
+            Emailul și apelurile se distribuie din Firme („Selectează” → „Distribuie”). WhatsApp-ul nu se programează: pleacă din pagina lui. Ce e programat și netrimis rămâne pe contul lui, ca
             restanță, până pleacă sau îl scoți din coadă. Rezervele se suprapun.
           </>
         }
@@ -320,13 +308,14 @@ function Distributie({ d }: { d: RezumatDistributie }) {
 export default async function PrezentarePage() {
   await requireAdmin();
   const { azi } = aziBucuresti();
-  const [rezumat, activitate, casute, dispozitive, construite, distributie] = await Promise.all([
+  const [rezumat, activitate, casute, dispozitive, construite, distributie, whatsapp] = await Promise.all([
     citesteRezumat(),
     citesteActivitateRecenta(20),
     citesteCasute(azi),
     citesteDispozitive(),
     citesteSiteuriConstruite(),
     citesteRezumatDistributie(),
+    citestePaginaWhatsapp(1),
   ]);
   const acum = Date.now();
 
@@ -388,7 +377,7 @@ export default async function PrezentarePage() {
   // Câmpurile din migrarea 34: cu o bază încă nemigrată, pagina arată zero, nu cade.
   const evaluate = r.evaluate ?? { eligibile: 0, respinse: 0 };
   const nise = r.nise ?? { libere: 0, rezervate: 0, terminate: 0 };
-  // „contul 1: 12 · contul 2: 8”: limita pe cont e doar avertisment, aici doar se vede câte au plecat.
+  // „contul 1: 12 · contul 2: 8”: câte au plecat azi de pe fiecare.
   const peConturi = Object.entries(r.azi.whatsapp_pe_cont ?? {})
     .filter(([, n]) => Number(n) > 0)
     .sort(([a], [b]) => Number(a) - Number(b))
@@ -484,7 +473,7 @@ export default async function PrezentarePage() {
               <Link href="/admin/prospectare/whatsapp" className={`${linkMic} mt-1 flex items-start gap-1.5`}>
                 <MessageCircle className="mt-0.5 h-3 w-3 shrink-0 text-lav" aria-hidden="true" />
                 <span>
-                  <span className="pu-num font-medium text-foreground/85">{num(distributie.data.programate_azi.whatsapp_ramase)}</span> de trimis azi pe WhatsApp →
+                  <span className="pu-num font-medium text-foreground/85">{whatsapp.ok ? num(whatsapp.data.total) : "?"}</span> de trimis pe WhatsApp →
                 </span>
               </Link>
             </>
@@ -495,7 +484,7 @@ export default async function PrezentarePage() {
               <Link href="/admin/prospectare/whatsapp" className={`${linkMic} mt-1.5 flex items-start gap-1.5`}>
                 <MessageCircle className="mt-0.5 h-3 w-3 shrink-0 text-lav" aria-hidden="true" />
                 <span>
-                  <span className="pu-num font-medium text-foreground/85">{num(r.whatsapp_lista)}</span> de trimis azi pe WhatsApp →
+                  <span className="pu-num font-medium text-foreground/85">{whatsapp.ok ? num(whatsapp.data.total) : "?"}</span> de trimis pe WhatsApp →
                 </span>
               </Link>
             </>

@@ -8,7 +8,8 @@ import { SetariCanale } from "@/components/panou/prospectare/setari-canale";
 import { SetariConturi } from "@/components/panou/prospectare/setari-conturi";
 import { SetariLimite } from "@/components/panou/prospectare/setari-limite";
 import { SetariSabloane } from "@/components/panou/prospectare/setari-sabloane";
-import { aziBucuresti, citesteCanale, citesteCasute, citesteConturiWhatsapp, citesteSetari } from "@/lib/prospectare/citire";
+import { SetariSabloaneNume, SetariWhatsapp } from "@/components/panou/prospectare/setari-whatsapp";
+import { aziBucuresti, citesteCanale, citesteCasute, citesteConturiWhatsapp, citesteSabloane, citesteSetari } from "@/lib/prospectare/citire";
 import { COOKIE_UTILIZATOR, isUtilizator, UTILIZATORI } from "@/lib/prospectare/labels";
 import { requireAdmin } from "../../_components/require-admin";
 
@@ -19,7 +20,7 @@ export const dynamic = "force-dynamic";
 export default async function SetariPage() {
   await requireAdmin();
   const { azi } = aziBucuresti();
-  const [setari, casute, conturi, canale, jar] = await Promise.all([citesteSetari(), citesteCasute(azi), citesteConturiWhatsapp(), citesteCanale(), cookies()]);
+  const [setari, casute, conturi, canale, sabloane, jar] = await Promise.all([citesteSetari(), citesteCasute(azi), citesteConturiWhatsapp(), citesteCanale(), citesteSabloane(), cookies()]);
   const ales = jar.get(COOKIE_UTILIZATOR)?.value;
   // Previzualizarea scriptului de apel și a mesajului de după apel pune în {utilizator} numele ales în comutatorul de la Apeluri.
   const utilizator = UTILIZATORI[isUtilizator(ales) ? ales : "stefan"];
@@ -45,6 +46,8 @@ export default async function SetariPage() {
         </Card>
       ) : (
         <>
+          <SetariWhatsapp deschide={setari.data.whatsapp_deschide} ordine={setari.data.whatsapp_ordine} />
+          <SetariSabloaneNume sabloane={sabloane.ok ? sabloane.data : null} eroare={sabloane.ok ? null : sabloane.message} />
           <SetariLimite
             setari={{
               incercari_max: setari.data.incercari_max,

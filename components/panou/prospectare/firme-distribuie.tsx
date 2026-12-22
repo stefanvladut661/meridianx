@@ -16,7 +16,7 @@ import type { DateDistribuire } from "./firme-selectie";
 /**
  * „Distribuie”: canalul, conturile (împărțite egal sau câte firme pe fiecare), ordinea și ziua. Rezumatul vine din
  * bază (proba), la fiecare schimbare: câte merg pe fiecare cont, ce se sare și de ce, avertismentul limitei. Regulile
- * (același canal nu de două ori, „Nu contacta”, link verificat, mobil la WhatsApp) le aplică baza.
+ * (același canal nu de două ori, „Nu contacta”, link verificat) le aplică baza.
  */
 
 interface Cont {
@@ -26,10 +26,12 @@ interface Cont {
 }
 
 const CANALE: { canal: CanalProgramare; label: string }[] = [
-  { canal: "whatsapp", label: "WhatsApp" },
   { canal: "email", label: "Email" },
   { canal: "telefon", label: "Apel" },
 ];
+
+/** Cele mai recente site-uri gata primele, ca în tabel. */
+const ORDINE: OrdineDistribuire = "recente";
 
 const ziRo = (zi: string) => dayMonthRo(`${zi}T12:00:00Z`);
 
@@ -39,7 +41,7 @@ function plusZile(zi: string, n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Pasul numerotat: e o secvență reală (canal → conturi → ordine). */
+/** Pasul numerotat: e o secvență reală (canal → conturi → ziuă). */
 function Pas({ n, titlu, info, children }: { n: number; titlu: string; info?: string; children: React.ReactNode }) {
   return (
     <fieldset className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-4">
@@ -64,22 +66,19 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
   const n = firmaIds.length;
   const stare = (c: CanalProgramare) => date.canale?.find((x) => x.canal === c) ?? null;
   const activ = (c: CanalProgramare) => stare(c)?.activ !== false;
-  const [canal, setCanal] = useState<CanalProgramare>(() => CANALE.find((c) => activ(c.canal))?.canal ?? "whatsapp");
+  const [canal, setCanal] = useState<CanalProgramare>(() => CANALE.find((c) => activ(c.canal))?.canal ?? "email");
 
   const conturi: Cont[] = useMemo(() => {
-    if (canal === "whatsapp")
-      return date.conturi.filter((c) => c.activ).map((c) => ({ cheie: String(c.id), nume: c.nume, detaliu: c.titular }));
     if (canal === "email") return date.casute.filter((c) => c.activa).map((c) => ({ cheie: c.adresa, nume: c.adresa, detaliu: null }));
     return [
       { cheie: "stefan", nume: "Ștefan", detaliu: null },
       { cheie: "vladut", nume: "Vlăduț", detaliu: null },
     ];
-  }, [canal, date.conturi, date.casute]);
+  }, [canal, date.casute]);
 
   const [alese, setAlese] = useState<string[]>(() => conturi.map((c) => c.cheie));
   const [egal, setEgal] = useState(true);
   const [numere, setNumere] = useState<Record<string, string>>({});
-  const [ordine, setOrdine] = useState<OrdineDistribuire>("scor");
   const [zi, setZi] = useState(date.azi);
   const [avansat, setAvansat] = useState(false);
   const [alocari, setAlocari] = useState<Record<string, string>>({});
@@ -119,7 +118,7 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
         firmaIds,
         conturi: aleseInOrdine,
         numere: egal ? null : aleseInOrdine.map((k) => Number(numere[k]) || 0),
-        ordine,
+        ordine: ORDINE,
         alocari,
         proba: true,
       }).catch(() => ({ ok: false as const, message: "Conexiunea a căzut: rezumatul nu s-a calculat." }));
@@ -136,7 +135,7 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
     return () => clearTimeout(t);
     // aleseInOrdine e derivat din `alese` și `conturi`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gata, canal, zi, firmaIds, alese, conturi, egal, numere, ordine, alocari]);
+  }, [gata, canal, zi, firmaIds, alese, conturi, egal, numere, alocari]);
 
   const confirma = () =>
     startTrimite(async () => {
@@ -146,7 +145,7 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
         firmaIds,
         conturi: aleseInOrdine,
         numere: egal ? null : aleseInOrdine.map((k) => Number(numere[k]) || 0),
-        ordine,
+        ordine: ORDINE,
         alocari,
         proba: false,
       }).catch(() => ({ ok: false as const, message: "Conexiunea a căzut: nu știm dacă s-a programat. Verifică pagina canalului." }));
@@ -170,8 +169,8 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
           Distribuie <span className="pu-num text-muted-foreground">{num(n)}</span>
         </h2>
         <Info label="Regulile">
-          Același canal nu se folosește de două ori pe o firmă. Se sar firmele „Nu contacta”, respinse sau duplicate. WhatsApp și email: doar cu link demo verificat;
-          WhatsApp: doar cu mobil 07xx. Emailul pleacă de pe căsuța domeniului din linkul demo. Limita zilnică a unui cont e doar avertisment.
+          Același canal nu se folosește de două ori pe o firmă. Se sar firmele „Nu contacta”, respinse sau duplicate. Emailul: doar cu link demo verificat. WhatsApp-ul nu se distribuie: firmele
+          pleacă din pagina lui. Emailul pleacă de pe căsuța domeniului din linkul demo. Limita zilnică a unui cont e doar avertisment.
         </Info>
       </div>
 
@@ -252,29 +251,10 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
           )}
         </Pas>
 
-        <Pas n={3} titlu="Ordinea" info="Primul cont primește primele firme din ordinea aleasă, al doilea următoarele.">
+        <Pas n={3} titlu="Ziua" info="Cele mai recente site-uri gata pleacă primele: primul cont primește primele firme, al doilea următoarele.">
           <div className="flex flex-wrap items-center gap-3">
-            <div role="radiogroup" aria-label="Ordinea" className="inline-flex rounded-xl border border-white/[0.1] p-1">
-              {(
-                [
-                  ["scor", "După scor"],
-                  ["recente", "Cele mai recente"],
-                ] as [OrdineDistribuire, string][]
-              ).map(([v, label]) => (
-                <label
-                  key={v}
-                  className={cn(
-                    "cursor-pointer rounded-lg px-3 py-1.5 text-[14px] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-lav",
-                    ordine === v ? "bg-white/[0.1] text-foreground" : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  <input type="radio" name={`${id}-ordine`} value={v} checked={ordine === v} onChange={() => setOrdine(v)} className="sr-only" />
-                  {label}
-                </label>
-              ))}
-            </div>
             <label className="flex items-center gap-2 text-[14px]">
-              <span className="text-muted-foreground">Ziua</span>
+              <span className="sr-only">Ziua</span>
               <input
                 type="date"
                 value={zi}
@@ -372,9 +352,6 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
                       <th scope="col" className="px-3 py-2 font-medium">
                         Firmă
                       </th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">
-                        Scor
-                      </th>
                       <th scope="col" className="px-3 py-2 font-medium">
                         Cont
                       </th>
@@ -385,7 +362,6 @@ export function DialogDistribuie({ firmaIds, date, onGata, onInchide }: { firmaI
                       <tr key={f.id} className="border-t border-white/[0.05]">
                         <td className="pu-num px-3 py-1.5 text-muted-foreground">{f.nr_site ?? "—"}</td>
                         <td className="max-w-[16rem] truncate px-3 py-1.5">{f.nume}</td>
-                        <td className="pu-num px-3 py-1.5 text-right">{f.scor ?? "—"}</td>
                         <td className="px-3 py-1">
                           <select
                             value={alocari[f.id] ?? f.cont}

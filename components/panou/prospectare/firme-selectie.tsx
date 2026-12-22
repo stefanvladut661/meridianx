@@ -7,7 +7,7 @@ import { num } from "@/components/panou/ui/format";
 import { Modal } from "@/components/panou/ui/modal";
 import { Btn } from "@/components/panou/ui/primitives";
 import { useToast } from "@/components/panou/ui/toast";
-import type { CanalStare, ContWhatsapp, Terminal } from "@/lib/prospectare/types";
+import type { CanalStare, Terminal } from "@/lib/prospectare/types";
 import { cn } from "@/lib/utils";
 import { DialogAloca } from "./firme-aloca";
 import { DialogDistribuie } from "./firme-distribuie";
@@ -21,7 +21,6 @@ import { DialogDistribuie } from "./firme-distribuie";
 export interface DateDistribuire {
   azi: string;
   canale: CanalStare[] | null;
-  conturi: ContWhatsapp[];
   casute: { adresa: string; activa: boolean; limita: number | null }[];
   terminale: Terminal[];
 }

@@ -20,30 +20,30 @@ interface EtapaMeta {
 
 export const ETAPE: Record<Etapa, EtapaMeta> = {
   cercetat: { label: "Cercetat", badge: "border-white/[0.12] bg-white/[0.05] text-foreground/70", bara: "border-l-[#A1A1AA]/60", punct: "bg-[#A1A1AA]", culoare: "#A1A1AA" },
-  site_in_lucru: { label: "Site în lucru", badge: "border-[#F5C26B]/30 bg-[#F5C26B]/10 text-[#F7D59A]", bara: "border-l-[#F5C26B]", punct: "bg-[#F5C26B]", culoare: "#F5C26B" },
-  site_gata: { label: "Site gata", badge: "border-[#B5E06B]/30 bg-[#B5E06B]/10 text-[#CDEB98]", bara: "border-l-[#B5E06B]", punct: "bg-[#B5E06B]", culoare: "#B5E06B" },
-  email_trimis: { label: "Email trimis", badge: "border-mint/30 bg-mint/10 text-[#A7EFC3]", bara: "border-l-mint", punct: "bg-mint", culoare: "#8FE3B0" },
-  whatsapp_trimis: { label: "WhatsApp trimis", badge: "border-lav/30 bg-lav/10 text-[#D8CCFF]", bara: "border-l-lav", punct: "bg-lav", culoare: "#C6B5FF" },
-  sunat: { label: "Sunat", badge: "border-sky/30 bg-sky/10 text-[#AEE3FF]", bara: "border-l-sky", punct: "bg-sky", culoare: "#8FD3FF" },
-  interesat: { label: "Interesat", badge: "border-apricot/30 bg-apricot/10 text-[#FFC79C]", bara: "border-l-apricot", punct: "bg-apricot", culoare: "#FFB27A" },
-  client: { label: "Client", badge: "border-[#5FD38D]/45 bg-[#5FD38D]/15 text-[#9BEBB9]", bara: "border-l-[#5FD38D]", punct: "bg-[#5FD38D]", culoare: "#5FD38D" },
-  nu_contacta: { label: "Nu contacta", badge: "border-rose/30 bg-rose/10 text-[#FFB0C0]", bara: "border-l-rose", punct: "bg-rose", culoare: "#FF8FA8" },
+  site_in_lucru: { label: "Site în lucru", badge: "border-[#F5C26B]/30 bg-[#F5C26B]/10 text-[color-mix(in_srgb,#F5C26B_45%,var(--color-foreground))]", bara: "border-l-[#F5C26B]", punct: "bg-[#F5C26B]", culoare: "#F5C26B" },
+  site_gata: { label: "Site gata", badge: "border-[#B5E06B]/30 bg-[#B5E06B]/10 text-[color-mix(in_srgb,#B5E06B_45%,var(--color-foreground))]", bara: "border-l-[#B5E06B]", punct: "bg-[#B5E06B]", culoare: "#B5E06B" },
+  email_trimis: { label: "Email trimis", badge: "border-mint/30 bg-mint/10 text-mint-ink", bara: "border-l-mint", punct: "bg-mint", culoare: "#8FE3B0" },
+  whatsapp_trimis: { label: "WhatsApp trimis", badge: "border-lav/30 bg-lav/10 text-lav-ink", bara: "border-l-lav", punct: "bg-lav", culoare: "#C6B5FF" },
+  sunat: { label: "Sunat", badge: "border-sky/30 bg-sky/10 text-sky-ink", bara: "border-l-sky", punct: "bg-sky", culoare: "#8FD3FF" },
+  interesat: { label: "Interesat", badge: "border-apricot/30 bg-apricot/10 text-apricot-ink", bara: "border-l-apricot", punct: "bg-apricot", culoare: "#FFB27A" },
+  client: { label: "Client", badge: "border-[#5FD38D]/45 bg-[#5FD38D]/15 text-[color-mix(in_srgb,#5FD38D_45%,var(--color-foreground))]", bara: "border-l-[#5FD38D]", punct: "bg-[#5FD38D]", culoare: "#5FD38D" },
+  nu_contacta: { label: "Nu contacta", badge: "border-rose/30 bg-rose/10 text-rose-ink", bara: "border-l-rose", punct: "bg-rose", culoare: "#FF8FA8" },
   respins: { label: "Respins", badge: "border-white/[0.16] bg-white/[0.08] text-foreground/60", bara: "border-l-[#71717A]", punct: "bg-[#71717A]", culoare: "#71717A" },
 };
 
 export const CANALE: Record<Canal, { label: string; badge: string }> = {
-  email: { label: "Email", badge: "border-mint/25 bg-transparent text-[#A7EFC3]" },
-  whatsapp: { label: "WhatsApp", badge: "border-lav/25 bg-transparent text-[#D8CCFF]" },
-  telefon: { label: "Telefon", badge: "border-sky/25 bg-transparent text-[#AEE3FF]" },
+  email: { label: "Email", badge: "border-mint/25 bg-transparent text-mint-ink" },
+  whatsapp: { label: "WhatsApp", badge: "border-lav/25 bg-transparent text-lav-ink" },
+  telefon: { label: "Telefon", badge: "border-sky/25 bg-transparent text-sky-ink" },
 };
 
 export const REZULTATE: Record<Rezultat, { label: string; badge: string }> = {
   nu_raspunde: { label: "Nu răspunde", badge: "border-white/[0.12] bg-white/[0.05] text-foreground/70" },
-  interesat: { label: "Interesat", badge: "border-apricot/30 bg-apricot/10 text-[#FFC79C]" },
-  nu_vrea: { label: "Nu vrea", badge: "border-rose/30 bg-rose/10 text-[#FFB0C0]" },
-  suna_inapoi: { label: "Sună înapoi", badge: "border-sky/30 bg-sky/10 text-[#AEE3FF]" },
-  numar_gresit: { label: "Număr greșit", badge: "border-rose/40 bg-rose/15 text-[#FFB0C0]" },
-  trimis: { label: "Trimis", badge: "border-lav/30 bg-lav/10 text-[#D8CCFF]" },
+  interesat: { label: "Interesat", badge: "border-apricot/30 bg-apricot/10 text-apricot-ink" },
+  nu_vrea: { label: "Nu vrea", badge: "border-rose/30 bg-rose/10 text-rose-ink" },
+  suna_inapoi: { label: "Sună înapoi", badge: "border-sky/30 bg-sky/10 text-sky-ink" },
+  numar_gresit: { label: "Număr greșit", badge: "border-rose/40 bg-rose/15 text-rose-ink" },
+  trimis: { label: "Trimis", badge: "border-lav/30 bg-lav/10 text-lav-ink" },
 };
 
 export const UTILIZATORI: Record<Utilizator, string> = { stefan: "Ștefan", vladut: "Vlăduț" };

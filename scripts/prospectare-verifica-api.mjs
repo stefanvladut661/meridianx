@@ -99,7 +99,7 @@ check("coada-email pe altă căsuță → listă goală", r.status === 200 && Ar
 r = await call("coada-email", { casuta: "nu-e-email" }, T1);
 check("coada-email cu căsuță invalidă → 422", r.status === 422, r);
 r = await call("eveniment", { tip: "email_de_trimis", domeniu: "api-gata.ro", casuta: "alta@casuta-test.ro" }, T1);
-check("email_de_trimis de pe altă căsuță decât cea programată → 409", r.status === 409 && /programată azi pe căsuța/.test(r.json?.eroare?.mesaj ?? ""), r);
+check("email_de_trimis de pe altă căsuță decât cea programată → 409", r.status === 409 && /programată (azi )?pe căsuța/.test(r.json?.eroare?.mesaj ?? ""), r);
 
 r = await call("eveniment", { tip: "email_de_trimis", domeniu: "api-telefon.ro", casuta: "stefan@casuta-test.ro" }, T1);
 check("email_de_trimis pentru o firmă de pe telefon → 409 (telefonul e separat)", r.status === 409 && r.json?.eroare?.cod === "conflict", r);

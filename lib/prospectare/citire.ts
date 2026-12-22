@@ -40,7 +40,7 @@ import type {
  */
 
 export const COLOANE_FIRMA =
-  "id, nr, nr_site, grupa_tabel, nume, domeniu, site_vechi, nisa, oras, judet, scor, telefon, este_mobil, email, persoana_contact, etapa, email_la, whatsapp_la, whatsapp_cont, telefon_la, canal_permis, canal_permis_motiv, canal_permis_la, canal_permis_de, evaluare, evaluare_motiv, evaluat_la, evaluat_de, nisa_id, link_demo, captura_url, lot, slug, de_refacut, site_gata_la, construit_de, demo_verificat, telefon_gresit, apel_incercari, nota, alocat_lui, alocat_la, alocat_de, mesaj_whatsapp, mesaj_la, mesaj_de, mesaj_editat, sablon_folosit, captura_la, site_verificat_la, design, tinuta_cod, tinuta_motiv, tinuta_la, tinuta_de, creat_la, actualizat_la";
+  "id, nr, nr_site, grupa_tabel, nume, domeniu, site_vechi, nisa, oras, judet, scor, telefon, este_mobil, email, persoana_contact, etapa, email_la, whatsapp_la, whatsapp_cont, telefon_la, canal_permis, canal_permis_motiv, canal_permis_la, canal_permis_de, evaluare, evaluare_motiv, evaluat_la, evaluat_de, nisa_id, link_demo, captura_url, lot, slug, de_refacut, site_gata_la, construit_de, demo_verificat, telefon_gresit, apel_incercari, nota, alocat_lui, alocat_la, alocat_de, captura_la, site_verificat_la, design, tinuta_cod, tinuta_motiv, tinuta_la, tinuta_de, telefon_fix:date_extra->>telefon_fix, creat_la, actualizat_la";
 
 const MIN_FIRMA = "id, nr, nume, domeniu, etapa, persoana_contact, oras";
 
@@ -140,12 +140,11 @@ export interface FiltreFirme {
   nisa?: string | null;
   oras?: string | null;
   lot?: string | null;
-  scorMin?: number | null;
-  /** „site” (implicit): cu site necontactate sus, apoi contactate, fiecare grupă cu numărul de site descrescător. */
+  /** „recente” (implicit): cele mai noi site-uri gata primele. „site”: necontactatele sus, apoi contactatele, după numărul de site. */
   ordine?: OrdineFirme;
 }
 
-export type OrdineFirme = "site" | "scor" | "nr" | "actualizat" | "nume";
+export type OrdineFirme = "recente" | "site" | "nr" | "actualizat" | "nume";
 
 
 /** Ce folosim din constructorul de interogări Supabase (fără tipurile lui adânci, care încetinesc tsc). */
@@ -180,7 +179,6 @@ function aplicaFiltre<Q>(query: Q, f: FiltreFirme): Q {
   if (f.nisa) q = q.eq("nisa", f.nisa);
   if (f.oras) q = q.eq("oras", f.oras);
   if (f.lot) q = q.eq("lot", f.lot);
-  if (typeof f.scorMin === "number") q = q.gte("scor", f.scorMin);
   const text = (f.q ?? "").trim().replace(/[%,()*]/g, " ").slice(0, 80).trim();
   if (text) {
     const nr = /^#?\d+$/.test(text) ? Number(text.replace("#", "")) : null;
@@ -201,7 +199,7 @@ export async function citesteFirme(f: FiltreFirme, pagina = 1, pePagina = 50): P
 }
 
 /**
- * Ordinea tabelului. Implicit („site”): sus firmele cu site încă necontactate, dedesubt cele cu site
+ * Ordinea tabelului. Implicit: cele mai recente site-uri gata. „site”: sus firmele cu site încă necontactate, dedesubt cele cu site
  * contactate (email și/sau WhatsApp), apoi (la căutare sau pe etapă) cele fără site; în fiecare grupă,
  * numărul de site descrescător, apoi numărul de cercetare.
  */
@@ -214,8 +212,8 @@ function ordoneaza<Q>(query: Q, ordine: OrdineFirme | undefined): Q {
         ? q.order("actualizat_la", { ascending: false })
         : ordine === "nume"
           ? q.order("nume", { ascending: true })
-          : ordine === "scor"
-            ? q.order("scor", { ascending: false, nullsFirst: false }).order("nr", { ascending: true })
+          : ordine !== "site"
+            ? q.order("site_gata_la", { ascending: false, nullsFirst: false }).order("nr", { ascending: false })
             : q.order("grupa_tabel", { ascending: true }).order("nr_site", { ascending: false, nullsFirst: false }).order("nr", { ascending: false });
   return r as unknown as Q;
 }
@@ -267,7 +265,7 @@ export async function citesteFisa(id: string): Promise<Result<FisaFirma | null>>
   if (!client) return { ok: false, message: NO_DB };
   if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: true, data: null };
   const [firma, activitate, liste, rezervare, programari, conturi] = await Promise.all([
-    client.from("prospectare_firme").select(`${COLOANE_FIRMA}, date_extra`).eq("id", id).maybeSingle(),
+    client.from("prospectare_firme").select(`${COLOANE_FIRMA}, mesaj_whatsapp, mesaj_la, mesaj_de, mesaj_editat, sablon_folosit, date_extra`).eq("id", id).maybeSingle(),
     client.from("prospectare_activitate").select("id, firma_id, tip, canal, autor, detalii, la").eq("firma_id", id).order("la", { ascending: false }).order("id", { ascending: false }).limit(200),
     client.from("prospectare_liste_zi").select("id, data, utilizator, canal, rezultat, incercari").eq("firma_id", id).order("data", { ascending: false }).limit(30),
     client.from("prospectare_rezervari").select("tip_lucru, expira_la, sesiune, prospectare_dispozitive(nume)").eq("firma_id", id).gt("expira_la", new Date().toISOString()).maybeSingle(),

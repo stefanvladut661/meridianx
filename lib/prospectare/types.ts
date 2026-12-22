@@ -96,6 +96,8 @@ export interface Firma {
   /** Scris sau corectat de om: robotul nu-l mai înlocuiește. */
   mesaj_editat: boolean;
   sablon_folosit: string | null;
+  /** Telefonul fix păstrat când s-a găsit mobilul (`date_extra.telefon_fix`). */
+  telefon_fix: string | null;
   /** Când s-a urcat captura demo-ului; null = fără captură. Se vede la /admin/prospectare/captura/<id>. */
   captura_la: string | null;
   /** Când s-a uitat robotul ultima oară la site-ul vechi. */
@@ -113,7 +115,7 @@ export interface Firma {
 }
 
 /** Firma fără `date_extra` (lista mare din tabel nu o aduce). */
-export type FirmaRand = Omit<Firma, "date_extra">;
+export type FirmaRand = Omit<Firma, "date_extra" | "mesaj_whatsapp" | "mesaj_la" | "mesaj_de" | "mesaj_editat" | "sablon_folosit">;
 
 export interface Activitate {
   id: number;
@@ -466,7 +468,7 @@ export interface LacatPublicare {
 
 /** O firmă gata de trimis, din lista comună. */
 export type FirmaDeTrimis = Pick<
-  FirmaRand,
+  Firma,
   "id" | "nr" | "nume" | "oras" | "nisa" | "telefon" | "link_demo" | "persoana_contact" | "mesaj_whatsapp" | "captura_la" | "site_gata_la" | "site_verificat_la"
 > & {
   /** Doar problema și punctele, pentru șablonul din Setări. */
