@@ -1,8 +1,8 @@
 # API-ul Prospectare pentru roboți
 
-Roboții din `auto-web-rebuilder` vorbesc cu adminul doar prin rutele de mai jos. Nu au acces direct la Supabase: fiecare cerere trece prin server, care verifică tokenul și cheamă funcțiile din migrările 28–39. Regulile (email și WhatsApp câte o dată pe firmă, telefonul separat, „Nu contacta”, o nișă și o firmă la un singur robot, listele de construcție, lacătul de publicare) stau în bază, nu în robot.
+Roboții din `auto-web-rebuilder` vorbesc cu adminul doar prin rutele de mai jos. Nu au acces direct la Supabase: fiecare cerere trece prin server, care verifică tokenul și cheamă funcțiile din migrările 28–41. Regulile (email și WhatsApp câte o dată pe firmă, telefonul separat, „Nu contacta”, o nișă și o firmă la un singur robot, listele de construcție, lacătul de publicare) stau în bază, nu în robot.
 
-**Modul de lucru (migrarea 39, 10 nov):** un calculator caută firme (`/nisa`, `/evaluare`). Omul le împarte în admin pe **liste de construcție**, câte una pe terminal (Firme → „Selectează” → „Alocă pentru construcție”). Fiecare terminal își ia lista din **`/lista-mea`**, construiește local și, la final, publică: ia **lacătul de publicare** (`/publicare`), face deploy-ul, raportează site-urile cu **`/termina`** (în lot) și eliberează lacătul. Contactarea o pornește omul, din tabelul Firme („Selectează” → „Distribuie”): **nimic nu se mai programează singur la 00:00**, iar ce e programat și netrimis rămâne pe contul lui (restanță), până pleacă sau îl scoate omul din coadă. Un canal se poate **suspenda** din Setări (acum: emailul, „livrabilitate, reparăm”); cât e suspendat, `/coada-email` întoarce o listă goală.
+**Modul de lucru (migrarea 39, 10 nov):** un calculator caută firme (`/nisa`, `/evaluare`). Omul le împarte în admin pe **liste de construcție**, câte una pe terminal (Firme → „Selectează” → „Alocă pentru construcție”). Fiecare terminal își ia lista din **`/lista-mea`**, construiește local și, la final, publică: ia **lacătul de publicare** (`/publicare`), face deploy-ul, raportează site-urile cu **`/termina`** (în lot) și eliberează lacătul. Contactarea o pornește omul: pe WhatsApp, din pagina „WhatsApp” (lista tuturor firmelor gata de trimis, fără programare, migrarea 41); pe email și telefon, din tabelul Firme („Selectează” → „Distribuie”): **nimic nu se mai programează singur la 00:00**, iar ce e programat și netrimis rămâne pe contul lui (restanță), până pleacă sau îl scoate omul din coadă. Un canal se poate **suspenda** din Setări (acum: emailul, „livrabilitate, reparăm”); cât e suspendat, `/coada-email` întoarce o listă goală.
 
 **Fluxul unui terminal de construcție:** (1) `/lista-mea` (firmele tale, cu toate datele), (2) construiești local fiecare site, (3) `/publicare` → `ia` (dacă e la alt calculator: 409, aștepți), `bate` o dată la câteva minute cât publici, (4) `/termina` cu toate site-urile publicate (cel mult 100 pe cerere), cu `problema` și `puncte` pentru mesajul WhatsApp, (5) `/publicare` → `elibereaza`.
 
@@ -76,7 +76,9 @@ curl -s https://www.meridianx.ro/api/prospectare/robot/firme \
 { "ok": true, "rezultat": { "adaugate": 1, "actualizate": 0, "neschimbate": 0, "etape_pastrate": 0, "conflicte": [] } }
 ```
 
-Câmpuri: `domeniu` (obligatoriu), `nr`, `nume`, `site_vechi`, `nisa`, `oras`, `judet`, `scor`, `telefon`, `email`, `persoana_contact`, `lot`, `slug`, `de_refacut`, `etapa` (`cercetat` | `site_in_lucru`), `date_extra` (obiect).
+Câmpuri: `domeniu` (obligatoriu), `nr`, `nume`, `site_vechi`, `nisa`, `oras`, `judet`, `scor`, `telefon`, `email`, `persoana_contact`, `lot`, `slug`, `de_refacut`, `etapa` (`cercetat` | `site_in_lucru`), `date_extra` (obiect), `telefon_mobil` (migrarea 41: mobilul devine telefonul firmei, fixul trimis lângă el rămâne la `date_extra.telefon_fix`; un mobil existent nu se înlocuiește).
+
+**Câmpurile necunoscute sau respinse** apar în răspuns, în `campuri_respinse: [{ index, domeniu, respinse: { camp: motiv } }]`; restul firmei se scrie. La fel la `/evaluare`.
 
 ## 2. `POST /rezerva`: următoarea firmă de construit
 
@@ -128,6 +130,8 @@ După ce site-ul demo e publicat **și linkul verificat** (200 + noindex). **Ori
 | `problema` | problema site-ului vechi, pe înțelesul patronului, fără majusculă la început: „numărul de telefon nu se poate apăsa de pe mobil” → `date_extra.problema` |
 | `puncte` | cele 2–3 schimbări (listă sau text pe rânduri; „* ” / „- ” din față se scot) → `date_extra.puncte` |
 | `design` | designul demo-ului (litere mici, cifre, punct, liniuță; cel mult 60), păstrat pe firmă (migrarea 40). Dacă firma e ținută deoparte ca „demo pe Rito” și sosește un design care nu începe cu `rito-`, cu link verificat, oprirea se ridică singură (`oprire_ridicata: true` în răspuns) |
+
+**Mesajul gata scris (migrarea 41), opțional, pe fiecare firmă:** `mesaj_whatsapp`, `sablon_folosit`, `site_verificat_la`, `email`, cu regulile de la `/completeaza` (punctul 11). Un câmp greșit se respinge singur: site-ul rămâne publicat, iar motivul apare la `respinse`. Captura **nu** se trimite aici; se urcă la `/completeaza`, după `/termina` (un link sau un design nou șterge captura veche).
 
 `problema` și `puncte` intră în mesajul WhatsApp (`{problema}`, `{puncte}`). Fără ele, mesajul pleacă în varianta scurtă, fără rândurile acelea.
 
@@ -325,6 +329,33 @@ curl -s https://www.meridianx.ro/api/prospectare/robot/publicare \
 - **409**: lacătul e la alt calculator (răspunsul spune cine și de când), sau ai pierdut lacătul (30 de minute fără `bate`): nu publici; aștepți și ceri din nou.
 - Ia-l înainte de deploy, bate-l o dată la 5–10 minute cât durează, eliberează-l imediat după.
 
+## 11. `POST /completeaza`: mesajul, captura și ce lipsește (migrarea 41)
+
+Pentru firmele **deja construite**, fără `/termina` încă o dată: etapa, linkul demo și canalele nu se ating. Cel mult 100 de firme și cel mult 4 MB pe cerere (cu capturi: cam 8 firme odată).
+
+| Câmp | Ce face |
+|---|---|
+| `mesaj_whatsapp` | mesajul gata scris, 20–2000 de caractere. Trebuie să aibă `{nume_titular}` (numele se pune la trimitere, după cont) și linkul demo al firmei, scris întreg sau ca `{link_demo}`. Altă variabilă în acolade se respinge. Un mesaj corectat de om în admin nu se înlocuiește |
+| `sablon_folosit` | numele șablonului, ex. `Primul mesaj` |
+| `captura` | captura demo-ului: PNG în base64, cel mult 300 KB, 200–4000 px pe latură. Se păstrează privat; una nouă o înlocuiește pe cea veche |
+| `site_verificat_la` | când te-ai uitat ultima oară la site-ul vechi: `2026-12-22` sau dată cu oră și fus. Nu merge înapoi și nici în viitor |
+| `problema`, `puncte` | ca la `/termina`, dar numai unde lipsesc |
+| `email` | numai dacă firma n-are |
+| `telefon_mobil` | înlocuiește un fix sau lipsa telefonului; un mobil existent rămâne |
+
+```bash
+curl -s https://www.meridianx.ro/api/prospectare/robot/completeaza \
+  -H "Authorization: Bearer $MERIDIAN_ROBOT_TOKEN" -H "Content-Type: application/json" \
+  -d '{"firme":[{"nr":412,"mesaj_whatsapp":"Bună ziua, sunt {nume_titular} de la MeridianX. …\n\n… {link_demo} …","sablon_folosit":"Primul mesaj","site_verificat_la":"2026-12-22","email":"gresit"}]}'
+```
+
+```json
+{ "ok": true, "completate": 1, "erori": 0, "firme": [
+  { "index": 1, "firma_id": "6f1c…", "nr": 412, "scrise": ["mesaj_whatsapp", "sablon_folosit", "site_verificat_la"], "neschimbate": [], "respinse": { "email": "adresa nu e validă" } } ] }
+```
+
+**Fiecare câmp trimis apare în răspuns**: în `scrise`, `neschimbate` sau `respinse` (cu motivul). O firmă negăsită are `eroare` pe rândul ei. Cererea se poate repeta fără grijă.
+
 ## Exemplu Python (robotul)
 
 ```python
@@ -384,4 +415,4 @@ for f in coada["firme"]:
 
 ## Proba locală
 
-`scripts/prospectare-verifica-api.mjs` rulează cazurile de bază (401, 409, 422, 429, reluarea rezervării, `message_id` repetat), iar `scripts/prospectare-verifica-api-39.mjs` pe cele din migrarea 39 (`/lista-mea` pe două sesiuni ale aceluiași token, lacătul cerut deodată de două calculatoare, `/termina` cu mobil / problemă / puncte, `/coada-email` cu emailul suspendat), pe un server **local** legat de baza de test din Docker. Amândouă refuză orice adresă care nu e `localhost`.
+`scripts/prospectare-verifica-api.mjs` rulează cazurile de bază (401, 409, 422, 429, reluarea rezervării, `message_id` repetat), iar `scripts/prospectare-verifica-api-39.mjs` pe cele din migrarea 39 (`/lista-mea` pe două sesiuni ale aceluiași token, lacătul cerut deodată de două calculatoare, `/termina` cu mobil / problemă / puncte, `/coada-email` cu emailul suspendat) și `scripts/prospectare-verifica-api-41.mjs` pe cele din migrarea 41 (`/completeaza`, mesajul din `/termina`, `telefon_mobil`, câmpurile respinse), pe un server **local** legat de baza de test din Docker. Toate refuză orice adresă care nu e `localhost`.

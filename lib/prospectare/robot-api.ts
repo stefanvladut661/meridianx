@@ -152,6 +152,54 @@ export function methodNotAllowed(): NextResponse {
 // Schemele comune
 // ---------------------------------------------------------------------------
 
+/** Rezultatul unei firme din /completeaza (și din câmpurile în plus ale lui /termina). */
+export interface FirmaCompletata {
+  index: number;
+  firma_id?: string;
+  nr?: number;
+  scrise?: string[];
+  neschimbate?: string[];
+  respinse?: Record<string, string>;
+  eroare?: { cod: string; mesaj: string };
+}
+
+/** Câmpurile pe care ruta nu le știe: apar în răspuns, nu se pierd în tăcere. */
+export function campuriNecunoscute(firma: Record<string, unknown>, cunoscute: Record<string, unknown>): Record<string, string> {
+  return Object.fromEntries(
+    Object.keys(firma)
+      .filter((k) => !(k in cunoscute))
+      .slice(0, 20)
+      .map((k) => [k.slice(0, 60), "câmp necunoscut: ignorat"])
+  );
+}
+
+/** Firma fără câmpurile necunoscute, pentru bază. */
+export function doarCunoscute<T extends Record<string, unknown>>(firma: T, cunoscute: Record<string, unknown>): Partial<T> {
+  return Object.fromEntries(Object.entries(firma).filter(([k]) => k in cunoscute)) as Partial<T>;
+}
+
+/** Un mobil românesc, ca `prospectare_e_mobil` din bază. */
+export const eMobil = (telefon: string | null | undefined): boolean =>
+  /^07\d{8}$/.test(String(telefon ?? "").replace(/\D/g, "").replace(/^(00)?40/, "0"));
+
+/**
+ * `telefon_mobil` de la nivelul de sus (/firme, /evaluare): mobilul devine telefonul firmei, iar fixul trimis
+ * lângă el se păstrează la `date_extra.telefon_fix`. Un `telefon_mobil` care nu e mobil se respinge cu motiv.
+ */
+export function cuMobil<T extends { telefon?: string; telefon_mobil?: string; date_extra?: Record<string, unknown> }>(f: T): { firma: Omit<T, "telefon_mobil">; respinse: Record<string, string> } {
+  const { telefon_mobil: mobil, ...firma } = f;
+  if (!mobil) return { firma, respinse: {} };
+  if (!eMobil(mobil)) return { firma, respinse: { telefon_mobil: "nu e un mobil românesc" } };
+  if (eMobil(firma.telefon)) return { firma, respinse: {} };
+  const fix = firma.telefon?.trim();
+  return { firma: { ...firma, telefon: mobil, date_extra: fix ? { telefon_fix: fix, ...firma.date_extra } : firma.date_extra }, respinse: {} };
+}
+
+/** Firmele cu ceva respins, pentru răspuns: `campuri_respinse: [{ index, domeniu, respinse }]`. */
+export function respinseDin(firme: { domeniu?: string; respinse: Record<string, string> }[]): { index: number; domeniu?: string; respinse: Record<string, string> }[] {
+  return firme.map((f, i) => ({ index: i + 1, domeniu: f.domeniu, respinse: f.respinse })).filter((f) => Object.keys(f.respinse).length > 0);
+}
+
 const text = (max: number) => z.string().trim().max(max);
 const httpsUrl = z.string().trim().max(500).regex(/^https:\/\/\S+$/, "trebuie să fie o adresă https://");
 
@@ -165,7 +213,7 @@ export function hasFirmaRef(value: { domeniu?: string; nr?: number }): boolean {
   return Boolean(value.domeniu) || typeof value.nr === "number";
 }
 
-export const firmaCercetata = z.object({
+export const firmaCercetata = z.looseObject({
   domeniu: text(253).min(3),
   nr: z.number().int().positive().optional(),
   nume: text(300).min(1).optional(),
@@ -175,6 +223,7 @@ export const firmaCercetata = z.object({
   judet: text(60).optional(),
   scor: z.number().int().min(0).max(1000).nullable().optional(),
   telefon: text(40).optional(),
+  telefon_mobil: text(40).optional(),
   email: z.email().max(320).optional(),
   persoana_contact: text(200).optional(),
   lot: text(200).optional(),
