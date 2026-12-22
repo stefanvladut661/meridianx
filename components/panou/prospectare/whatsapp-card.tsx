@@ -2,25 +2,24 @@
 
 import { useEffect, useId, useRef, useState, type Ref } from "react";
 import Link from "next/link";
-import { Check, Copy, MessageCircle } from "lucide-react";
+import { Check, Copy, ExternalLink, MessageCircle } from "lucide-react";
 import { timeRo } from "@/components/panou/ui/format";
 import { btnClass } from "@/components/panou/ui/primitives";
 import { linkWhatsApp, numarAfisat, numarScurt } from "@/lib/prospectare/contact";
-import type { FirmaRand } from "@/lib/prospectare/types";
+import type { DeschideWhatsapp, FirmaDeTrimis, FirmaRand } from "@/lib/prospectare/types";
 import { cn } from "@/lib/utils";
+import { urlCaptura } from "./whatsapp-poza";
 
-/**
- * Rândurile compacte din „WhatsApp azi”: un rând pe firmă (nume, număr fără 0,
- * oraș, cont), mesajul pe o singură linie cu „vezi tot”, „Trimite”
- * și copierile mici. La 360 px un rând are ~92 px: pe un telefon de 800 px
- * încap 6–7 firme între bara de sus și meniul de jos.
- */
+/** Rândurile din pagina WhatsApp: o firmă de trimis și una trimisă azi. */
 
 /** Numărul unui cont, ca în Setări: „+40 771 464 310” (un număr care nu e mobil românesc rămâne cum e scris). */
 export function telefonCont(telefon: string): string {
   const scurt = numarScurt(telefon);
   return /^7\d{8}$/.test(scurt) ? `+40 ${scurt.replace(/^(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3")}` : telefon.trim();
 }
+
+/** „41 de zile”, „31 de zile”, „105 zile”. */
+const zile = (n: number): string => (n % 100 >= 20 || n % 100 === 0 ? `${n} de zile` : `${n} zile`);
 
 /** Fișa firmei: tabelul Firme o deschide din `?firma=<id>`. */
 const linkFisa = (id: string): string => `/admin/prospectare/firme?firma=${encodeURIComponent(id)}`;
@@ -98,138 +97,141 @@ function CopiazaMic({
   );
 }
 
+/** Captura, mică, în rând: un clic o deschide mare, în filă nouă. Fără captură: locul ei, cu text. */
+function Miniatura({ firma }: { firma: FirmaDeTrimis }) {
+  const [cazuta, setCazuta] = useState(false);
+  const cadru = "h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-white/[0.09] bg-white/[0.03]";
+  if (!firma.captura_la || cazuta) {
+    return <span className={cn(cadru, "flex items-center justify-center px-1 text-center text-[12.5px] leading-tight text-muted-foreground")}>{cazuta ? "captura nu s-a citit" : "fără captură"}</span>;
+  }
+  const url = urlCaptura(firma.id, firma.captura_la);
+  return (
+    <a href={url} target="_blank" rel="noreferrer" title="Deschide captura" className={cn(cadru, "block hover:border-lav/40")}>
+      {/* Rută privată, cu sesiune: optimizatorul de imagini n-o poate citi. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={url} alt={`Captura demo-ului ${firma.nume}`} loading="lazy" decoding="async" onError={() => setCazuta(true)} className="h-full w-full object-cover object-top" />
+    </a>
+  );
+}
+
 /**
- * O firmă de trimis. Pe telefon: numele și numărul cu „Trimite” în
- * dreapta, apoi mesajul pe o linie cu „vezi tot” și copierile. De la `sm`, tot
- * rândul pe o singură linie, cu butonul principal la capăt.
+ * O firmă gata de trimis: captura, numele, mobilul, orașul, nișa, demo-ul, mesajul (o linie, cu „vezi tot”) și
+ * „Trimite”. „vezi tot” o rezervă câteva minute, ca să n-o trimită altcineva cât citești.
  */
 export function WhatsAppRand({
   firma,
   mesaj,
-  contNume,
-  limita,
-  lucru,
+  verificatDeZile,
+  deschis,
   eroare,
   motivBlocare,
   butonRef,
+  onDeschide,
+  onPregateste,
   onTrimite,
   onCopiat,
-  restantaDin = null,
-  onScoate,
 }: {
-  firma: FirmaRand;
-  /** Programată într-o zi de dinainte și netrimisă (restanță): ziua ei, ex. „08.11”. */
-  restantaDin?: string | null;
-  /** „Scoate din coadă” (doar la restanțe). */
-  onScoate?: () => void;
-  /** Șablonul umplut; gol când șablonul lipsește din Setări. */
+  firma: FirmaDeTrimis;
+  /** Mesajul care pleacă, cu titularul contului ales; gol când nu există nici mesaj, nici șablon. */
   mesaj: string;
-  contNume: string;
-  /** Contul e la limita zilei sau peste: doar avertisment, mesajul pleacă oricum. */
-  limita: "la" | "peste" | null;
-  /** „anulare”: firma tocmai s-a întors din „Trimise azi” și așteaptă baza. */
-  lucru: "anulare" | null;
+  /** Site-ul vechi verificat acum prea multe zile (peste 30); null = recent sau necunoscut. */
+  verificatDeZile: number | null;
+  deschis: boolean;
   eroare: string | null;
-  /** De ce nu se poate trimite (fără telefon, cont dezactivat); null: se poate. */
+  /** De ce nu se poate trimite; null: se poate. */
   motivBlocare: string | null;
   butonRef: Ref<HTMLButtonElement>;
+  onDeschide: (deschis: boolean) => void;
+  /** Mouse-ul sau focusul a ajuns pe „Trimite”: se pregătește captura. */
+  onPregateste: () => void;
   onTrimite: () => void;
   onCopiat: (text: string) => void;
 }) {
-  const [deschis, setDeschis] = useState(false);
   const idMesaj = useId();
-  const ocupat = lucru !== null;
-  const deCopiat = mesaj || firma.link_demo || "";
+  const idMotiv = useId();
 
   return (
-    <li className="px-3 py-2 sm:px-4 sm:py-2.5" aria-busy={ocupat || undefined}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:flex-nowrap">
-        <div className="min-w-0 flex-1 sm:w-60 sm:flex-none lg:w-72">
-          <Link
-            href={linkFisa(firma.id)}
-            className="inline-block max-w-full truncate align-top text-[15px] font-medium leading-5 underline-offset-2 hover:underline"
-          >
-            {firma.nume}
-          </Link>
-          <p className="truncate text-[13.5px] leading-4 text-muted-foreground">
-            {firma.telefon ? <span className="pu-num text-foreground/85">{numarAfisat(firma.telefon)}</span> : <span className="text-rose-ink">fără telefon</span>}
-            {firma.oras ? ` · ${firma.oras}` : ""}
-            {` · ${contNume}`}
-            {limita ? <span className="text-apricot-ink"> · {limita === "peste" ? "peste limită" : "la limită"}</span> : null}
-            {restantaDin ? <span className="text-rose-ink"> · restantă din {restantaDin}</span> : null}
-          </p>
-        </div>
-
-        <button
-          ref={butonRef}
-          type="button"
-          onClick={onTrimite}
-          disabled={ocupat || motivBlocare !== null}
-          className={btnClass({
-            variant: "primary",
-            size: "sm",
-            className:
-              "h-10 w-[6.75rem] shrink-0 whitespace-normal px-2 text-center text-[14px] leading-[1.15] sm:order-last sm:h-9 sm:w-auto sm:whitespace-nowrap sm:px-3.5 sm:text-[14.5px]",
-          })}
-        >
-          <MessageCircle className="hidden h-4 w-4 sm:block" aria-hidden="true" />
-          {lucru === "anulare" ? "Se anulează…" : "Trimite"}
-          <span className="sr-only"> către {firma.nume}</span>
-        </button>
-
-        <div className="flex w-full min-w-0 flex-wrap items-center gap-1 sm:w-auto sm:flex-1">
-          {mesaj ? (
-            <>
-              <p
-                id={idMesaj}
-                className={cn(
-                  "text-[14px] leading-5 text-foreground/75",
-                  deschis ? "basis-full whitespace-pre-wrap break-words rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-2" : "min-w-0 flex-1 truncate"
-                )}
-              >
-                {mesaj}
+    <li className="px-3 py-3 sm:px-4">
+      <div className="flex items-start gap-3">
+        <Miniatura firma={firma} />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <Link href={linkFisa(firma.id)} className="inline-block max-w-full truncate align-top text-[15px] font-medium leading-5 underline-offset-2 hover:underline">
+                {firma.nume}
+              </Link>
+              <p className="text-[13.5px] leading-5 text-muted-foreground">
+                <span className="pu-num text-foreground/85">{firma.telefon ? numarAfisat(firma.telefon) : ""}</span>
+                {firma.oras ? ` · ${firma.oras}` : ""}
+                {firma.nisa ? ` · ${firma.nisa}` : ""}
               </p>
-              <button
-                type="button"
-                aria-expanded={deschis}
-                aria-controls={idMesaj}
-                onClick={() => setDeschis((v) => !v)}
-                className="h-8 shrink-0 rounded-md px-1.5 text-[13.5px] text-lav/90 underline-offset-2 hover:text-lav hover:underline"
-              >
-                {deschis ? "ascunde" : "vezi tot"}
-                <span className="sr-only"> mesajul pentru {firma.nume}</span>
-              </button>
-            </>
-          ) : (
-            <p className="min-w-0 flex-1 truncate text-[14px] leading-5 text-muted-foreground">Fără mesaj pregătit.</p>
-          )}
-          <span className="ml-auto flex shrink-0 gap-1">
-            {onScoate ? (
-              <button
-                type="button"
-                onClick={onScoate}
-                disabled={ocupat}
-                className="h-8 rounded-md border border-rose/25 px-2 text-[13.5px] text-rose-ink hover:bg-rose/10 disabled:opacity-50"
-              >
-                Scoate
-                <span className="sr-only"> din coadă: {firma.nume}</span>
-              </button>
+            </div>
+            <button
+              ref={butonRef}
+              type="button"
+              onClick={onTrimite}
+              onPointerEnter={onPregateste}
+              onFocus={onPregateste}
+              disabled={motivBlocare !== null}
+              aria-describedby={motivBlocare ? idMotiv : undefined}
+              className={btnClass({ variant: "primary", size: "sm", className: "h-10 shrink-0 px-3.5 text-[14.5px] sm:h-9" })}
+            >
+              <MessageCircle className="hidden h-4 w-4 sm:block" aria-hidden="true" />
+              Trimite
+              <span className="sr-only"> către {firma.nume}</span>
+            </button>
+          </div>
+          <p className="flex flex-wrap items-center gap-x-2.5 text-[13.5px] leading-5">
+            {firma.link_demo ? (
+              <a href={firma.link_demo} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1 text-lav/90 underline-offset-2 hover:text-lav hover:underline sm:min-h-0">
+                Demo
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                <span className="sr-only"> pentru {firma.nume} (filă nouă)</span>
+              </a>
             ) : null}
-            {firma.telefon ? <CopiazaMic valoare={numarScurt(firma.telefon)} eticheta="Nr." descriere={`copiază numărul ${numarAfisat(firma.telefon)}, fără 0`} anunt="Numărul copiat, fără 0 în față." onCopiat={onCopiat} /> : null}
-            {deCopiat ? (
-              <CopiazaMic
-                valoare={deCopiat}
-                eticheta={mesaj ? "Mesaj" : "Link"}
-                descriere={mesaj ? `copiază mesajul pentru ${firma.nume}` : `copiază linkul demo al firmei ${firma.nume}`}
-                anunt={mesaj ? "Mesajul copiat." : "Linkul demo copiat."}
-                onCopiat={onCopiat}
-              />
-            ) : null}
-          </span>
+            {firma.mesaj_whatsapp ? null : <span className="text-apricot-ink">fără mesaj propriu: pleacă șablonul</span>}
+            {verificatDeZile !== null ? <span className="text-apricot-ink">site verificat acum {zile(verificatDeZile)}</span> : null}
+          </p>
         </div>
       </div>
 
-      {motivBlocare ? <p className="mt-1 text-[13.5px] leading-snug text-muted-foreground">{motivBlocare}</p> : null}
+      <div className="mt-1.5 flex flex-wrap items-center gap-1">
+        {mesaj ? (
+          <>
+            <p
+              id={idMesaj}
+              className={cn(
+                "text-[14px] leading-5 text-foreground/75",
+                deschis ? "basis-full whitespace-pre-wrap break-words rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-2" : "min-w-0 flex-1 truncate"
+              )}
+            >
+              {mesaj}
+            </p>
+            <button
+              type="button"
+              aria-expanded={deschis}
+              aria-controls={idMesaj}
+              onClick={() => onDeschide(!deschis)}
+              className="h-8 shrink-0 rounded-md px-1.5 text-[13.5px] text-lav/90 underline-offset-2 hover:text-lav hover:underline"
+            >
+              {deschis ? "ascunde" : "vezi tot"}
+              <span className="sr-only"> mesajul pentru {firma.nume}</span>
+            </button>
+          </>
+        ) : (
+          <p className="min-w-0 flex-1 text-[14px] leading-5 text-muted-foreground">Fără mesaj și fără șablon: WhatsApp se deschide gol.</p>
+        )}
+        <span className="ml-auto flex shrink-0 gap-1">
+          {firma.telefon ? <CopiazaMic valoare={numarScurt(firma.telefon)} eticheta="Nr." descriere={`copiază numărul ${numarAfisat(firma.telefon)}, fără 0`} anunt="Numărul copiat, fără 0 în față." onCopiat={onCopiat} /> : null}
+          {mesaj ? <CopiazaMic valoare={mesaj} eticheta="Mesaj" descriere={`copiază mesajul pentru ${firma.nume}`} anunt="Mesajul copiat." onCopiat={onCopiat} /> : null}
+        </span>
+      </div>
+
+      {motivBlocare ? (
+        <p id={idMotiv} className="sr-only">
+          {motivBlocare}
+        </p>
+      ) : null}
       {eroare ? <p className="mt-1.5 rounded-lg border border-rose/25 bg-rose/[0.07] px-2.5 py-1.5 text-[13.5px] leading-snug text-rose-ink-2">{eroare}</p> : null}
     </li>
   );
@@ -245,14 +247,16 @@ export function WhatsAppTrimisaRand({
   contNume,
   la,
   lucru,
+  deschide,
   poateAnula,
   onAnuleaza,
 }: {
-  firma: FirmaRand;
+  firma: Pick<FirmaRand, "id" | "nume" | "telefon">;
   contNume: string;
   la: string | null;
-  /** „trimitere”: se marchează chiar acum. */
-  lucru: "trimitere" | null;
+  /** „trimitere”: se marchează chiar acum; „anulare”: se întoarce în listă. */
+  lucru: "trimitere" | "anulare" | null;
+  deschide: DeschideWhatsapp;
   poateAnula: boolean;
   onAnuleaza: () => void;
 }) {
@@ -263,7 +267,7 @@ export function WhatsAppTrimisaRand({
           {firma.nume}
         </Link>
         <p className="truncate text-[13.5px] leading-4 text-muted-foreground">
-          <span className={cn("pu-num", lucru ? "text-lav" : "text-foreground/85")}>{lucru ? "Se marchează…" : la ? timeRo(la) : "azi"}</span>
+          <span className={cn("pu-num", lucru ? "text-lav" : "text-foreground/85")}>{lucru === "anulare" ? "Se anulează…" : lucru ? "Se marchează…" : la ? timeRo(la) : "azi"}</span>
           {` · ${contNume}`}
           {firma.telefon ? <span className="pu-num"> · {numarAfisat(firma.telefon)}</span> : null}
         </p>
@@ -276,7 +280,7 @@ export function WhatsAppTrimisaRand({
       ) : null}
       {firma.telefon ? (
         <a
-          href={linkWhatsApp(firma.telefon)}
+          href={linkWhatsApp(firma.telefon, "", deschide)}
           target="_blank"
           rel="noreferrer"
           title="Deschide conversația, fără mesaj"

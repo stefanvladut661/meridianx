@@ -167,10 +167,12 @@ export async function salveazaNotaLista(input: unknown): Promise<ActionResult> {
   return { ok: true, message: "Notă salvată." };
 }
 
+const contAles = z.coerce.number("Alege contul de pe care trimiți.").int("Alege contul de pe care trimiți.").min(1, "Alege contul de pe care trimiți.").max(99, "Alege contul de pe care trimiți.");
 const whatsappSchema = z.object({
   firmaId: z.uuid("Firma nu e validă."),
-  // Gol = contul pe care e programată firma azi.
-  cont: z.coerce.number().int("Alege contul WhatsApp.").min(1, "Alege contul WhatsApp.").max(99, "Alege contul WhatsApp.").nullable().optional(),
+  cont: contAles,
+  /** Fila din care se lucrează: rândul deschis de ea e doar al ei. */
+  cheie: z.string().trim().min(8, "Reîncarcă pagina.").max(80, "Reîncarcă pagina."),
 });
 
 export interface WhatsappTrimis {
@@ -178,15 +180,12 @@ export interface WhatsappTrimis {
   cont: number;
   contNume: string;
   trimiseAzi: number;
-  limita: number;
-  /** Contul a trecut de limita zilei: mesajul a plecat, e doar avertisment. */
-  pesteLimita: boolean;
 }
 
 /**
- * WhatsApp către o firmă programată azi: „Trimite pe WhatsApp” deschide wa.me și
- * marchează firma ca trimisă. Baza pune data și contul o singură dată; a doua
- * cerere, de la oricine, e refuzată. În primele 2 minute se poate anula.
+ * „Trimite” (migrarea 41): marchează firma pe contul ales, fără programare și fără limită. Baza verifică doar că
+ * firma e încă de trimis și pune data și contul o singură dată; a doua cerere, de la oricine, e refuzată. În
+ * primele 2 minute se poate anula.
  */
 export async function trimiteWhatsapp(input: unknown): Promise<ActionResult<WhatsappTrimis>> {
   const who = await cine();
@@ -194,37 +193,77 @@ export async function trimiteWhatsapp(input: unknown): Promise<ActionResult<What
   const parsed = whatsappSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
   // Cine a apăsat: utilizatorul logat (contul Google al adminului), nu comutatorul Ștefan / Vlăduț.
-  const result = await rpc<{ nr: number; cont: number; cont_nume: string; trimise_azi: number; limita: number; peste_limita: boolean }>("prospectare_whatsapp_trimis", {
+  const result = await rpc<{ nr: number; cont: number; cont_nume: string; trimise_azi: number }>("prospectare_whatsapp_trimite", {
     p_firma: parsed.data.firmaId,
-    p_cont: parsed.data.cont ?? null,
+    p_cont: parsed.data.cont,
+    p_cheie: parsed.data.cheie,
     p_autor: who.email,
   });
   if (!result.ok) return { ok: false, message: result.message };
   gata();
   const r = result.data;
-  return {
-    ok: true,
-    message: r.peste_limita
-      ? `Trimis pe ${r.cont_nume}: ${r.trimise_azi} azi, peste limita de ${r.limita}.`
-      : `Trimis pe ${r.cont_nume} (${r.trimise_azi}/${r.limita} azi).`,
-    data: { nr: r.nr, cont: r.cont, contNume: r.cont_nume, trimiseAzi: r.trimise_azi, limita: r.limita, pesteLimita: r.peste_limita },
-  };
+  return { ok: true, message: `Trimis pe ${r.cont_nume} (${r.trimise_azi} azi).`, data: { nr: r.nr, cont: r.cont, contNume: r.cont_nume, trimiseAzi: r.trimise_azi } };
 }
 
-/** „Anulează” în primele 2 minute după „Trimite pe WhatsApp”: firma se întoarce în lista de azi. */
+/** „Anulează” în primele 2 minute: firma se întoarce în lista de trimis. */
 export async function anuleazaWhatsapp(firmaId: unknown): Promise<ActionResult<{ nr: number; cont: number; trimiseAzi: number }>> {
   const who = await cine();
   if (!who) return { ok: false, message: SESSION_EXPIRED };
   const id = z.uuid().safeParse(firmaId);
   if (!id.success) return { ok: false, message: "Firma nu e validă." };
-  const result = await rpc<{ nr: number; cont: number; trimise_azi: number; reprogramata: boolean }>("prospectare_whatsapp_anuleaza", { p_firma: id.data, p_autor: who.email });
+  const result = await rpc<{ nr: number; cont: number; trimise_azi: number }>("prospectare_whatsapp_retrage", { p_firma: id.data, p_autor: who.email });
   if (!result.ok) return { ok: false, message: result.message };
   gata();
-  return {
-    ok: true,
-    message: `Anulat: #${result.data.nr} e din nou în lista de azi.`,
-    data: { nr: result.data.nr, cont: result.data.cont, trimiseAzi: result.data.trimise_azi },
-  };
+  return { ok: true, message: `Anulat: #${result.data.nr} e din nou de trimis.`, data: { nr: result.data.nr, cont: result.data.cont, trimiseAzi: result.data.trimise_azi } };
+}
+
+/** Rândul deschis în listă: 5 minute doar al filei ăsteia, ca doi oameni să nu scrie aceleiași firme. */
+export async function rezervaWhatsapp(input: unknown): Promise<ActionResult<{ expiraLa: string }>> {
+  const who = await cine();
+  if (!who) return { ok: false, message: SESSION_EXPIRED };
+  const parsed = whatsappSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const result = await rpc<{ expira_la: string }>("prospectare_whatsapp_rezerva", {
+    p_firma: parsed.data.firmaId,
+    p_cont: parsed.data.cont,
+    p_cheie: parsed.data.cheie,
+    p_autor: who.email,
+  });
+  if (!result.ok) return { ok: false, message: result.message };
+  return { ok: true, message: "", data: { expiraLa: result.data.expira_la } };
+}
+
+export async function elibereazaWhatsapp(input: unknown): Promise<void> {
+  if (!(await cine())) return;
+  const parsed = whatsappSchema.pick({ firmaId: true, cheie: true }).safeParse(input);
+  if (parsed.success) await rpc<null>("prospectare_whatsapp_elibereaza", { p_firma: parsed.data.firmaId, p_cheie: parsed.data.cheie });
+}
+
+const mesajSchema = z.object({ firmaId: z.uuid("Firma nu e validă."), mesaj: z.string().max(2200, "Mesajul: cel mult 2000 de caractere.") });
+
+/** Fișa firmei: mesajul ei, scris sau corectat de om. Gol = pleacă șablonul din Setări. */
+export async function salveazaMesaj(input: unknown): Promise<ActionResult> {
+  const who = await cine();
+  if (!who) return { ok: false, message: SESSION_EXPIRED };
+  const parsed = mesajSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const result = await rpc<{ mesaj: string | null; schimbat: boolean }>("prospectare_salveaza_mesaj", { p_firma: parsed.data.firmaId, p_mesaj: parsed.data.mesaj, p_autor: who.nume });
+  if (!result.ok) return { ok: false, message: result.message };
+  gata();
+  if (!result.data.schimbat) return { ok: true, message: "Mesajul era deja așa." };
+  return { ok: true, message: result.data.mesaj ? "Mesaj salvat." : "Mesaj șters: pleacă șablonul din Setări." };
+}
+
+/** Fișa firmei: ridică oprirea din trimiterea pe WhatsApp, oricare ar fi motivul ei. */
+export async function ridicaOprirea(firmaId: unknown): Promise<ActionResult> {
+  const who = await cine();
+  if (!who) return { ok: false, message: SESSION_EXPIRED };
+  const id = z.uuid().safeParse(firmaId);
+  if (!id.success) return { ok: false, message: "Firma nu e validă." };
+  const result = await rpc<boolean>("prospectare_ridica_oprirea", { p_firma: id.data, p_cod: null, p_autor: who.nume });
+  if (!result.ok) return { ok: false, message: result.message };
+  gata();
+  return { ok: true, message: result.data ? "Oprirea s-a ridicat." : "Firma nu mai era oprită." };
 }
 
 /**
@@ -399,7 +438,6 @@ const contSchema = z.object({
     .string()
     .trim()
     .refine((v) => /^(40|0)?7\d{8}$/.test(v.replace(/\D/g, "")), "Numărul contului: un mobil românesc, ex. +40 771 464 310."),
-  limita: z.coerce.number().int("Limita: un număr întreg.").min(0, "Limita pe zi: între 0 și 1000.").max(1000, "Limita pe zi: între 0 și 1000."),
   activ: z.boolean(),
   // Lipsă = titularul rămâne cum e; text gol = fără titular.
   titular: z.string().trim().max(60, "Titularul: cel mult 60 de caractere.").optional(),
@@ -410,12 +448,13 @@ export async function salveazaContWhatsapp(input: unknown): Promise<ActionResult
   if (!who) return { ok: false, message: SESSION_EXPIRED };
   const parsed = contSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
-  const { id, nume, telefon, limita, activ, titular } = parsed.data;
+  const { id, nume, telefon, activ, titular } = parsed.data;
   const result = await rpc<ContWhatsapp>("prospectare_salveaza_cont_whatsapp", {
     p_id: id ?? null,
     p_nume: nume,
     p_telefon: telefon,
-    p_limita: limita,
+    // Limita pe zi nu mai contează (migrarea 41); coloana rămâne, cu valoarea ei maximă.
+    p_limita: 1000,
     p_activ: activ,
     p_autor: who.nume,
     ...(titular === undefined ? {} : { p_titular: titular }),
@@ -449,7 +488,7 @@ export async function permiteRecontactare(input: unknown): Promise<ActionResult>
   });
   if (!result.ok) return { ok: false, message: result.message };
   gata();
-  const unde = parsed.data.canal === "email" ? "robotul de email o poate lua" : parsed.data.canal === "whatsapp" ? "intră în lista de WhatsApp" : "intră în rezerva pentru apeluri";
+  const unde = parsed.data.canal === "email" ? "robotul de email o poate lua" : parsed.data.canal === "whatsapp" ? "intră în lista de trimis pe WhatsApp" : "intră în rezerva pentru apeluri";
   return { ok: true, message: `Recontactare permisă: ${unde}.` };
 }
 
@@ -499,6 +538,44 @@ export async function salveazaSablon(input: unknown): Promise<ActionResult> {
   if (error) return { ok: false, message: failure(error).message };
   gata();
   return { ok: true, message: "Șablon salvat." };
+}
+
+const sablonNumeSchema = z.object({
+  id: z.coerce.number().int().positive().nullable().optional(),
+  nume: z.string().trim().min(1, "Șablonul are nevoie de un nume.").max(100, "Numele: cel mult 100 de caractere."),
+  text: z.string().trim().min(10, "Șablonul e prea scurt.").max(2000, "Șablonul: cel mult 2000 de caractere."),
+});
+
+/** Șabloanele cu nume (Setări): modelul după care se scriu mesajele firmelor. */
+export async function salveazaSablonNume(input: unknown): Promise<ActionResult> {
+  const who = await cine();
+  if (!who) return { ok: false, message: SESSION_EXPIRED };
+  const parsed = sablonNumeSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const { id, nume, text } = parsed.data;
+  const result = await rpc<{ id: number }>("prospectare_salveaza_sablon_nume", { p_id: id ?? null, p_nume: nume, p_text: text, p_autor: who.nume });
+  if (!result.ok) return { ok: false, message: result.message };
+  gata();
+  return { ok: true, message: id ? `„${nume}” salvat.` : `„${nume}” adăugat.` };
+}
+
+const setariWhatsappSchema = z.object({ deschide: z.enum(["laptop", "telefon"], "Alege laptop sau telefon."), ordine: z.enum(["vechi", "noi"], "Alege ordinea.") });
+
+/** Setările paginii WhatsApp: unde se deschide conversația și ordinea listei. */
+export async function salveazaSetariWhatsapp(input: unknown): Promise<ActionResult> {
+  const who = await cine();
+  if (!who) return { ok: false, message: SESSION_EXPIRED };
+  const parsed = setariWhatsappSchema.safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const client = db();
+  if (!client) return { ok: false, message: NO_DB };
+  const { error } = await client
+    .from("prospectare_setari")
+    .update({ whatsapp_deschide: parsed.data.deschide, whatsapp_ordine: parsed.data.ordine, actualizat_la: new Date().toISOString(), actualizat_de: who.nume })
+    .eq("id", 1);
+  if (error) return { ok: false, message: failure(error).message };
+  gata();
+  return { ok: true, message: "Setările WhatsApp salvate." };
 }
 
 const casutaSchema = z.object({
@@ -553,13 +630,14 @@ export async function cautaProgramabile(input: unknown): Promise<ActionResult<{ 
   return { ok: true, message: "", data: result.data };
 }
 
+// WhatsApp-ul nu se mai distribuie și nu se mai programează (migrarea 41): firmele pleacă din lista lui.
+const canalDistribuit = z.enum(["email", "telefon"], "WhatsApp-ul nu se mai programează: trimite din pagina WhatsApp.");
+
 const programeazaSchema = z
   .object({
-    canal: canalSchema,
+    canal: canalDistribuit,
     zi: z.iso.date("Alege ziua."),
     firmaIds: z.array(z.uuid()).min(1, "Alege cel puțin o firmă.").max(500, "Cel mult 500 de firme odată."),
-    // WhatsApp: contul, sau „egal” (împarte egal pe conturile active).
-    cont: z.union([z.literal("egal"), z.coerce.number().int().min(1).max(99)]).optional(),
     // Apeluri: cine sună.
     utilizator: z.enum(["stefan", "vladut"]).optional(),
   })
@@ -575,14 +653,14 @@ export async function programeaza(input: unknown): Promise<ActionResult<Rezultat
   if (!who) return { ok: false, message: SESSION_EXPIRED };
   const parsed = programeazaSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
-  const { canal, zi, firmaIds, cont, utilizator } = parsed.data;
+  const { canal, zi, firmaIds, utilizator } = parsed.data;
   const suspendat = await canalSuspendat(canal);
   if (suspendat) return { ok: false, message: suspendat };
   const result = await rpc<RezultatProgramare>("prospectare_programeaza", {
     p_canal: canal,
     p_zi: zi,
     p_firme: firmaIds,
-    p_cont: canal === "whatsapp" && typeof cont === "number" ? cont : null,
+    p_cont: null,
     p_utilizator: canal === "telefon" ? utilizator : null,
     p_autor: who.nume,
   });
@@ -634,7 +712,7 @@ const firmeAlese = z.array(z.uuid()).min(1, "Alege cel puțin o firmă.").max(MA
 const numere = z.array(z.coerce.number().int("Numerele: întregi.").min(0, "Numerele: de la 0 în sus.").max(MAX_SELECTATE)).max(99).nullable().optional();
 
 const distribuieSchema = z.object({
-  canal: canalSchema,
+  canal: canalDistribuit,
   zi: z.iso.date("Alege ziua."),
   firmaIds: firmeAlese,
   conturi: z.array(z.string().trim().min(1).max(320)).min(1, "Alege cel puțin un cont.").max(99),

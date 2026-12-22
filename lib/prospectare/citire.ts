@@ -22,10 +22,12 @@ import type {
   Nisa,
   NisaStatus,
   OptiuniDistributie,
+  PaginaWhatsapp,
   Programare,
   ProgramareCuFirma,
   RaspunsEmail,
   RezumatDistributie,
+  SablonMesaj,
   Setari,
   StareProgramare,
   Utilizator,
@@ -38,7 +40,7 @@ import type {
  */
 
 export const COLOANE_FIRMA =
-  "id, nr, nr_site, grupa_tabel, nume, domeniu, site_vechi, nisa, oras, judet, scor, telefon, este_mobil, email, persoana_contact, etapa, email_la, whatsapp_la, whatsapp_cont, telefon_la, canal_permis, canal_permis_motiv, canal_permis_la, canal_permis_de, evaluare, evaluare_motiv, evaluat_la, evaluat_de, nisa_id, link_demo, captura_url, lot, slug, de_refacut, site_gata_la, construit_de, demo_verificat, telefon_gresit, apel_incercari, nota, alocat_lui, alocat_la, alocat_de, creat_la, actualizat_la";
+  "id, nr, nr_site, grupa_tabel, nume, domeniu, site_vechi, nisa, oras, judet, scor, telefon, este_mobil, email, persoana_contact, etapa, email_la, whatsapp_la, whatsapp_cont, telefon_la, canal_permis, canal_permis_motiv, canal_permis_la, canal_permis_de, evaluare, evaluare_motiv, evaluat_la, evaluat_de, nisa_id, link_demo, captura_url, lot, slug, de_refacut, site_gata_la, construit_de, demo_verificat, telefon_gresit, apel_incercari, nota, alocat_lui, alocat_la, alocat_de, mesaj_whatsapp, mesaj_la, mesaj_de, mesaj_editat, sablon_folosit, captura_la, site_verificat_la, design, tinuta_cod, tinuta_motiv, tinuta_la, tinuta_de, creat_la, actualizat_la";
 
 const MIN_FIRMA = "id, nr, nume, domeniu, etapa, persoana_contact, oras";
 
@@ -409,12 +411,30 @@ export async function citesteListaWhatsapp(limit = 200): Promise<Result<ListaWha
 // Setări
 // ---------------------------------------------------------------------------
 
+/** Pagina WhatsApp (migrarea 41): lista comună de trimis (primele `cate`), trimisele de azi, ținutele deoparte. */
+export async function citestePaginaWhatsapp(cate: number): Promise<Result<PaginaWhatsapp>> {
+  const client = db();
+  if (!client) return { ok: false, message: NO_DB };
+  const { data, error } = await client.rpc("prospectare_whatsapp_pagina", { p_limit: cate });
+  if (error) return failure(error);
+  return { ok: true, data: data as PaginaWhatsapp };
+}
+
+/** Șabloanele cu nume din Setări. */
+export async function citesteSabloane(): Promise<Result<SablonMesaj[]>> {
+  const client = db();
+  if (!client) return { ok: false, message: NO_DB };
+  const { data, error } = await client.from("prospectare_sabloane").select("id, nume, text, actualizat_la, actualizat_de").order("id", { ascending: true });
+  if (error) return failure(error);
+  return { ok: true, data: (data ?? []) as SablonMesaj[] };
+}
+
 export async function citesteSetari(): Promise<Result<Setari>> {
   const client = db();
   if (!client) return { ok: false, message: NO_DB };
   const { data, error } = await client
     .from("prospectare_setari")
-    .select("incercari_max, whatsapp_pe_cont, rezervare_ore, scor_minim_constructie, email_plafon_casuta, apeluri_pe_zi, cereri_pe_minut, sablon_whatsapp_primul, sablon_whatsapp_dupa_apel, sablon_script_apel, actualizat_la, actualizat_de")
+    .select("incercari_max, whatsapp_pe_cont, rezervare_ore, scor_minim_constructie, email_plafon_casuta, apeluri_pe_zi, cereri_pe_minut, sablon_whatsapp_primul, sablon_whatsapp_dupa_apel, sablon_script_apel, whatsapp_deschide, whatsapp_ordine, actualizat_la, actualizat_de")
     .eq("id", 1)
     .maybeSingle();
   if (error) return failure(error);

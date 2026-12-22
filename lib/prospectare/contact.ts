@@ -1,4 +1,4 @@
-import type { FirmaRand } from "./types";
+import type { DeschideWhatsapp, FirmaRand } from "./types";
 
 /**
  * Telefon, WhatsApp, șabloane, .vcf și CSV, ca în prototip (lib/prospect.js).
@@ -23,8 +23,24 @@ export const numarInternational = (telefon: string | null | undefined): string =
 
 export const linkTelefon = (telefon: string | null | undefined): string => `tel:+${numarInternational(telefon)}`;
 
-export const linkWhatsApp = (telefon: string | null | undefined, mesaj = ""): string =>
-  `https://wa.me/${numarInternational(telefon)}${mesaj ? `?text=${encodeURIComponent(mesaj)}` : ""}`;
+/** Conversația cu numărul: „telefon” = wa.me (aplicația), „laptop” = WhatsApp Web direct. */
+export const linkWhatsApp = (telefon: string | null | undefined, mesaj = "", unde: DeschideWhatsapp = "telefon"): string =>
+  unde === "laptop"
+    ? `https://web.whatsapp.com/send?phone=${numarInternational(telefon)}${mesaj ? `&text=${encodeURIComponent(mesaj)}` : ""}`
+    : `https://wa.me/${numarInternational(telefon)}${mesaj ? `?text=${encodeURIComponent(mesaj)}` : ""}`;
+
+/**
+ * Mesajul care pleacă la o firmă: cel scris pentru ea (titularul și linkul demo se pun acum) sau, dacă n-are,
+ * șablonul din Setări, umplut ca până acum.
+ */
+export function mesajFirma(
+  firma: Pick<FirmaRand, "nume" | "persoana_contact" | "link_demo" | "oras" | "mesaj_whatsapp"> & { date_extra?: Record<string, unknown> | null },
+  sablon: string,
+  titular: string
+): string {
+  if (!firma.mesaj_whatsapp) return sablon.trim() ? umpleSablon(sablon, firma, "", titular) : "";
+  return firma.mesaj_whatsapp.replaceAll("{nume_titular}", titular).replaceAll("{link_demo}", firma.link_demo ?? "").trim();
+}
 
 /** Problema site-ului vechi, din `date_extra.problema` (o trimite robotul la /termina), fără punctul de la final. */
 export function problemaDin(dateExtra: Record<string, unknown> | null | undefined): string {

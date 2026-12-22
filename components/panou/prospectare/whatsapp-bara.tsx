@@ -6,7 +6,7 @@ import { btnClass } from "@/components/panou/ui/primitives";
 import { cn } from "@/lib/utils";
 
 /**
- * Bara de jos a ecranului „WhatsApp azi”, după fiecare trimitere: „Trimis pe
+ * Bara de jos a ecranului WhatsApp, după fiecare trimitere: „Trimis pe
  * <cont> · Anulează”, 10 secunde. Toast-ul din kit n-are buton, de aici bara
  * proprie. Timpul stă pe loc cât mouse-ul sau focusul e pe bară (cine citește
  * sau ajunge la „Anulează” cu tastatura nu e grăbit). Anunțurile pentru
@@ -27,8 +27,6 @@ export interface BaraWhatsapp {
   contNume?: string;
   titlu: string;
   detaliu?: string;
-  /** Contul a trecut de limita zilei: avertisment, mesajul a plecat. */
-  pesteLimita?: boolean;
   /** Conversația cu mesajul gata (pentru „blocat”). */
   link?: string;
 }
@@ -69,7 +67,7 @@ export function BaraTrimitere({
 
   if (!bara) return null;
 
-  const ton = bara.tip === "eroare" ? "rose" : bara.tip === "blocat" || bara.pesteLimita ? "apricot" : bara.tip === "trimis" ? "mint" : "neutral";
+  const ton = bara.tip === "eroare" ? "rose" : bara.tip === "blocat" ? "apricot" : bara.tip === "trimis" ? "mint" : "neutral";
   const Icon = bara.tip === "anulare" ? Loader2 : bara.tip === "eroare" || ton === "apricot" ? AlertTriangle : bara.tip === "anulat" ? Undo2 : Check;
   const poateAnula = bara.tip === "trimis" || bara.tip === "blocat";
 

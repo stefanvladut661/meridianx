@@ -39,7 +39,7 @@ export const modules: PanouModule[] = [
       { label: "Prezentare", to: "/admin/prospectare" },
       { label: "Firme", to: "/admin/prospectare/firme" },
       { label: "Apeluri azi", to: "/admin/prospectare/apeluri" },
-      { label: "WhatsApp azi", to: "/admin/prospectare/whatsapp" },
+      { label: "WhatsApp", to: "/admin/prospectare/whatsapp" },
       { label: "Email", to: "/admin/prospectare/email" },
       { label: "Roboți", to: "/admin/prospectare/roboti" },
       { label: "Nișe", to: "/admin/prospectare/nise" },
@@ -105,7 +105,7 @@ export const firmaModule: PanouModule = {
 const TITLES: [string, string][] = [
   ["/admin/prospectare/firme", "Firme"],
   ["/admin/prospectare/apeluri", "Apeluri azi"],
-  ["/admin/prospectare/whatsapp", "WhatsApp azi"],
+  ["/admin/prospectare/whatsapp", "WhatsApp"],
   ["/admin/prospectare/email", "Email"],
   ["/admin/prospectare/roboti", "Roboți"],
   ["/admin/prospectare/nise", "Nișe"],

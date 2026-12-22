@@ -89,6 +89,24 @@ export interface Firma {
   alocat_lui: string | null;
   alocat_la: string | null;
   alocat_de: string | null;
+  /** Mesajul WhatsApp gata scris al firmei (migrarea 41), cu {nume_titular} și {link_demo}; null = pleacă șablonul din Setări. */
+  mesaj_whatsapp: string | null;
+  mesaj_la: string | null;
+  mesaj_de: string | null;
+  /** Scris sau corectat de om: robotul nu-l mai înlocuiește. */
+  mesaj_editat: boolean;
+  sablon_folosit: string | null;
+  /** Când s-a urcat captura demo-ului; null = fără captură. Se vede la /admin/prospectare/captura/<id>. */
+  captura_la: string | null;
+  /** Când s-a uitat robotul ultima oară la site-ul vechi. */
+  site_verificat_la: string | null;
+  /** Designul demo-ului (migrarea 40). */
+  design: string | null;
+  /** Ținută deoparte din trimiterea pe WhatsApp, cu motiv (migrarea 40). */
+  tinuta_cod: string | null;
+  tinuta_motiv: string | null;
+  tinuta_la: string | null;
+  tinuta_de: string | null;
   date_extra: Record<string, unknown>;
   creat_la: string;
   actualizat_la: string;
@@ -193,7 +211,7 @@ export interface ContWhatsapp {
   id: number;
   nume: string;
   telefon: string;
-  /** Mesaje pe zi; peste limită e doar avertisment. */
+  /** Vechi: nu se mai folosește (migrarea 41, fără limită pe zi). */
   limita_zi: number;
   activ: boolean;
   ordine: number;
@@ -239,6 +257,17 @@ export interface Nisa {
   expirata: boolean;
 }
 
+export type DeschideWhatsapp = "laptop" | "telefon";
+
+/** Un șablon cu nume, din Setări (migrarea 41): modelul după care se scriu mesajele firmelor. */
+export interface SablonMesaj {
+  id: number;
+  nume: string;
+  text: string;
+  actualizat_la: string;
+  actualizat_de: string | null;
+}
+
 export interface Setari {
   incercari_max: number;
   /** Vechi: limitele pe cont stau acum în `prospectare_conturi_whatsapp`. */
@@ -254,6 +283,10 @@ export interface Setari {
   sablon_whatsapp_primul: string;
   sablon_whatsapp_dupa_apel: string;
   sablon_script_apel: string;
+  /** Unde se deschide WhatsApp la „Trimite”: WhatsApp Web (laptop) sau aplicația (telefon). */
+  whatsapp_deschide: DeschideWhatsapp;
+  /** Ordinea listei de trimis, după data site-ului gata. */
+  whatsapp_ordine: "vechi" | "noi";
   actualizat_la: string;
   actualizat_de: string | null;
 }
@@ -426,3 +459,36 @@ export interface LacatPublicare {
   batut_la: string | null;
 }
 
+
+// ---------------------------------------------------------------------------
+// WhatsApp fără coadă (migrarea 41)
+// ---------------------------------------------------------------------------
+
+/** O firmă gata de trimis, din lista comună. */
+export type FirmaDeTrimis = Pick<
+  FirmaRand,
+  "id" | "nr" | "nume" | "oras" | "nisa" | "telefon" | "link_demo" | "persoana_contact" | "mesaj_whatsapp" | "captura_la" | "site_gata_la" | "site_verificat_la"
+> & {
+  /** Doar problema și punctele, pentru șablonul din Setări. */
+  date_extra: Record<string, unknown>;
+  /** Deschisă acum de cineva (`cheie` = fila care a deschis-o). */
+  rezervare: { cont: number; cheie: string; expira_la: string } | null;
+};
+
+export type FirmaTrimisa = Pick<FirmaRand, "id" | "nr" | "nume" | "oras" | "telefon"> & { whatsapp_la: string; whatsapp_cont: number | null };
+
+export interface PaginaWhatsapp {
+  total: number;
+  fara_mesaj: number;
+  fara_captura: number;
+  /** Site-ul vechi verificat acum mai mult de 30 de zile. */
+  verificate_demult: number;
+  firme: FirmaDeTrimis[];
+  trimise_pe_cont: Record<string, number>;
+  /** Ultimele 100 trimise azi, cele mai noi primele. */
+  trimise: FirmaTrimisa[];
+  /** Ținute deoparte, pe motive. */
+  tinute: { cod: string; motiv: string; n: number }[];
+  /** Site gata și mobil, dar programate pe email: nu intră în listă cât așteaptă acolo. */
+  pe_alt_canal: number;
+}
